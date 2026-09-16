@@ -31,10 +31,10 @@
   "mainEntityOfPage":"https://gritcode.ai/agent-harness/"},
  {"@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"What is an agent harness?","acceptedAnswer":{"@type":"Answer","text":"An agent harness is the software around a language model that turns it into an agent: the loop that calls the model, the tools it can use, context management, memory, safety rules and the interface. Agent = model + harness."}},
-  {"@type":"Question","name":"Is Claude Code an agent harness?","acceptedAnswer":{"@type":"Answer","text":"Yes. Claude Code, OpenAI Codex, OpenCode, Aider, Cline, Cursor's agent, DeepSeek Harness and Gritcode are all coding agent harnesses: they wrap a model in a loop with tools, context management and a user interface."}},
+  {"@type":"Question","name":"Is Claude Code an agent harness?","acceptedAnswer":{"@type":"Answer","text":"Yes. Claude Code, OpenAI Codex, Aider, Cline, Cursor's agent, DeepSeek Harness and Gritcode are all coding agent harnesses: they wrap a model in a loop with tools, context management and a user interface."}},
   {"@type":"Question","name":"What is the difference between an agent framework and an agent harness?","acceptedAnswer":{"@type":"Answer","text":"A framework is a library you use to build agents. A harness is the finished runtime around a specific model that you actually use, with its tools, context strategy, permissions and interface already decided."}},
   {"@type":"Question","name":"What is harness engineering?","acceptedAnswer":{"@type":"Answer","text":"Harness engineering is the work of designing everything around the model, such as tools, context strategy, guardrails and feedback loops, so an agent is reliable and affordable. It often matters as much as the choice of model."}},
-  {"@type":"Question","name":"Is there an open-source coding agent harness with a GUI?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gritcode is an open-source (GPLv3) coding agent harness with a native desktop GUI for macOS and Linux. OpenCode also offers a desktop app in beta."}}
+  {"@type":"Question","name":"Is there an open-source coding agent harness with a GUI?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gritcode is an open-source (GPLv3) coding agent harness with a native desktop GUI for macOS and Linux."}}
  ]}
 ]}
 </script>
@@ -110,7 +110,6 @@
         <tbody>
           <tr><th scope="row">Claude Code</th><td>Terminal, IDE extensions, Claude desktop app</td><td>No</td><td>Anthropic; built for Claude models</td></tr>
           <tr><th scope="row">OpenAI Codex</th><td>CLI, desktop app, IDE extension</td><td>CLI is open source</td><td>OpenAI models</td></tr>
-          <tr><th scope="row">OpenCode</th><td>Terminal, desktop app (beta)</td><td>Yes, MIT</td><td>Many model providers</td></tr>
           <tr><th scope="row">Aider</th><td>Terminal</td><td>Yes, Apache-2.0</td><td>Git-centric workflow</td></tr>
           <tr><th scope="row">Cline</th><td>VS Code extension</td><td>Yes, Apache-2.0</td><td>Bring your own key</td></tr>
           <tr><th scope="row">Cursor</th><td>Full IDE (VS Code fork)</td><td>No</td><td>Agent inside an AI editor</td></tr>
@@ -121,7 +120,7 @@
     </div>
 
     <h2 id="types">Terminal, IDE, web or native desktop?</h2>
-    <p><strong>Terminal harnesses</strong> such as Claude Code, Codex CLI, OpenCode and Aider are fast to script and easy to use over SSH, but reviewing long diffs and rendered output in a terminal is tiring. <strong>IDE harnesses</strong> such as Cursor and Cline live inside a full editor. That's powerful, but the whole IDE comes along. <strong>Web harnesses</strong> run a local server and use your browser. <strong>Native desktop harnesses</strong> like Gritcode give you a proper GUI with rendered markdown, a file tree and buttons, without a browser engine underneath.</p>
+    <p><strong>Terminal harnesses</strong> such as Claude Code, Codex CLI and Aider are fast to script and easy to use over SSH, but reviewing long diffs and rendered output in a terminal is tiring. <strong>IDE harnesses</strong> such as Cursor and Cline live inside a full editor. That's powerful, but the whole IDE comes along. <strong>Web harnesses</strong> run a local server and use your browser. <strong>Native desktop harnesses</strong> like Gritcode give you a proper GUI with rendered markdown, a file tree and buttons, without a browser engine underneath.</p>
 
     <h2 id="gritcode">Anatomy of a native harness: how Gritcode does it</h2>
     <p>Here's how each part maps onto Gritcode, a harness written in C++ for DeepSeek V4:</p>
@@ -148,13 +147,13 @@
     <h3>What is an agent harness?</h3>
     <p>An agent harness is the software around a language model that turns it into an agent: the loop that calls the model, the tools it can use, context management, memory, safety rules and the interface. Agent = model + harness.</p>
     <h3>Is Claude Code an agent harness?</h3>
-    <p>Yes. Claude Code, OpenAI Codex, OpenCode, Aider, Cline, Cursor's agent, DeepSeek Harness and Gritcode are all coding agent harnesses: they wrap a model in a loop with tools, context management and a user interface.</p>
+    <p>Yes. Claude Code, OpenAI Codex, Aider, Cline, Cursor's agent, DeepSeek Harness and Gritcode are all coding agent harnesses: they wrap a model in a loop with tools, context management and a user interface.</p>
     <h3>What is the difference between an agent framework and an agent harness?</h3>
     <p>A framework is a library you use to build agents. A harness is the finished runtime around a specific model that you actually use, with its tools, context strategy, permissions and interface already decided.</p>
     <h3>What is harness engineering?</h3>
     <p>Harness engineering is the work of designing everything around the model, such as tools, context strategy, guardrails and feedback loops, so an agent is reliable and affordable. It often matters as much as the choice of model.</p>
     <h3>Is there an open-source coding agent harness with a GUI?</h3>
-    <p>Yes. Gritcode is an open-source (GPLv3) coding agent harness with a native desktop GUI for macOS and Linux. OpenCode also offers a desktop app in beta.</p>
+    <p>Yes. Gritcode is an open-source (GPLv3) coding agent harness with a native desktop GUI for macOS and Linux.</p>
   </div>
 </section>
 
@@ -200,7 +199,6 @@
         <ul>
           <li><a href="../compare/claude-code/">vs Claude Code</a></li>
           <li><a href="../compare/cursor/">vs Cursor</a></li>
-          <li><a href="../compare/opencode/">vs OpenCode</a></li>
           <li><a href="../compare/deepseek-harness/">vs DeepSeek Harness</a></li>
           <li><a href="../compare/">All comparisons</a></li>
         </ul>
@@ -226,7 +224,7 @@
     </div>
     <div class="fine">
       <span>© 2026 Luke · <a href="https://devmindscape.com" rel="noopener">DevMindscape</a> · Licensed under <a href="https://github.com/lszl84/gritcode/blob/main/LICENSE" rel="noopener">GPLv3</a></span>
-      <span>DeepSeek, Claude, Cursor and OpenCode are trademarks of their respective owners.</span>
+      <span>DeepSeek, Claude, Cursor and Kilo are trademarks of their respective owners.</span>
     </div>
   </div>
 </footer>

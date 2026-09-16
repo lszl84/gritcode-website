@@ -117,9 +117,9 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "Is Gritcode free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Gritcode is free and open source under GPLv3. The default OpenCode Free model works without an API key or sign-up. If you use DeepSeek V4, you pay DeepSeek directly for the tokens you use — Gritcode adds no markup." } },
+        { "@type": "Question", "name": "Is Gritcode free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Gritcode is free and open source under GPLv3. The default Kilo Free model works without an API key or sign-up. If you use DeepSeek V4, you pay DeepSeek directly for the tokens you use — Gritcode adds no markup." } },
         { "@type": "Question", "name": "What is an AI agent harness?", "acceptedAnswer": { "@type": "Answer", "text": "An agent harness is the software around a language model that turns it into an agent: the loop that calls the model, the tools it can use (shell, files, search), context-window management, memory and the user interface. Gritcode is a coding agent harness built for DeepSeek V4." } },
-        { "@type": "Question", "name": "Which models does Gritcode support?", "acceptedAnswer": { "@type": "Answer", "text": "DeepSeek V4 Pro and DeepSeek V4.1 Flash with your own DeepSeek API key, plus a free OpenCode Zen model that needs no key. The DeepSeek model list is fetched live, so new models appear without an app update." } },
+        { "@type": "Question", "name": "Which models does Gritcode support?", "acceptedAnswer": { "@type": "Answer", "text": "DeepSeek V4 Pro and DeepSeek V4.1 Flash with your own DeepSeek API key, plus a free Kilo model that needs no key. The DeepSeek model list is fetched live, so new models appear without an app update." } },
         { "@type": "Question", "name": "Is Gritcode an alternative to Claude Code or Cursor?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, if you want an agentic coding assistant that is native, open source and inexpensive to run. Gritcode is about 10 MB on disk compared with 892 MB for the Claude desktop app and 1.36 GB for Cursor, and it runs DeepSeek models instead of a subscription." } },
         { "@type": "Question", "name": "Can I use DeepSeek with Claude Code instead?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. DeepSeek offers an Anthropic-compatible API that Claude Code can use through environment variables. Gritcode is the no-setup option: paste your DeepSeek key in Settings and start." } },
         { "@type": "Question", "name": "Which platforms does Gritcode run on?", "acceptedAnswer": { "@type": "Answer", "text": "macOS 14 Sonoma or later on Apple Silicon (signed .dmg) and Linux (Ubuntu and Debian .deb). You can also build it from source with CMake." } },
@@ -203,10 +203,9 @@
         <div class="bar-row"><span class="n">Cursor</span><span class="bar"><i style="--w:100%"></i></span><span class="v">1.36 GB</span></div>
         <div class="bars-label">RAM at rest</div>
         <div class="bar-row me"><span class="n">Gritcode</span><span class="bar"><i style="--w:3.2%"></i></span><span class="v">58 MB</span></div>
-        <div class="bar-row"><span class="n">OpenCode</span><span class="bar"><i style="--w:21.2%"></i></span><span class="v">383 MB</span></div>
         <div class="bar-row"><span class="n">Cursor</span><span class="bar"><i style="--w:87.4%"></i></span><span class="v">1.6 GB</span></div>
         <div class="bar-row"><span class="n">Claude</span><span class="bar"><i style="--w:100%"></i></span><span class="v">1.8 GB</span></div>
-        <figcaption class="dim">Measured on macOS, 14 Sep 2026. Size from Finder (<a href="media/finder-size.webp">screenshot</a>). RAM is the memory footprint summed over all of an app's processes, idle (OpenCode: terminal UI). <a href="compare/">Details</a>.</figcaption>
+        <figcaption class="dim">Measured on macOS, 14 Sep 2026. Size from Finder (<a href="media/finder-size.webp">screenshot</a>). RAM is the memory footprint summed over all of an app's processes while idle. <a href="compare/">Details</a>.</figcaption>
       </figure>
     </div>
     <div class="stats">
@@ -355,8 +354,8 @@
     <div class="grid g3">
       <div class="card hl">
         <span class="tag">$0 · no sign-up</span>
-        <h3>OpenCode Free</h3>
-        <p>Runs anonymously on the free OpenCode Zen tier. It's the default when no key is set, so you can open the app and start right away.</p>
+        <h3>Kilo Free</h3>
+        <p>Runs anonymously on the free Kilo tier. It's the default when no key is set, so you can open the app and start right away.</p>
       </div>
       <div class="card">
         <span class="tag blue">pay per token</span>
@@ -381,7 +380,7 @@
       <h2>The model is the brain. The harness is everything else.</h2>
       <p>On its own, a language model only predicts text. A <strong>coding agent harness</strong> wraps it in a loop. It gives the model tools such as the shell, your files and the web, feeds the results back, manages the context window, remembers past work and shows you what's happening.</p>
       <p>The harness largely decides how useful an agent is, and how much it costs to run. Most harnesses today live in a terminal or ship inside a browser engine. Gritcode is a harness with a proper native GUI, and it's lean enough to leave open all day.</p>
-      <p><a href="agent-harness/">What exactly is an agent harness? →</a><br><a href="compare/">How Gritcode compares to Claude Code, Cursor, OpenCode and DeepSeek Harness →</a></p>
+      <p><a href="agent-harness/">What exactly is an agent harness? →</a><br><a href="compare/">How Gritcode compares to Claude Code, Cursor and DeepSeek Harness →</a></p>
     </div>
     <div class="diagram" role="img" aria-label="Diagram: you talk to the Gritcode harness, which runs the agent loop, tools, context and memory, calls the model, and acts on your machine">
       <div class="layer"><div class="k">You</div><div class="t">Prompts, ▶ Play, editor, sessions</div></div>
@@ -393,7 +392,7 @@
       </div>
       <div class="link-arrow">↕</div>
       <div class="duo">
-        <div class="layer"><div class="k">Model</div><div class="t">DeepSeek V4 Pro · V4.1 Flash · OpenCode Free</div></div>
+        <div class="layer"><div class="k">Model</div><div class="t">DeepSeek V4 Pro · V4.1 Flash · Kilo Free</div></div>
         <div class="layer"><div class="k">Your machine</div><div class="t">Shell, files, build tools, your running app</div></div>
       </div>
     </div>
@@ -487,13 +486,13 @@ open ./build/gritcode.app</code></pre>
       <h2>Questions, answered.</h2>
     </div>
     <div class="faq">
-      <details open><summary>Is Gritcode free?</summary><p>Yes. Gritcode is free and open source under GPLv3. The default OpenCode Free model works without an API key or sign-up. If you use DeepSeek V4, you pay DeepSeek directly for the tokens you use, and Gritcode adds no markup.</p></details>
+      <details open><summary>Is Gritcode free?</summary><p>Yes. Gritcode is free and open source under GPLv3. The default Kilo Free model works without an API key or sign-up. If you use DeepSeek V4, you pay DeepSeek directly for the tokens you use, and Gritcode adds no markup.</p></details>
       <details><summary>What is an AI agent harness?</summary><p>It's the software around a language model that turns it into an agent: the loop that calls the model, the tools it can use (shell, files, search), context-window management, memory and the interface. Gritcode is a coding agent harness built for DeepSeek V4.</p></details>
-      <details><summary>Which models does Gritcode support?</summary><p>DeepSeek V4 Pro and V4.1 Flash with your own DeepSeek API key, plus a free OpenCode Zen model that needs no key. The DeepSeek list is fetched live, so new models appear automatically.</p></details>
+      <details><summary>Which models does Gritcode support?</summary><p>DeepSeek V4 Pro and V4.1 Flash with your own DeepSeek API key, plus a free Kilo model that needs no key. The DeepSeek list is fetched live, so new models appear automatically.</p></details>
       <details><summary>Is Gritcode an alternative to Claude Code or Cursor?</summary><p>Yes, if you want an agentic coding assistant that's native, open source and inexpensive to run. Gritcode is about 10&nbsp;MB on disk, compared with 892&nbsp;MB for the Claude desktop app and 1.36&nbsp;GB for Cursor, and it runs DeepSeek models instead of a subscription. <a href="compare/">Full comparison</a>.</p></details>
       <details><summary>Can I use DeepSeek with Claude Code instead?</summary><p>Yes. DeepSeek offers an Anthropic-compatible API that Claude Code can use through environment variables. See our <a href="claude-code-deepseek/">Claude Code + DeepSeek guide</a>. Gritcode is the no-setup option: paste your DeepSeek key in Settings and start.</p></details>
       <details><summary>Which platforms does Gritcode run on?</summary><p>macOS 14 Sonoma or later on Apple Silicon (signed .dmg), and Linux: Ubuntu and Debian (.deb). You can build it from source with CMake on either. <a href="linux/">More about Gritcode on Linux</a>.</p></details>
-      <details><summary>Where is my code sent?</summary><p>Only to the model provider you pick (DeepSeek or OpenCode Zen), as part of the conversation. Sessions and memory are stored locally in SQLite on your machine, and API keys live in your OS keyring.</p></details>
+      <details><summary>Where is my code sent?</summary><p>Only to the model provider you pick (DeepSeek or Kilo), as part of the conversation. Sessions and memory are stored locally in SQLite on your machine, and API keys live in your OS keyring.</p></details>
       <details><summary>How can I support Gritcode?</summary><p>Sponsor the project on <a href="https://github.com/sponsors/lszl84" rel="noopener">GitHub Sponsors</a> or support the author directly on <a href="https://patreon.com/LukeDevMindscape" rel="noopener">Patreon</a>. Starring the repo and sharing Gritcode helps too.</p></details>
     </div>
   </div>
@@ -527,7 +526,6 @@ open ./build/gritcode.app</code></pre>
         <ul>
           <li><a href="compare/claude-code/">vs Claude Code</a></li>
           <li><a href="compare/cursor/">vs Cursor</a></li>
-          <li><a href="compare/opencode/">vs OpenCode</a></li>
           <li><a href="compare/deepseek-harness/">vs DeepSeek Harness</a></li>
           <li><a href="compare/">All comparisons</a></li>
         </ul>
@@ -553,7 +551,7 @@ open ./build/gritcode.app</code></pre>
     </div>
     <div class="fine">
       <span>© 2026 Luke · <a href="https://devmindscape.com" rel="noopener">DevMindscape</a> · Licensed under <a href="https://github.com/lszl84/gritcode/blob/main/LICENSE" rel="noopener">GPLv3</a></span>
-      <span>DeepSeek, Claude, Cursor and OpenCode are trademarks of their respective owners.</span>
+      <span>DeepSeek, Claude, Cursor and Kilo are trademarks of their respective owners.</span>
     </div>
   </div>
 </footer>
