@@ -24,7 +24,7 @@
 <meta name="twitter:title" content="Gritcode — the AI coding agent that fits in 10 MB">
 <meta name="twitter:description" content="Native, open-source agent harness for DeepSeek V4. No Electron. Free tier, no sign-up.">
 <meta name="twitter:image" content="https://gritcode.ai/assets/og.png">
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -123,6 +123,7 @@
         { "@type": "Question", "name": "Is Gritcode an alternative to Claude Code or Cursor?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, if you want an agentic coding assistant that is native, open source and inexpensive to run. Gritcode is about 10 MB on disk compared with 892 MB for the Claude desktop app and 1.36 GB for Cursor, and it runs DeepSeek models instead of a subscription." } },
         { "@type": "Question", "name": "Can I use DeepSeek with Claude Code instead?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. DeepSeek offers an Anthropic-compatible API that Claude Code can use through environment variables. Gritcode is the no-setup option: paste your DeepSeek key in Settings and start." } },
         { "@type": "Question", "name": "Which platforms does Gritcode run on?", "acceptedAnswer": { "@type": "Answer", "text": "macOS 14 Sonoma or later on Apple Silicon (signed .dmg) and Linux (Ubuntu and Debian .deb). You can also build it from source with CMake." } },
+        { "@type": "Question", "name": "Who makes Gritcode?", "acceptedAnswer": { "@type": "Answer", "text": "Luke, an independent developer, with help from AI agents. Luke also runs DevMindscape (devmindscape.com), building custom software for small businesses: internal tools, customer portals and apps, at a fixed price. Describe what you need there and you get a quote within 2 working days." } },
         { "@type": "Question", "name": "How can I support Gritcode?", "acceptedAnswer": { "@type": "Answer", "text": "Sponsor the project on GitHub Sponsors (github.com/sponsors/lszl84) or support the author directly on Patreon (patreon.com/LukeDevMindscape). Starring the GitHub repository and sharing Gritcode also helps." } }
       ]
     }
@@ -144,8 +145,7 @@
       <a href="https://github.com/lszl84/gritcode" rel="noopener">GitHub</a>
     </nav>
     <div class="nav-cta">
-      <a class="btn btn-sponsor btn-sm" href="sponsor/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.5 2.3 4.5 6.2 4.5c2.2 0 3.8 1.2 5.8 3.4 2-2.2 3.6-3.4 5.8-3.4 3.9 0 5.8 4 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>Sponsor</a>
-      <a class="btn btn-primary btn-sm" href="#download">Download</a>
+      <a class="btn btn-ghost btn-sm" href="https://devmindscape.com" rel="noopener" title="Custom software for small businesses, by Luke at DevMindscape">Work with me<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
   </div>
 </header>
@@ -493,6 +493,7 @@ open ./build/gritcode.app</code></pre>
       <details><summary>Can I use DeepSeek with Claude Code instead?</summary><p>Yes. DeepSeek offers an Anthropic-compatible API that Claude Code can use through environment variables. See our <a href="claude-code-deepseek/">Claude Code + DeepSeek guide</a>. Gritcode is the no-setup option: paste your DeepSeek key in Settings and start.</p></details>
       <details><summary>Which platforms does Gritcode run on?</summary><p>macOS 14 Sonoma or later on Apple Silicon (signed .dmg), and Linux: Ubuntu and Debian (.deb). You can build it from source with CMake on either. <a href="linux/">More about Gritcode on Linux</a>.</p></details>
       <details><summary>Where is my code sent?</summary><p>Only to the model provider you pick (DeepSeek or Kilo), as part of the conversation. Sessions and memory are stored locally in SQLite on your machine, and API keys live in your OS keyring.</p></details>
+      <details><summary>Who makes Gritcode?</summary><p>Luke, an independent developer, with help from AI agents. Luke also runs <a href="https://devmindscape.com" rel="noopener">DevMindscape</a>, building custom software for small businesses: internal tools, customer portals and apps, at a fixed price. Describe what you need there and you get a quote within 2 working days.</p></details>
       <details><summary>How can I support Gritcode?</summary><p>Sponsor the project on <a href="https://github.com/sponsors/lszl84" rel="noopener">GitHub Sponsors</a> or support the author directly on <a href="https://patreon.com/LukeDevMindscape" rel="noopener">Patreon</a>. Starring the repo and sharing Gritcode helps too.</p></details>
     </div>
   </div>
@@ -550,7 +551,7 @@ open ./build/gritcode.app</code></pre>
       </div>
     </div>
     <div class="fine">
-      <span>© 2026 Luke · <a href="https://devmindscape.com" rel="noopener">DevMindscape</a> · Licensed under <a href="https://github.com/lszl84/gritcode/blob/main/LICENSE" rel="noopener">GPLv3</a></span>
+      <span>© 2026 Luke · <a href="https://devmindscape.com" rel="noopener">DevMindscape: custom software for small businesses</a> · Licensed under <a href="https://github.com/lszl84/gritcode/blob/main/LICENSE" rel="noopener">GPLv3</a></span>
       <span>DeepSeek, Claude, Cursor and Kilo are trademarks of their respective owners.</span>
     </div>
   </div>

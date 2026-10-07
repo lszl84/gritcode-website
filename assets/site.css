@@ -121,7 +121,7 @@ pre {
 .links a:hover, .links a[aria-current="page"] { color: var(--text); text-decoration: none; }
 .nav-cta { margin-left: auto; display: flex; gap: 8px; }
 @media (max-width: 820px) { .links { display: none; } }
-@media (max-width: 380px) { .nav-cta .btn-primary { display: none; } }
+.nav-cta .btn svg { width: 14px; height: 14px; opacity: .7; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; padding-block: clamp(64px, 9vw, 104px) 24px; overflow: hidden; }
@@ -373,6 +373,10 @@ thead th.me { color: var(--green); }
 .verdicts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 720px) { .verdicts { grid-template-columns: 1fr; } }
 .further { margin-top: 18px; }
+.author { margin-top: 56px; padding: 24px 26px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+.author .eyebrow { margin-bottom: 12px; }
+.prose .author p { margin-top: 0; font-size: 16px; }
+.author .go { display: inline-block; margin-top: 14px; font-weight: 600; font-size: 14.5px; }
 .ico-inline { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.22em; margin: 0 .12em; }
 
 /* Footer */
