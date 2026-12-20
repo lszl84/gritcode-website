@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mistral 5 Flash vs DeepSeek for Coding: Price and Data (2026) — Gritcode</title>
+<meta name="description" content="Mistral 5 Flash vs DeepSeek V4.1 Flash for coding agents: list prices, DeepSeek's peak hours, cached input, a worked example, and where your code goes.">
+<link rel="canonical" href="https://gritcode.ai/mistral-vs-deepseek/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mistral 5 Flash vs DeepSeek for coding agents">
+<meta property="og:description" content="Prices from both providers' own pages, peak hours, cached input and data location, with a worked example.">
+<meta property="og:url" content="https://gritcode.ai/mistral-vs-deepseek/">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Gritcode">
+<meta property="og:image" content="https://gritcode.ai/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gritcode.ai/assets/og.png">
+<link rel="stylesheet" href="../assets/site.css?v=3">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"BreadcrumbList","itemListElement":[
+  {"@type":"ListItem","position":1,"name":"Gritcode","item":"https://gritcode.ai/"},
+  {"@type":"ListItem","position":2,"name":"Mistral vs DeepSeek","item":"https://gritcode.ai/mistral-vs-deepseek/"}]},
+ {"@type":"Article","headline":"Mistral 5 Flash vs DeepSeek for coding agents","datePublished":"2026-12-20","dateModified":"2026-12-20",
+  "author":{"@type":"Person","name":"Luke","url":"https://devmindscape.com"},"image":"https://gritcode.ai/assets/og.png",
+  "mainEntityOfPage":"https://gritcode.ai/mistral-vs-deepseek/"},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"Is Mistral 5 Flash cheaper than DeepSeek?","acceptedAnswer":{"@type":"Answer","text":"On list price they are close. Mistral 5 Flash matches DeepSeek V4.1 Flash on output off-peak, costs a little more for input, and undercuts DeepSeek's peak rates. DeepSeek's cached-input price is far lower, so long agent sessions are usually cheaper on DeepSeek off-peak."}},
+  {"@type":"Question","name":"When are DeepSeek's peak hours?","acceptedAnswer":{"@type":"Answer","text":"01:00 to 04:00 and 06:00 to 10:00 UTC, Monday to Friday, excluding Chinese public holidays. Prices in those hours are double the off-peak rate. In Central European Time the second window is 07:00 to 11:00, or 08:00 to 12:00 in summer."}},
+  {"@type":"Question","name":"Does Mistral keep my code in the EU?","acceptedAnswer":{"@type":"Answer","text":"Only its EU endpoint guarantees that: it keeps inference in data centres in EU and EFTA countries for a 10% surcharge. On the standard endpoint Mistral doesn't commit to a location. Gritcode uses the standard endpoint unless you tick Use Mistral's EU endpoint in Settings."}},
+  {"@type":"Question","name":"Can I use both Mistral and DeepSeek in Gritcode?","acceptedAnswer":{"@type":"Answer","text":"Yes. Save both API keys in Settings and each provider's models appear in the Model menu."}}
+ ]}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../" aria-label="Gritcode home"><img src="../assets/favicon.svg" alt="" width="28" height="28"><span>Gritcode</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../features/">Features</a>
+      <a href="../compare/">Compare</a>
+      <a href="../deepseek/">DeepSeek</a>
+      <a href="../mistral/">Mistral</a>
+      <a href="../linux/">Linux</a>
+      <a href="https://github.com/lszl84/gritcode" rel="noopener">GitHub</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="https://devmindscape.com" rel="noopener" title="Custom software for small businesses, by Luke at DevMindscape">Work with me<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="../">Gritcode</a> / Guides / Mistral vs DeepSeek</div>
+    <span class="eyebrow">Guide</span>
+    <h1>Mistral 5 Flash vs DeepSeek for coding agents</h1>
+    <p class="lead">Mistral 5 Flash is Mistral's direct competitor to DeepSeek V4.1 Flash. Both are inexpensive models with million-token context windows, and Gritcode runs either one with your own API key. They differ in what they cost at different hours, how they discount cached input, and where your code is processed. The numbers below come from the providers' own pricing pages.</p>
+    <p class="updated">Updated 20 December 2026</p>
+  </div>
+</section>
+
+<section class="section tight" style="border-top:0">
+  <div class="wrap">
+    <h2 class="sr-only">Quick verdict</h2>
+    <div class="verdicts">
+      <div class="card hl">
+        <h3>Choose Mistral 5 Flash if…</h3>
+        <p>your code has to stay with a European provider, you work during DeepSeek's peak hours, or you want one price that doesn't change through the day.</p>
+      </div>
+      <div class="card">
+        <h3>Choose DeepSeek if…</h3>
+        <p>the lowest bill for long sessions matters most, you can do the heavy work off-peak, and a provider in China is acceptable for the project.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap prose">
+    <p class="note"><strong>Short version:</strong> for long agent sessions DeepSeek V4.1 Flash is usually cheaper, especially off-peak. Mistral 5 Flash costs the same at every hour, undercuts DeepSeek's peak rates, and comes from a European provider that offers an EU-only endpoint.</p>
+
+    <h2 id="prices">List prices</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Model</th><th scope="col">Input</th><th scope="col">Cached input</th><th scope="col">Output</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="me">Mistral 5 Flash</th><td class="me">$0.21</td><td class="me">$0.025</td><td class="me">$0.60</td></tr>
+          <tr><th scope="row">DeepSeek V4.1 Flash, off-peak</th><td>$0.15</td><td>$0.003</td><td>$0.60</td></tr>
+          <tr><th scope="row">DeepSeek V4.1 Flash, peak</th><td>$0.30</td><td>$0.006</td><td>$1.20</td></tr>
+          <tr><th scope="row">Mistral 5 Nano</th><td>$0.105</td><td>$0.0125</td><td>$0.30</td></tr>
+          <tr><th scope="row">DeepSeek V4 Pro, off-peak</th><td>$0.66</td><td>$0.022</td><td>$1.98</td></tr>
+          <tr><th scope="row">DeepSeek V4 Pro, peak</th><td>$1.32</td><td>$0.044</td><td>$3.96</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">US dollars per million tokens, from <a href="https://docs.mistral.ai/inference/pricing" rel="noopener">Mistral's pricing page</a> and <a href="https://api-docs.deepseek.com/quick_start/pricing" rel="noopener">DeepSeek's pricing page</a> on 20 December 2026. Mistral 5 Flash and Nano are in public preview. Prices change, so check both pages before you budget.</p>
+    <ul>
+      <li><strong>Mistral 5 Flash</strong> matches DeepSeek V4.1 Flash on output off-peak, costs a little more for input, and is well under DeepSeek's peak rates.</li>
+      <li><strong>DeepSeek's cached input</strong> is the cheapest line in the table by a wide margin.</li>
+      <li><strong>Mistral 5 Nano</strong> has the lowest price in the table for fresh input and for output.</li>
+      <li><strong>DeepSeek V4 Pro,</strong> DeepSeek's larger model, costs about three times as much as Mistral 5 Flash off-peak and more than six times at peak.</li>
+    </ul>
+
+    <h2 id="peak">Peak hours</h2>
+    <p>DeepSeek bills at two rates. Peak hours are 01:00–04:00 and 06:00–10:00 UTC, Monday to Friday, excluding Chinese public holidays. Every other hour, weekends included, is off-peak at half the price.</p>
+    <p>In Central European Time the second window is 07:00–11:00, or 08:00–12:00 in summer, so a European working morning is billed at DeepSeek's peak rate. Mistral has no peak pricing: its list prices are the same at every hour.</p>
+
+    <h2 id="cache">Cached input decides long sessions</h2>
+    <p>An agent re-sends the conversation at every step. Each tool call, file read and retry goes back to the model with everything that came before it, so most input tokens in a long session are repeats. Both providers bill repeats at a lower cached rate, in different ways:</p>
+    <ul>
+      <li><strong>DeepSeek caches automatically.</strong> <a href="https://api-docs.deepseek.com/guides/kv_cache" rel="noopener">Context caching</a> is on by default for every API user. Hits are best-effort, and a hit on V4.1 Flash costs $0.003 to $0.006 per million tokens.</li>
+      <li><strong>Mistral's cached rate is about a tenth of its input price</strong> ($0.025 on Mistral 5 Flash), and the client has to ask for it by sending a <a href="https://docs.mistral.ai/inference/conversations/advanced/prompt-caching" rel="noopener">cache key</a> with each request.</li>
+      <li><strong>Gritcode 0.7.1 and later sends that key with every Mistral chat request,</strong> one per thread, so repeated context can be billed at the cached rate. As with DeepSeek, a cache hit isn't guaranteed.</li>
+    </ul>
+
+    <h2 id="example">A worked example</h2>
+    <p>Take a session that sends 10 million input tokens, 8 million of them repeated context, and gets 1 million tokens back. At the list prices above it costs:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Model</th><th scope="col">Every repeat hits the cache</th><th scope="col">No cache hits</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="me">Mistral 5 Flash</th><td class="me">$1.22</td><td class="me">$2.70</td></tr>
+          <tr><th scope="row">DeepSeek V4.1 Flash, off-peak</th><td>$0.92</td><td>$2.10</td></tr>
+          <tr><th scope="row">DeepSeek V4.1 Flash, peak</th><td>$1.85</td><td>$4.20</td></tr>
+          <tr><th scope="row">Mistral 5 Nano</th><td>$0.61</td><td>$1.35</td></tr>
+          <tr><th scope="row">DeepSeek V4 Pro, off-peak</th><td>$3.48</td><td>$8.58</td></tr>
+          <tr><th scope="row">DeepSeek V4 Pro, peak</th><td>$6.95</td><td>$17.16</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">An illustration with round numbers, not a benchmark. Real sessions differ in how much context repeats and how many repeats hit the cache.</p>
+    <p>Real sessions land between the two columns, closer to the first the more of the repeated context is served from cache. DeepSeek caches automatically, and Gritcode asks Mistral for its cached rate on every request. With the cache working on both sides, this session costs $1.22 on Mistral 5 Flash, between DeepSeek V4.1 Flash's $0.92 off-peak and $1.85 at peak, and far less than on DeepSeek V4 Pro. Mistral 5 Nano is the cheapest option of all.</p>
+
+    <h2 id="data">Where your code goes</h2>
+    <p><strong>Mistral AI is a French company,</strong> and it serves its models itself. Its <a href="https://trust.mistral.ai/" rel="noopener">trust center</a> lists cloud infrastructure in France, Sweden, Norway, the Netherlands and Belgium, plus the United States for its US endpoint. On the standard endpoint Mistral doesn't commit to a processing location. For a guarantee it sells an <a href="https://docs.mistral.ai/inference/regional-inference" rel="noopener">EU endpoint</a> that keeps inference in data centres in EU and EFTA countries, for a 10% surcharge. Mistral <a href="https://mistral.ai/cloud/inference/" rel="noopener">says</a> data sent through its API isn't used to train its models.</p>
+    <p><strong>DeepSeek is run by Hangzhou DeepSeek Artificial Intelligence Co., Ltd.,</strong> registered in China. Its <a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html" rel="noopener">privacy policy</a> says it collects, processes and stores personal data in the People's Republic of China.</p>
+    <p><strong>In Gritcode,</strong> requests go from your machine straight to the provider you pick, with your own key and no Gritcode server in between. Gritcode calls Mistral's standard endpoint by default, and its EU endpoint when you tick <strong>Use Mistral's EU endpoint</strong> in Settings. More on the European side: <a href="../mistral/#eu">Mistral in Gritcode →</a></p>
+
+    <h2 id="models">The models</h2>
+    <p>Mistral 5 Flash and DeepSeek V4.1 Flash both have context windows of a million tokens. Mistral 5 Flash and Nano were released on 17 December 2026 and are in public preview, so expect changes. Mistral Large 4, Mistral's generally available large model, is in Gritcode's Model menu too, at $0.70 input and $2.10 output.</p>
+    <p>This page doesn't rank coding ability. Benchmarks age fast, and what matters is how each model handles your codebase. Trying both costs very little.</p>
+
+    <h2 id="both">Use both in Gritcode</h2>
+    <p>You don't have to choose once. Save both API keys in Settings and each provider's models appear in the Model menu, so you can run everyday work on whichever is cheaper at that hour and keep sensitive repositories on Mistral.</p>
+    <p>Screenshots follow the thread: in a Mistral thread they are read by a Mistral model, in a DeepSeek thread by DeepSeek's vision model, whichever keys you've saved.</p>
+    <p>Setup guides: <a href="../mistral/#setup">Mistral</a> · <a href="../deepseek/#setup">DeepSeek</a></p>
+
+    <h2 id="faq">FAQ</h2>
+    <h3>Is Mistral 5 Flash cheaper than DeepSeek?</h3>
+    <p>On list price they are close. Mistral 5 Flash matches DeepSeek V4.1 Flash on output off-peak, costs a little more for input, and undercuts DeepSeek's peak rates. DeepSeek's cached-input price is far lower, so long agent sessions are usually cheaper on DeepSeek off-peak.</p>
+    <h3>When are DeepSeek's peak hours?</h3>
+    <p>01:00 to 04:00 and 06:00 to 10:00 UTC, Monday to Friday, excluding Chinese public holidays. Prices in those hours are double the off-peak rate. In Central European Time the second window is 07:00 to 11:00, or 08:00 to 12:00 in summer.</p>
+    <h3>Does Mistral keep my code in the EU?</h3>
+    <p>Only its EU endpoint guarantees that: it keeps inference in data centres in EU and EFTA countries for a 10% surcharge. On the standard endpoint Mistral doesn't commit to a location. Gritcode uses the standard endpoint unless you tick Use Mistral's EU endpoint in Settings.</p>
+    <h3>Can I use both Mistral and DeepSeek in Gritcode?</h3>
+    <p>Yes. Save both API keys in Settings and each provider's models appear in the Model menu.</p>
+    <p class="table-note">Based on Mistral's and DeepSeek's public pricing, documentation and policies as of 20 December 2026. This isn't legal advice: check each provider's terms against your own requirements.</p>
+    <aside class="author">
+      <span class="eyebrow">About the author</span>
+      <p>I'm Luke, the developer behind Gritcode. I also build custom software for small businesses: internal tools, customer portals and apps, at a fixed price. If your tools almost fit how your team works, I'll build the one that does.</p>
+      <a class="go" href="https://devmindscape.com" rel="noopener">Get a quote at DevMindscape →</a>
+    </aside>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>Try both in one app.</h2>
+        <p>Gritcode: Mistral and DeepSeek in a native app. Free and open source.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="../#download">Download Gritcode</a>
+        <a class="btn btn-ghost" href="../mistral/">Mistral in Gritcode</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../"><img src="../assets/favicon.svg" alt="" width="28" height="28"><span>Gritcode</span></a>
+        <p>Gritcode is a native, open-source AI coding agent and agent harness for DeepSeek V4, for macOS and Linux.</p>
+        <div class="cta-row">
+          <a class="btn btn-sponsor btn-sm" href="https://github.com/sponsors/lszl84" rel="noopener">♥ GitHub Sponsors</a>
+          <a class="btn btn-ghost btn-sm" href="https://patreon.com/LukeDevMindscape" rel="noopener">Patreon</a>
+        </div>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="../features/">Features</a></li>
+          <li><a href="../#download">Download</a></li>
+          <li><a href="../deepseek/">DeepSeek desktop app</a></li>
+          <li><a href="../mistral/">Mistral coding agent</a></li>
+          <li><a href="../linux/">Gritcode for Linux</a></li>
+          <li><a href="https://github.com/lszl84/gritcode/releases" rel="noopener">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Compare</h4>
+        <ul>
+          <li><a href="../compare/claude-code/">vs Claude Code</a></li>
+          <li><a href="../compare/cursor/">vs Cursor</a></li>
+          <li><a href="../compare/deepseek-harness/">vs DeepSeek Harness</a></li>
+          <li><a href="../compare/">All comparisons</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="../claude-code-deepseek/">Claude Code with DeepSeek</a></li>
+          <li><a href="../mistral-vs-deepseek/">Mistral vs DeepSeek</a></li>
+          <li><a href="../agent-harness/">What is an agent harness?</a></li>
+          <li><a href="../deepseek/#setup">Set up DeepSeek</a></li>
+          <li><a href="../linux/#install">Install on Linux</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Community</h4>
+        <ul>
+          <li><a href="https://github.com/lszl84/gritcode" rel="noopener">GitHub</a></li>
+          <li><a href="https://github.com/lszl84/gritcode/issues" rel="noopener">Report an issue</a></li>
+          <li><a href="https://youtube.com/@devmindscapetutorials" rel="noopener">YouTube</a></li>
+          <li><a href="../sponsor/">Sponsor</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>© 2026 Luke · <a href="https://devmindscape.com" rel="noopener">DevMindscape: custom software for small businesses</a> · Licensed under <a href="https://github.com/lszl84/gritcode/blob/main/LICENSE" rel="noopener">GPLv3</a></span>
+      <span>DeepSeek, Mistral, Claude, Cursor and Kilo are trademarks of their respective owners.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="thanks" role="status" hidden>
+  <button class="x" type="button" aria-label="Close">×</button>
+  <p><b>Thanks for downloading Gritcode!</b> It's free and built by one developer. If it saves you time, please consider sponsoring.</p>
+  <div class="cta-row">
+    <a class="btn btn-sponsor btn-sm" href="https://github.com/sponsors/lszl84" rel="noopener">♥ GitHub Sponsors</a>
+    <a class="btn btn-patreon btn-sm" href="https://patreon.com/LukeDevMindscape" rel="noopener">Patreon</a>
+  </div>
+</div>
+<script src="../assets/site.js?v=3" defer></script>
+</body>
+</html>

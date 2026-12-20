@@ -27,7 +27,7 @@
   {"@type":"ListItem","position":1,"name":"Gritcode","item":"https://gritcode.ai/"},
   {"@type":"ListItem","position":2,"name":"Compare","item":"https://gritcode.ai/compare/"},
   {"@type":"ListItem","position":3,"name":"Gritcode vs DeepSeek Harness","item":"https://gritcode.ai/compare/deepseek-harness/"}]},
- {"@type":"Article","headline":"Gritcode vs DeepSeek Harness","datePublished":"2026-09-14","dateModified":"2026-09-14",
+ {"@type":"Article","headline":"Gritcode vs DeepSeek Harness","datePublished":"2026-09-14","dateModified":"2026-12-20",
   "author":{"@type":"Person","name":"Luke","url":"https://devmindscape.com"},"image":"https://gritcode.ai/assets/og.png","mainEntityOfPage":"https://gritcode.ai/compare/deepseek-harness/"},
  {"@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"Is Gritcode made by DeepSeek?","acceptedAnswer":{"@type":"Answer","text":"No. Gritcode is an independent open-source project. DeepSeek Harness is DeepSeek's own agent framework."}},
@@ -46,6 +46,7 @@
       <a href="../../features/">Features</a>
       <a href="../../compare/" aria-current="page">Compare</a>
       <a href="../../deepseek/">DeepSeek</a>
+      <a href="../../mistral/">Mistral</a>
       <a href="../../linux/">Linux</a>
       <a href="https://github.com/lszl84/gritcode" rel="noopener">GitHub</a>
     </nav>
@@ -71,7 +72,7 @@
     <div class="verdicts">
       <div class="card">
         <h3>Choose DeepSeek Harness if…</h3>
-        <p>you want DeepSeek's official framework, plan to build or swap plugins, need subagents and different run modes, or are benchmarking agent designs.</p>
+        <p>you want DeepSeek's official framework, plan to build or swap plugins, need its different run modes, or are benchmarking agent designs.</p>
       </div>
       <div class="card hl">
         <h3>Choose Gritcode if…</h3>
@@ -94,9 +95,9 @@
           <tr><th scope="row">How it runs</th><td class="me">Native desktop app (.dmg, .deb)</td><td><code>npx @deepseek-ai/dsh web</code>, then use it in your browser</td></tr>
           <tr><th scope="row">Needs</th><td class="me">Nothing extra</td><td>Node.js</td></tr>
           <tr><th scope="row">Architecture</th><td class="me">Compact C++20 app</td><td>Everything is a plugin: models, tools, skills, sessions, UI</td></tr>
-          <tr><th scope="row">Sessions</th><td class="me">Per-project SQLite history, cross-project search, <code>.gritsession</code> export and replay</td><td>Append-only session logs with resume, fork, search and replay</td></tr>
+          <tr><th scope="row">Sessions</th><td class="me">Threads per project in SQLite, cross-project search, <code>.gritsession</code> export and replay</td><td>Append-only session logs with resume, fork, search and replay</td></tr>
           <tr><th scope="row">Editor and ▶ Play</th><td class="me">Yes</td><td>—</td></tr>
-          <tr><th scope="row">Subagents</th><td class="me">—</td><td>Yes</td></tr>
+          <tr><th scope="row">Subagents</th><td class="me">Yes, in the background, each one a thread you can open</td><td>Yes</td></tr>
           <tr><th scope="row">Free tier without a key</th><td class="me">Yes, Kilo Free</td><td>No</td></tr>
         </tbody>
       </table>
@@ -106,13 +107,13 @@
     <ul>
       <li><strong>It's official.</strong> It comes straight from the team that builds the models.</li>
       <li><strong>Extensibility.</strong> Almost every behaviour is a swappable plugin, configurable without touching the source.</li>
-      <li><strong>Subagents and run modes,</strong> including Standard, Code, Minimal and Creator presets.</li>
+      <li><strong>Run modes,</strong> including Standard, Code, Minimal and Creator presets.</li>
       <li><strong>Traceability.</strong> Every run is logged and can be resumed, forked or replayed.</li>
     </ul>
 
     <h2>Where Gritcode is better</h2>
     <ul>
-      <li><strong>Install and go.</strong> A 3.5&nbsp;MB download and a signed app, with no Node.js, no <code>npx</code> and no local server.</li>
+      <li><strong>Install and go.</strong> A 4.1&nbsp;MB download and a signed app, with no Node.js, no <code>npx</code> and no local server.</li>
       <li><strong>A real desktop app.</strong> Native widgets and your OS keyring instead of a browser tab.</li>
       <li><strong>Built for daily coding.</strong> File tree, editor, the ▶&nbsp;Play button and cross-project memory.</li>
       <li><strong>Lightweight.</strong> 58&nbsp;MB of RAM at rest.</li>
@@ -140,7 +141,7 @@
     <div class="cta-band">
       <div>
         <h2>DeepSeek, in a native app.</h2>
-        <p>Free, open source, 3.5&nbsp;MB. Paste your key and go.</p>
+        <p>Free, open source, 4.1&nbsp;MB. Paste your key and go.</p>
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="../../#download">Download Gritcode</a>
@@ -168,6 +169,7 @@
           <li><a href="../../features/">Features</a></li>
           <li><a href="../../#download">Download</a></li>
           <li><a href="../../deepseek/">DeepSeek desktop app</a></li>
+          <li><a href="../../mistral/">Mistral coding agent</a></li>
           <li><a href="../../linux/">Gritcode for Linux</a></li>
           <li><a href="https://github.com/lszl84/gritcode/releases" rel="noopener">Changelog</a></li>
         </ul>
@@ -185,6 +187,7 @@
         <h4>Guides</h4>
         <ul>
           <li><a href="../../claude-code-deepseek/">Claude Code with DeepSeek</a></li>
+          <li><a href="../../mistral-vs-deepseek/">Mistral vs DeepSeek</a></li>
           <li><a href="../../agent-harness/">What is an agent harness?</a></li>
           <li><a href="../../deepseek/#setup">Set up DeepSeek</a></li>
           <li><a href="../../linux/#install">Install on Linux</a></li>
@@ -202,7 +205,7 @@
     </div>
     <div class="fine">
       <span>© 2026 Luke · <a href="https://devmindscape.com" rel="noopener">DevMindscape: custom software for small businesses</a> · Licensed under <a href="https://github.com/lszl84/gritcode/blob/main/LICENSE" rel="noopener">GPLv3</a></span>
-      <span>DeepSeek, Claude, Cursor and Kilo are trademarks of their respective owners.</span>
+      <span>DeepSeek, Mistral, Claude, Cursor and Kilo are trademarks of their respective owners.</span>
     </div>
   </div>
 </footer>

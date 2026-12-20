@@ -30,7 +30,7 @@
  {"@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"Is there an official DeepSeek desktop app for coding?","acceptedAnswer":{"@type":"Answer","text":"DeepSeek offers a web chat, mobile apps, the API, and DeepSeek Harness, a developer preview that runs as a local web app in your browser. Gritcode is an independent, open-source native desktop app built for coding with DeepSeek."}},
   {"@type":"Question","name":"Is there a DeepSeek desktop app for Mac?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gritcode runs on macOS 14 or later on Apple Silicon as a signed .dmg, and connects to DeepSeek V4 Pro and V4.1 Flash with your API key."}},
-  {"@type":"Question","name":"Is there a DeepSeek desktop app for Linux?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gritcode ships a .deb for Ubuntu 24.04 or later and recent Debian, and builds from source on other distributions."}},
+  {"@type":"Question","name":"Is there a DeepSeek desktop app for Linux?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gritcode ships a .deb for Ubuntu 24.04 or later and recent Debian and a pacman package for Arch Linux and Omarchy, and builds from source on other distributions."}},
   {"@type":"Question","name":"Does Gritcode charge extra for DeepSeek?","acceptedAnswer":{"@type":"Answer","text":"No. You use your own DeepSeek API key and pay DeepSeek directly. Gritcode is free and adds no markup."}},
   {"@type":"Question","name":"Should I use DeepSeek V4 Pro or V4.1 Flash?","acceptedAnswer":{"@type":"Answer","text":"Use V4.1 Flash, the latest DeepSeek V4 Flash, for fast and cheap everyday edits and scaffolding. Use V4 Pro for hard refactors, debugging and long multi-step agent runs."}},
   {"@type":"Question","name":"Can I use Gritcode without a DeepSeek API key?","acceptedAnswer":{"@type":"Answer","text":"Yes. The default Kilo Free model runs on Kilo's free tier with no key and no sign-up."}}
@@ -47,6 +47,7 @@
       <a href="../features/">Features</a>
       <a href="../compare/">Compare</a>
       <a href="../deepseek/" aria-current="page">DeepSeek</a>
+      <a href="../mistral/">Mistral</a>
       <a href="../linux/">Linux</a>
       <a href="https://github.com/lszl84/gritcode" rel="noopener">GitHub</a>
     </nav>
@@ -62,10 +63,11 @@
     <div class="crumbs"><a href="../">Gritcode</a> / DeepSeek desktop app</div>
     <span class="eyebrow">DeepSeek desktop app</span>
     <h1>The DeepSeek desktop app built for coding</h1>
-    <p class="lead">Gritcode is a free, open-source <strong>DeepSeek GUI for macOS and Linux</strong>. It turns DeepSeek V4 Pro and V4.1 Flash into a full coding agent that runs your shell, edits files, searches the web and launches your app. It's a native app and a 3.5&nbsp;MB download.</p>
+    <p class="lead">Gritcode is a free, open-source <strong>DeepSeek GUI for macOS and Linux</strong>. It turns DeepSeek V4 Pro and V4.1 Flash into a full coding agent that runs your shell, edits files, searches the web and launches your app. It's a native app and a 4.1&nbsp;MB download.</p>
     <div class="cta-row">
       <a class="btn btn-primary btn-lg" data-asset="dmg" href="https://github.com/lszl84/gritcode/releases/latest">Download for macOS</a>
       <a class="btn btn-ghost btn-lg" data-asset="deb" href="https://github.com/lszl84/gritcode/releases/latest">Linux .deb</a>
+      <a class="btn btn-ghost btn-lg" data-asset="pkg.tar.zst" href="https://github.com/lszl84/gritcode/releases/latest">Arch / Omarchy</a>
       <a class="btn btn-ghost btn-lg" href="https://platform.deepseek.com/" rel="noopener">Get a DeepSeek API key</a>
     </div>
   </div>
@@ -94,7 +96,7 @@
       <li><strong>Built-in editor.</strong> A file tree and a syntax-highlighted editor sit beside the chat, so you can review what DeepSeek wrote.</li>
       <li><strong>▶ Play button.</strong> Once the agent has your project running, one click builds and runs it with no tokens spent.</li>
       <li><strong>Sessions and memory.</strong> Every project keeps its history, and DeepSeek can search your past work across projects.</li>
-      <li><strong>Native and tiny.</strong> The app takes 10.5&nbsp;MB on disk and 58&nbsp;MB of RAM at rest. There's no Electron and no browser tab.</li>
+      <li><strong>Native and tiny.</strong> The app takes 15.7&nbsp;MB on disk and 58&nbsp;MB of RAM at rest. There's no Electron and no browser tab.</li>
     </ul>
 
     <h2 id="setup">Set up DeepSeek in 2 minutes</h2>
@@ -131,6 +133,7 @@
       <li><strong>Vision.</strong> Screenshots you drop in are sent to a DeepSeek vision model so the agent can see your UI.</li>
       <li><strong>No middleman.</strong> Requests go straight from your machine to DeepSeek, with no proxy and no markup.</li>
     </ul>
+    <p>Need a European provider, or working during DeepSeek's peak hours? Gritcode also runs <a href="../mistral/">Mistral 5</a>. See <a href="../mistral-vs-deepseek/">Mistral vs DeepSeek</a> for prices and data location.</p>
 
     <h2 id="pro-vs-flash">DeepSeek V4 Pro vs V4.1 Flash</h2>
     <p>V4.1 Flash is the latest version of DeepSeek V4 Flash. Both models appear in Gritcode's Model menu as soon as your key is set.</p>
@@ -153,7 +156,7 @@
     <h3>Is there a DeepSeek desktop app for Mac?</h3>
     <p>Yes. Gritcode runs on macOS 14 or later on Apple Silicon as a signed .dmg, and connects to DeepSeek V4 Pro and V4.1 Flash with your API key.</p>
     <h3>Is there a DeepSeek desktop app for Linux?</h3>
-    <p>Yes. Gritcode ships a .deb for Ubuntu 24.04 or later and recent Debian, and builds from source on other distributions. See <a href="../linux/">Gritcode for Linux</a>.</p>
+    <p>Yes. Gritcode ships a .deb for Ubuntu 24.04 or later and recent Debian and a pacman package for Arch Linux and Omarchy, and builds from source on other distributions. See <a href="../linux/">Gritcode for Linux</a>.</p>
     <h3>What about Windows?</h3>
     <p>Gritcode currently ships for macOS and Linux.</p>
     <h3>Does Gritcode charge extra for DeepSeek?</h3>
@@ -172,7 +175,7 @@
     <div class="cta-band">
       <div>
         <h2>Put DeepSeek V4 to work.</h2>
-        <p>Free, open source, 3.5&nbsp;MB. Built by one developer and funded by sponsors.</p>
+        <p>Free, open source, 4.1&nbsp;MB. Built by one developer and funded by sponsors.</p>
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="../#download">Download Gritcode</a>
@@ -200,6 +203,7 @@
           <li><a href="../features/">Features</a></li>
           <li><a href="../#download">Download</a></li>
           <li><a href="../deepseek/">DeepSeek desktop app</a></li>
+          <li><a href="../mistral/">Mistral coding agent</a></li>
           <li><a href="../linux/">Gritcode for Linux</a></li>
           <li><a href="https://github.com/lszl84/gritcode/releases" rel="noopener">Changelog</a></li>
         </ul>
@@ -217,6 +221,7 @@
         <h4>Guides</h4>
         <ul>
           <li><a href="../claude-code-deepseek/">Claude Code with DeepSeek</a></li>
+          <li><a href="../mistral-vs-deepseek/">Mistral vs DeepSeek</a></li>
           <li><a href="../agent-harness/">What is an agent harness?</a></li>
           <li><a href="../deepseek/#setup">Set up DeepSeek</a></li>
           <li><a href="../linux/#install">Install on Linux</a></li>
@@ -234,7 +239,7 @@
     </div>
     <div class="fine">
       <span>© 2026 Luke · <a href="https://devmindscape.com" rel="noopener">DevMindscape: custom software for small businesses</a> · Licensed under <a href="https://github.com/lszl84/gritcode/blob/main/LICENSE" rel="noopener">GPLv3</a></span>
-      <span>DeepSeek, Claude, Cursor and Kilo are trademarks of their respective owners.</span>
+      <span>DeepSeek, Mistral, Claude, Cursor and Kilo are trademarks of their respective owners.</span>
     </div>
   </div>
 </footer>

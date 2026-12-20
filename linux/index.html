@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Linux AI Coding Agent — Native GUI for Ubuntu | Gritcode</title>
-<meta name="description" content="Gritcode is a native GTK AI coding agent for Linux: a lightweight GUI alternative to Claude Code for Ubuntu and Debian. Free, open source, DeepSeek V4.">
+<meta name="description" content="Gritcode is a native GTK AI coding agent for Linux: a lightweight GUI alternative to Claude Code for Ubuntu, Debian, Arch and Omarchy. Free and open source.">
 <link rel="canonical" href="https://gritcode.ai/linux/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="A native AI coding agent for Linux — Gritcode">
-<meta property="og:description" content="Native GTK, a sub-1 MB .deb, DeepSeek V4 or a free model. A GUI coding agent that feels at home on Linux.">
+<meta property="og:description" content="Native GTK, a 1.5 MB .deb, DeepSeek V4 or a free model. A GUI coding agent that feels at home on Linux.">
 <meta property="og:url" content="https://gritcode.ai/linux/">
 <meta name="theme-color" content="#0a0b0d">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -28,9 +28,10 @@
   {"@type":"ListItem","position":2,"name":"Linux","item":"https://gritcode.ai/linux/"}]},
  {"@type":"VideoObject","name":"Gritcode on Debian 13 with Xfce","description":"Time-lapse of Gritcode, a native AI coding agent, building a wxPython app on Debian 13 with the Xfce desktop, ending with the agent's verification report.","thumbnailUrl":"https://gritcode.ai/media/linux-xfce.webp","contentUrl":"https://gritcode.ai/media/linux-xfce.mp4","uploadDate":"2026-09-14","duration":"PT49S"},
  {"@type":"FAQPage","mainEntity":[
-  {"@type":"Question","name":"Does Gritcode run on Linux?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gritcode ships a .deb package for Ubuntu and Debian and can be built from source on other distributions. It uses native GTK widgets."}},
-  {"@type":"Question","name":"Is there a Claude Code GUI for Linux?","acceptedAnswer":{"@type":"Answer","text":"Anthropic's Claude Desktop has a Linux beta for Ubuntu and Debian. Gritcode is an open-source, native alternative that runs DeepSeek V4 or a free model instead of Claude."}},
-  {"@type":"Question","name":"Are there Fedora or Arch packages?","acceptedAnswer":{"@type":"Answer","text":"Not yet. On Fedora, Arch and other distributions, build Gritcode from source with CMake."}},
+  {"@type":"Question","name":"Does Gritcode run on Linux?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gritcode ships a .deb package for Ubuntu and Debian and a pacman package for Arch Linux and Omarchy, and can be built from source on other distributions. It uses native GTK widgets."}},
+  {"@type":"Question","name":"Is there a Claude Code GUI for Linux?","acceptedAnswer":{"@type":"Answer","text":"Anthropic's Claude Desktop has a Linux beta for Ubuntu and Debian. Gritcode is an open-source, native alternative that runs DeepSeek, Mistral or a free model. It can also run Claude through your installed Claude Code and show its work in the same window."}},
+  {"@type":"Question","name":"Does Gritcode work on Omarchy?","acceptedAnswer":{"@type":"Answer","text":"Yes. Install the Arch package with pacman. On Omarchy, Gritcode takes its colours from your active theme and recolours when you switch themes."}},
+  {"@type":"Question","name":"Are there Fedora or Arch packages?","acceptedAnswer":{"@type":"Answer","text":"There is an Arch package: download the .pkg.tar.zst from GitHub Releases and install it with sudo pacman -U. There is no Fedora package yet, so on Fedora and other distributions build Gritcode from source with CMake."}},
   {"@type":"Question","name":"Where does Gritcode store my API key on Linux?","acceptedAnswer":{"@type":"Answer","text":"In your desktop keyring through the Secret Service API, for example GNOME Keyring, not in a plain-text file."}}
  ]}
 ]}
@@ -45,6 +46,7 @@
       <a href="../features/">Features</a>
       <a href="../compare/">Compare</a>
       <a href="../deepseek/">DeepSeek</a>
+      <a href="../mistral/">Mistral</a>
       <a href="../linux/" aria-current="page">Linux</a>
       <a href="https://github.com/lszl84/gritcode" rel="noopener">GitHub</a>
     </nav>
@@ -60,9 +62,10 @@
     <div class="crumbs"><a href="../">Gritcode</a> / Linux</div>
     <span class="eyebrow">Linux</span>
     <h1>A native AI coding agent for Linux</h1>
-    <p class="lead">Gritcode is a <strong>GUI coding agent that feels at home on the Linux desktop</strong>: native GTK widgets, a sub-1&nbsp;MB .deb, and no Electron. It's free, open source and runs DeepSeek V4, or a free model with no API key.</p>
+    <p class="lead">Gritcode is a <strong>GUI coding agent that feels at home on the Linux desktop</strong>: native GTK widgets, small packages for Ubuntu, Debian, Arch and Omarchy, and no Electron. It's free, open source and runs DeepSeek V4 or Mistral 5 with your own key, or a free model with no API key.</p>
     <div class="cta-row">
-      <a class="btn btn-primary btn-lg" data-asset="deb" href="https://github.com/lszl84/gritcode/releases/latest">Download .deb <small data-size>0.9 MB</small></a>
+      <a class="btn btn-primary btn-lg" data-asset="deb" href="https://github.com/lszl84/gritcode/releases/latest">Download .deb <small data-size>1.5 MB</small></a>
+      <a class="btn btn-ghost btn-lg" data-asset="pkg.tar.zst" href="https://github.com/lszl84/gritcode/releases/latest">Arch / Omarchy <small data-size>1.6 MB</small></a>
       <a class="btn btn-ghost btn-lg" href="#source">Build from source</a>
       <a class="btn btn-ghost btn-lg" href="https://github.com/lszl84/gritcode" rel="noopener">GitHub</a>
     </div>
@@ -86,10 +89,11 @@
   <div class="wrap prose">
     <h2 id="why">Why Linux developers pick Gritcode</h2>
     <ul>
-      <li><strong>Native GTK, not a browser engine.</strong> It follows your GTK theme, including dark mode, and starts instantly.</li>
-      <li><strong>Tiny.</strong> The .deb is under 1&nbsp;MB, and the app uses about 70&nbsp;MB of RAM on Linux, depending on session size.</li>
+      <li><strong>Native GTK, not a browser engine.</strong> It follows your GTK theme, including dark mode, and starts instantly. On Omarchy it takes its colours from your active theme.</li>
+      <li><strong>Tiny.</strong> The .deb is 1.5&nbsp;MB, and the app uses about 70&nbsp;MB of RAM on Linux, depending on session size.</li>
       <li><strong>Your shell, your tools.</strong> The agent runs commands with your login shell's environment, so your PATH, toolchains and virtualenvs just work.</li>
       <li><strong>Keys in your keyring.</strong> API keys go through the Secret Service API (GNOME Keyring and compatible providers), not a dotfile.</li>
+      <li><strong>A native window for Claude Code.</strong> If you use Claude Code, pick a Claude model and Gritcode runs it for you, showing its work in the same GTK app.</li>
       <li><strong>Open source, GPLv3.</strong> Build it yourself on any distribution.</li>
     </ul>
 
@@ -99,7 +103,7 @@
       <table>
         <thead><tr><th scope="col">App</th><th scope="col">Linux GUI</th><th scope="col">Technology</th><th scope="col">Open source</th></tr></thead>
         <tbody>
-          <tr><th scope="row" class="me">Gritcode</th><td class="me">Stable .deb; build from source anywhere</td><td class="me">Native GTK (C++20, wxWidgets)</td><td class="me">Yes, GPLv3</td></tr>
+          <tr><th scope="row" class="me">Gritcode</th><td class="me">Stable .deb and Arch package; build from source anywhere</td><td class="me">Native GTK (C++20, wxWidgets)</td><td class="me">Yes, GPLv3</td></tr>
           <tr><th scope="row">Claude Desktop</th><td>Beta for Ubuntu and Debian (since June 2026)</td><td>Electron</td><td>No</td></tr>
           <tr><th scope="row">Cursor</th><td>Yes (full IDE)</td><td>Electron (VS Code fork)</td><td>No</td></tr>
           <tr><th scope="row">OpenAI Codex app</th><td>macOS and Windows only at the time of writing</td><td>—</td><td>—</td></tr>
@@ -115,7 +119,15 @@
       <li><strong>Launch Gritcode</strong> from your application menu, pick a project folder and start prompting. The free model works right away.</li>
     </ol>
 
-    <h2 id="source">Build from source (Fedora, Arch and others)</h2>
+    <h2 id="arch">Install on Arch Linux or Omarchy</h2>
+    <ol class="steps">
+      <li><strong>Download the package</strong> (<code>gritcode-*-x86_64.pkg.tar.zst</code>) from the Arch / Omarchy button above or from <a href="https://github.com/lszl84/gritcode/releases/latest" rel="noopener">GitHub Releases</a>.</li>
+      <li><strong>Install it with pacman,</strong> which pulls in the dependencies:<pre><code>sudo pacman -U ./gritcode-*-x86_64.pkg.tar.zst</code></pre></li>
+      <li><strong>Launch Gritcode</strong> from your launcher, pick a project folder and start prompting. The free model works right away.</li>
+    </ol>
+    <p>On <a href="https://omarchy.org" rel="noopener">Omarchy</a>, Gritcode takes its colours from your active theme: chat, tool calls, links, selections and editor syntax highlighting all follow it, and switching themes recolours Gritcode at once, with no restart. The package also states which wxWidgets series it was built for, so pacman flags a wxWidgets jump instead of leaving you with an app that won't start.</p>
+
+    <h2 id="source">Build from source (Fedora and others)</h2>
     <p>On Debian and Ubuntu:</p>
 <pre><code>sudo apt install build-essential cmake ninja-build pkg-config \
     libwxgtk3.2-dev libgtk-3-dev libcurl4-openssl-dev \
@@ -124,18 +136,20 @@ git clone https://github.com/lszl84/gritcode.git && cd gritcode
 cmake --preset release
 cmake --build --preset release
 ./build/gritcode</code></pre>
-    <p>On other distributions, install the equivalent development packages for wxWidgets 3.2 (GTK 3), GTK 3, libcurl, SQLite and libsecret, plus CMake and Ninja, then run the same <code>cmake</code> commands. Distro packages such as AUR or Flathub aren't available yet. Contributions are welcome.</p>
+    <p>On other distributions, install the equivalent development packages for wxWidgets 3.2 or later (GTK 3), GTK 3, libcurl, SQLite and libsecret, plus CMake and Ninja, then run the same <code>cmake</code> commands. Gritcode isn't on the AUR or Flathub yet. Contributions are welcome.</p>
 
     <h2 id="models">Set up a model</h2>
-    <p>Gritcode starts on the <strong>Kilo Free</strong> model, with no key and no sign-up. For more power, click the <img class="ico-inline" src="../assets/gear.svg" alt="gear icon"> gear button in the bottom toolbar, add a DeepSeek API key in Settings, and choose DeepSeek V4 Pro or V4.1 Flash. <a href="../deepseek/">More about using DeepSeek in Gritcode →</a></p>
+    <p>Gritcode starts on the <strong>Kilo Free</strong> model, with no key and no sign-up. For more power, click the <img class="ico-inline" src="../assets/gear.svg" alt="gear icon"> gear button in the bottom toolbar, add a DeepSeek or Mistral API key in Settings, and choose a model. <a href="../deepseek/">Using DeepSeek in Gritcode →</a> · <a href="../mistral/">Using Mistral in Gritcode →</a></p>
 
     <h2 id="faq">FAQ</h2>
     <h3>Does Gritcode run on Linux?</h3>
-    <p>Yes. Gritcode ships a .deb package for Ubuntu and Debian and can be built from source on other distributions. It uses native GTK widgets.</p>
+    <p>Yes. Gritcode ships a .deb package for Ubuntu and Debian and a pacman package for Arch Linux and Omarchy, and can be built from source on other distributions. It uses native GTK widgets.</p>
     <h3>Is there a Claude Code GUI for Linux?</h3>
-    <p>Anthropic's Claude Desktop has a Linux beta for Ubuntu and Debian. Gritcode is an open-source, native alternative that runs DeepSeek V4 or a free model instead of Claude. See <a href="../compare/claude-code/">Gritcode vs Claude Code</a>.</p>
+    <p>Anthropic's Claude Desktop has a Linux beta for Ubuntu and Debian. Gritcode is an open-source, native alternative that runs DeepSeek, Mistral or a free model. It can also run Claude through your installed Claude Code and show its work in the same window. See <a href="../compare/claude-code/">Gritcode vs Claude Code</a>.</p>
+    <h3>Does Gritcode work on Omarchy?</h3>
+    <p>Yes. Install the Arch package with pacman. On Omarchy, Gritcode takes its colours from your active theme and recolours when you switch themes. <a href="#arch">Install steps</a>.</p>
     <h3>Are there Fedora or Arch packages?</h3>
-    <p>Not yet. On Fedora, Arch and other distributions, build Gritcode from source with CMake.</p>
+    <p>There is an Arch package: download the <code>.pkg.tar.zst</code> from <a href="https://github.com/lszl84/gritcode/releases/latest" rel="noopener">GitHub Releases</a> and install it with <code>sudo pacman -U</code>. There is no Fedora package yet, so on Fedora and other distributions build Gritcode from source with CMake.</p>
     <h3>Where does Gritcode store my API key on Linux?</h3>
     <p>In your desktop keyring through the Secret Service API, for example GNOME Keyring, not in a plain-text file.</p>
   </div>
@@ -146,10 +160,11 @@ cmake --build --preset release
     <div class="cta-band">
       <div>
         <h2>Bring a native agent to your Linux desktop.</h2>
-        <p>Free, open source, under 1&nbsp;MB to download.</p>
+        <p>Free, open source, a 1.5&nbsp;MB download.</p>
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" data-asset="deb" href="https://github.com/lszl84/gritcode/releases/latest">Download .deb</a>
+        <a class="btn btn-ghost" data-asset="pkg.tar.zst" href="https://github.com/lszl84/gritcode/releases/latest">Arch / Omarchy</a>
         <a class="btn btn-sponsor" href="../sponsor/">♥ Sponsor</a>
       </div>
     </div>
@@ -174,6 +189,7 @@ cmake --build --preset release
           <li><a href="../features/">Features</a></li>
           <li><a href="../#download">Download</a></li>
           <li><a href="../deepseek/">DeepSeek desktop app</a></li>
+          <li><a href="../mistral/">Mistral coding agent</a></li>
           <li><a href="../linux/">Gritcode for Linux</a></li>
           <li><a href="https://github.com/lszl84/gritcode/releases" rel="noopener">Changelog</a></li>
         </ul>
@@ -191,6 +207,7 @@ cmake --build --preset release
         <h4>Guides</h4>
         <ul>
           <li><a href="../claude-code-deepseek/">Claude Code with DeepSeek</a></li>
+          <li><a href="../mistral-vs-deepseek/">Mistral vs DeepSeek</a></li>
           <li><a href="../agent-harness/">What is an agent harness?</a></li>
           <li><a href="../deepseek/#setup">Set up DeepSeek</a></li>
           <li><a href="../linux/#install">Install on Linux</a></li>
@@ -208,7 +225,7 @@ cmake --build --preset release
     </div>
     <div class="fine">
       <span>© 2026 Luke · <a href="https://devmindscape.com" rel="noopener">DevMindscape: custom software for small businesses</a> · Licensed under <a href="https://github.com/lszl84/gritcode/blob/main/LICENSE" rel="noopener">GPLv3</a></span>
-      <span>DeepSeek, Claude, Cursor and Kilo are trademarks of their respective owners.</span>
+      <span>DeepSeek, Mistral, Claude, Cursor and Kilo are trademarks of their respective owners.</span>
     </div>
   </div>
 </footer>

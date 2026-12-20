@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gritcode Features — AI Coding Agent with Editor, Play &amp; Memory</title>
-<meta name="description" content="Everything in Gritcode: agent tools, one-click Play, a built-in editor, session replay, cross-project memory, cheap long sessions, DeepSeek V4 and a free tier.">
+<meta name="description" content="Everything in Gritcode: agent tools, threads and subagents, one-click Play, a built-in editor, session replay, memory, DeepSeek, Mistral and a free tier.">
 <link rel="canonical" href="https://gritcode.ai/features/">
 <meta name="theme-color" content="#0a0b0d">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gritcode">
 <meta property="og:title" content="Gritcode features — a complete native agent harness">
-<meta property="og:description" content="Agent tools, one-click Play, built-in editor, session replay, cross-project memory and cheap long sessions, in a 10 MB native app.">
+<meta property="og:description" content="Agent tools, one-click Play, built-in editor, session replay, cross-project memory and cheap long sessions, in a 16 MB native app.">
 <meta property="og:url" content="https://gritcode.ai/features/">
 <meta property="og:image" content="https://gritcode.ai/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -38,6 +38,7 @@
       <a href="../features/" aria-current="page">Features</a>
       <a href="../compare/">Compare</a>
       <a href="../deepseek/">DeepSeek</a>
+      <a href="../mistral/">Mistral</a>
       <a href="../linux/">Linux</a>
       <a href="https://github.com/lszl84/gritcode" rel="noopener">GitHub</a>
     </nav>
@@ -52,7 +53,7 @@
   <div class="wrap">
     <div class="crumbs"><a href="../">Gritcode</a> / Features</div>
     <h1>Every feature of the Gritcode AI coding agent</h1>
-    <p class="lead">Gritcode is a complete <a href="../agent-harness/">coding agent harness</a>: an agent loop with real tools, an editor, a runner, persistent memory and careful context management, in a native app of about 10&nbsp;MB.</p>
+    <p class="lead">Gritcode is a complete <a href="../agent-harness/">coding agent harness</a>: an agent loop with real tools, an editor, a runner, persistent memory and careful context management, in a native app of about 16&nbsp;MB.</p>
   </div>
 </section>
 
@@ -77,9 +78,17 @@
       <li><strong>Shell:</strong> runs <code>bash</code> commands in your project folder, with your login shell's environment and PATH.</li>
       <li><strong>Files:</strong> reads, writes and edits files with exact string replacement, and lists directories.</li>
       <li><strong>Search:</strong> uses grep across your codebase, web search, and fetches URLs for docs and examples.</li>
-      <li><strong>Vision:</strong> drop screenshots into the message box and they're routed to a DeepSeek vision model.</li>
+      <li><strong>Vision:</strong> drop screenshots into the message box and they're routed to a DeepSeek or Mistral vision model.</li>
       <li><strong>Transparent:</strong> collapsible tool-call cards and thinking blocks, and you can cancel a turn at any time.</li>
       <li><strong>Streaming markdown:</strong> headings, tables, code blocks and inline formatting render live on a custom native canvas.</li>
+    </ul>
+
+    <h2 id="threads">Threads and subagents</h2>
+    <p>A folder can hold several conversations, and they all run at the same time. Start a new thread for an unrelated task and it begins with a clean context instead of the folder's whole history.</p>
+    <ul>
+      <li><strong>Threads</strong> live in the left pane, and each one keeps its own draft. A mark in the Session menu tells you when a thread finished or failed while you were elsewhere.</li>
+      <li><strong>Subagents:</strong> DeepSeek, Mistral and Kilo models can hand work to subagents that run in the background, and Claude Code's own subagents show up too. Each one appears under its parent thread with a live status line, and you can open it to follow along. Subagents read and research; edits stay with the parent.</li>
+      <li><strong>Project brief:</strong> the first new thread in a folder writes a short brief of the project, and every new thread starts with it.</li>
     </ul>
 
     <h2 id="run">Build and run: the ▶ Play button</h2>
@@ -96,15 +105,15 @@
     </ul>
 
     <h2 id="sessions">Sessions, export and replay</h2>
-    <p>Each project folder has its own session, saved automatically in SQLite and restored when you come back. Switch between projects from the Session menu.</p>
+    <p>Each project folder keeps its threads in SQLite, saved automatically and restored when you come back. Switch between projects from the Session menu.</p>
     <ul>
-      <li><strong>Export</strong> a whole session, images included, to one <code>.gritsession</code> file.</li>
+      <li><strong>Export</strong> a thread, images included, to one <code>.gritsession</code> file.</li>
       <li><strong>Load</strong> a session as a reference pane beside your current one.</li>
       <li><strong>Replay:</strong> click any prompt in the reference to copy it into the live session. Rebuild a project step by step, or share a working recipe with a teammate.</li>
     </ul>
 
     <h2 id="memory">Cross-project memory</h2>
-    <p>Every conversation is indexed with SQLite FTS5 full-text search. Gritcode gives the agent two tools, <code>grit_history_search</code> and <code>grit_history_fetch</code>, so it can find how you solved something last month in another repo and bring just that context into the current task. You can turn the history tools off in Settings.</p>
+    <p>Every conversation is indexed with SQLite FTS5 full-text search. Gritcode gives the agent two tools, <code>grit_history_search</code> and <code>grit_history_fetch</code>, so it can find how you solved something last month in another repo and bring just that context into the current task. It can search across all projects or just the folder's other threads. You can turn the history tools off in Settings.</p>
 
     <h2 id="context">Context management that keeps costs down</h2>
     <p>Long agent sessions get expensive when a harness re-sends too much. Gritcode sends the model only what it needs:</p>
@@ -120,14 +129,27 @@
     <ul>
       <li><strong>Kilo Free:</strong> no API key and no sign-up. It's the default for new users.</li>
       <li><strong>DeepSeek V4 Pro and V4.1 Flash:</strong> use your own key and pay DeepSeek directly.</li>
-      <li>The model list is fetched live from DeepSeek, so new models show up without an update.</li>
+      <li><strong>Mistral 5 Flash, 5 Nano and Large:</strong> use your own key and pay Mistral, a European provider, directly.</li>
+      <li><strong>Claude Opus and Sonnet:</strong> run through your own Claude Code install, billed to your own Claude account or API key.</li>
+      <li>The model lists are fetched live from DeepSeek and Mistral, so new models show up without an update.</li>
     </ul>
-    <p><a href="../deepseek/">Gritcode as a DeepSeek desktop app →</a></p>
+    <p><a href="../deepseek/">Gritcode as a DeepSeek desktop app →</a> · <a href="../mistral/">Gritcode with Mistral →</a></p>
+
+    <h2 id="claude">Claude, through your own Claude Code</h2>
+    <p>The Model menu also offers Claude Opus and Claude Sonnet. They run the <a href="https://code.claude.com/docs/en/setup" rel="noopener">Claude Code</a> you have installed (the <code>claude</code> command), so you need Claude Code installed and signed in. Gritcode never sees your Claude credentials, and usage goes to your own Claude account or API key.</p>
+    <ul>
+      <li><strong>Claude Code does the work, Gritcode shows it.</strong> Claude Code runs its own agent loop and tools, and they appear in the chat like Gritcode's own. Tools run without confirmation prompts, as with Gritcode's agent.</li>
+      <li><strong>▶ Play works the same.</strong> Gritcode gives Claude its <code>run_project</code> tool, so Claude can set up the run command.</li>
+      <li><strong>One session per thread.</strong> Each Gritcode thread resumes its own Claude Code session. Switch models in the middle of a thread and the other model gets a transcript of what happened.</li>
+      <li><strong>Subagents:</strong> Claude Code's subagents appear as threads under the one that started them.</li>
+      <li><strong>Project brief:</strong> written with Sonnet through the same install, so nothing goes to another provider.</li>
+      <li><strong>Effort:</strong> Claude's effort level is in Settings.</li>
+    </ul>
 
     <h2 id="native">A native app</h2>
     <ul>
       <li>C++20 and wxWidgets, with no Electron, Chromium or JavaScript runtime</li>
-      <li>About 10&nbsp;MB on disk and under 60&nbsp;MB of RAM at rest; event-driven, so it's idle when you are</li>
+      <li>About 16&nbsp;MB on disk and under 60&nbsp;MB of RAM at rest; event-driven, so it's idle when you are</li>
       <li>On macOS: the Tahoe look, with a transparent titlebar, SF Mono, overlay scrollbars and a self-contained .app with no Homebrew dependencies</li>
       <li>On Linux: native GTK widgets and a small .deb (<a href="../linux/">Linux guide</a>)</li>
       <li>Follows your system's dark or light theme</li>
@@ -148,7 +170,7 @@
     <div class="cta-band">
       <div>
         <h2>Try it in under a minute.</h2>
-        <p>3.5&nbsp;MB download. The free tier needs no account.</p>
+        <p>4.1&nbsp;MB download. The free tier needs no account.</p>
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="../#download">Download Gritcode</a>
@@ -176,6 +198,7 @@
           <li><a href="../features/">Features</a></li>
           <li><a href="../#download">Download</a></li>
           <li><a href="../deepseek/">DeepSeek desktop app</a></li>
+          <li><a href="../mistral/">Mistral coding agent</a></li>
           <li><a href="../linux/">Gritcode for Linux</a></li>
           <li><a href="https://github.com/lszl84/gritcode/releases" rel="noopener">Changelog</a></li>
         </ul>
@@ -193,6 +216,7 @@
         <h4>Guides</h4>
         <ul>
           <li><a href="../claude-code-deepseek/">Claude Code with DeepSeek</a></li>
+          <li><a href="../mistral-vs-deepseek/">Mistral vs DeepSeek</a></li>
           <li><a href="../agent-harness/">What is an agent harness?</a></li>
           <li><a href="../deepseek/#setup">Set up DeepSeek</a></li>
           <li><a href="../linux/#install">Install on Linux</a></li>
@@ -210,7 +234,7 @@
     </div>
     <div class="fine">
       <span>© 2026 Luke · <a href="https://devmindscape.com" rel="noopener">DevMindscape: custom software for small businesses</a> · Licensed under <a href="https://github.com/lszl84/gritcode/blob/main/LICENSE" rel="noopener">GPLv3</a></span>
-      <span>DeepSeek, Claude, Cursor and Kilo are trademarks of their respective owners.</span>
+      <span>DeepSeek, Mistral, Claude, Cursor and Kilo are trademarks of their respective owners.</span>
     </div>
   </div>
 </footer>

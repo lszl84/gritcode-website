@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gritcode vs Claude Code, Cursor &amp; DeepSeek Harness</title>
-<meta name="description" content="Looking for a Claude Code or Cursor alternative? See how Gritcode, a 10 MB open-source native coding agent, compares on size, RAM and price.">
+<meta name="description" content="Looking for a Claude Code or Cursor alternative? See how Gritcode, a 16 MB open-source native coding agent, compares on size, RAM and price.">
 <link rel="canonical" href="https://gritcode.ai/compare/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Gritcode vs Claude Code, Cursor & DeepSeek Harness">
-<meta property="og:description" content="A 10 MB native, open-source coding agent compared with the big names: size, RAM, models, price and openness.">
+<meta property="og:description" content="A 16 MB native, open-source coding agent compared with the big names: size, RAM, models, price and openness.">
 <meta property="og:url" content="https://gritcode.ai/compare/">
 <meta name="theme-color" content="#0a0b0d">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -42,6 +42,7 @@
       <a href="../features/">Features</a>
       <a href="../compare/" aria-current="page">Compare</a>
       <a href="../deepseek/">DeepSeek</a>
+      <a href="../mistral/">Mistral</a>
       <a href="../linux/">Linux</a>
       <a href="https://github.com/lszl84/gritcode" rel="noopener">GitHub</a>
     </nav>
@@ -56,7 +57,7 @@
   <div class="wrap">
     <div class="crumbs"><a href="../">Gritcode</a> / Compare</div>
     <h1>Gritcode vs Claude Code, Cursor and DeepSeek Harness</h1>
-    <p class="lead">They're all good tools, and Gritcode takes a different approach: a <strong>native, open-source agent harness</strong> that runs DeepSeek V4 for a fraction of the price, in an app just 1% the size of the Claude desktop app. Here's a straight comparison.</p>
+    <p class="lead">They're all good tools, and Gritcode takes a different approach: a <strong>native, open-source agent harness</strong> that runs DeepSeek V4 for a fraction of the price, in an app under 2% the size of the Claude desktop app. Here's a straight comparison.</p>
   </div>
 </section>
 
@@ -69,19 +70,19 @@
         </thead>
         <tbody>
           <tr><th scope="row">What it is</th><td class="me">Native desktop coding agent</td><td>Anthropic's agentic coding tool (terminal, IDEs, desktop app)</td><td>AI code editor based on VS Code</td><td>DeepSeek's plugin-based agent harness (developer preview)</td></tr>
-          <tr><th scope="row">App size on macOS</th><td class="me"><b>10.5 MB</b></td><td>892 MB (Claude desktop app)</td><td>1.36 GB</td><td>Runs via <code>npx</code> (Node.js)</td></tr>
+          <tr><th scope="row">App size on macOS</th><td class="me"><b>15.7 MB</b></td><td>892 MB (Claude desktop app)</td><td>1.36 GB</td><td>Runs via <code>npx</code> (Node.js)</td></tr>
           <tr><th scope="row">RAM at rest</th><td class="me"><b>58 MB</b></td><td>1.8 GB (Claude desktop app)</td><td>1.6 GB</td><td>Not measured</td></tr>
           <tr><th scope="row">UI technology</th><td class="me">Native C++20 / wxWidgets</td><td>Terminal UI; Electron desktop app</td><td>Electron (VS Code fork)</td><td>Local web app in your browser</td></tr>
           <tr><th scope="row">Open source</th><td class="me"><span class="yes">Yes</span>, GPLv3</td><td><span class="no">No</span></td><td><span class="no">No</span></td><td><span class="yes">Yes</span>, MIT</td></tr>
-          <tr><th scope="row">Models</th><td class="me">DeepSeek V4 Pro / V4.1 Flash, free Kilo model</td><td>Anthropic Claude models</td><td>Several providers</td><td>DeepSeek; pluggable providers</td></tr>
-          <tr><th scope="row">Pricing</th><td class="me">Free app; pay DeepSeek per token, or $0 on the free tier</td><td>Claude subscription or API usage</td><td>Subscription plans, limited free tier</td><td>Free; pay DeepSeek per token</td></tr>
+          <tr><th scope="row">Models</th><td class="me">DeepSeek V4, Mistral 5, free Kilo model</td><td>Anthropic Claude models</td><td>Several providers</td><td>DeepSeek; pluggable providers</td></tr>
+          <tr><th scope="row">Pricing</th><td class="me">Free app; pay DeepSeek or Mistral per token, or $0 on the free tier</td><td>Claude subscription or API usage</td><td>Subscription plans, limited free tier</td><td>Free; pay DeepSeek per token</td></tr>
           <tr><th scope="row">Account required</th><td class="me"><span class="yes">No</span></td><td>Yes</td><td>Yes</td><td>DeepSeek API key</td></tr>
           <tr><th scope="row">Built-in editor</th><td class="me">The essentials: file tree, syntax-highlighted editor, quick edits</td><td>No; works alongside your IDE</td><td>Full classic IDE (VS Code fork)</td><td>—</td></tr>
           <tr><th scope="row">One-click run</th><td class="me"><span class="yes">▶ Play</span>, no tokens used</td><td>Via agent commands</td><td>Via VS Code tasks and debugger</td><td>Via agent commands</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="table-note">Measured on an Apple Silicon Mac on 14 Sep 2026. App size is from Finder. RAM is the macOS physical memory footprint summed across each app's processes: Gritcode about 15 seconds after a fresh launch; Cursor idle about 20 minutes after launch (15 processes); the Claude desktop app idle after a fresh launch (13 processes). Product details change often, so check each vendor's site for current plans and features.</p>
+    <p class="table-note">Measured on an Apple Silicon Mac on 14 Sep 2026; Gritcode's app size was measured again on 20 Dec 2026 (v0.7). App size is from Finder. RAM is the macOS physical memory footprint summed across each app's processes: Gritcode about 15 seconds after a fresh launch; Cursor idle about 20 minutes after launch (15 processes); the Claude desktop app idle after a fresh launch (13 processes). Product details change often, so check each vendor's site for current plans and features.</p>
   </div>
 </section>
 
@@ -123,7 +124,7 @@
     <div class="cta-band">
       <div>
         <h2>See the difference yourself.</h2>
-        <p>Free, open source, 3.5&nbsp;MB. No account needed.</p>
+        <p>Free, open source, 4.1&nbsp;MB. No account needed.</p>
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="../#download">Download Gritcode</a>
@@ -151,6 +152,7 @@
           <li><a href="../features/">Features</a></li>
           <li><a href="../#download">Download</a></li>
           <li><a href="../deepseek/">DeepSeek desktop app</a></li>
+          <li><a href="../mistral/">Mistral coding agent</a></li>
           <li><a href="../linux/">Gritcode for Linux</a></li>
           <li><a href="https://github.com/lszl84/gritcode/releases" rel="noopener">Changelog</a></li>
         </ul>
@@ -168,6 +170,7 @@
         <h4>Guides</h4>
         <ul>
           <li><a href="../claude-code-deepseek/">Claude Code with DeepSeek</a></li>
+          <li><a href="../mistral-vs-deepseek/">Mistral vs DeepSeek</a></li>
           <li><a href="../agent-harness/">What is an agent harness?</a></li>
           <li><a href="../deepseek/#setup">Set up DeepSeek</a></li>
           <li><a href="../linux/#install">Install on Linux</a></li>
@@ -185,7 +188,7 @@
     </div>
     <div class="fine">
       <span>© 2026 Luke · <a href="https://devmindscape.com" rel="noopener">DevMindscape: custom software for small businesses</a> · Licensed under <a href="https://github.com/lszl84/gritcode/blob/main/LICENSE" rel="noopener">GPLv3</a></span>
-      <span>DeepSeek, Claude, Cursor and Kilo are trademarks of their respective owners.</span>
+      <span>DeepSeek, Mistral, Claude, Cursor and Kilo are trademarks of their respective owners.</span>
     </div>
   </div>
 </footer>

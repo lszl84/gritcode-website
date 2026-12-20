@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gritcode — Native AI Coding Agent &amp; Harness for DeepSeek</title>
-<meta name="description" content="Free, open-source AI coding agent for macOS &amp; Linux. A 10 MB native agent harness for DeepSeek V4 with a built-in editor, one-click Run and cross-project memory.">
+<meta name="description" content="Free, open-source AI coding agent for macOS &amp; Linux. A 16 MB native agent harness for DeepSeek V4 with a built-in editor, one-click Run and cross-project memory.">
 <link rel="canonical" href="https://gritcode.ai/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a0b0d">
@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gritcode">
-<meta property="og:title" content="Gritcode — the AI coding agent that fits in 10 MB">
+<meta property="og:title" content="Gritcode — the AI coding agent that fits in 16 MB">
 <meta property="og:description" content="A native, open-source agent harness for DeepSeek V4. Built-in editor, one-click Run, session replay, cross-project memory. Free tier, no sign-up.">
 <meta property="og:url" content="https://gritcode.ai/">
 <meta property="og:image" content="https://gritcode.ai/assets/og.png">
@@ -21,7 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Gritcode, a native AI coding agent, running on macOS">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Gritcode — the AI coding agent that fits in 10 MB">
+<meta name="twitter:title" content="Gritcode — the AI coding agent that fits in 16 MB">
 <meta name="twitter:description" content="Native, open-source agent harness for DeepSeek V4. No Electron. Free tier, no sign-up.">
 <meta name="twitter:image" content="https://gritcode.ai/assets/og.png">
 <link rel="stylesheet" href="assets/site.css?v=3">
@@ -37,13 +37,13 @@
       "description": "Native desktop AI coding agent and agent harness for DeepSeek V4. Built-in code editor, one-click build and run, shareable sessions and cross-project memory. Written in C++20 with wxWidgets — no Electron.",
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "AI coding agent",
-      "operatingSystem": "macOS 14 or later (Apple Silicon), Ubuntu, Debian",
+      "operatingSystem": "macOS 14 or later (Apple Silicon), Ubuntu, Debian, Arch Linux, Omarchy",
       "url": "https://gritcode.ai/",
       "downloadUrl": "https://github.com/lszl84/gritcode/releases/latest",
       "installUrl": "https://gritcode.ai/#download",
       "screenshot": "https://gritcode.ai/media/editor.webp",
       "image": "https://gritcode.ai/assets/og.png",
-      "fileSize": "10.5 MB",
+      "fileSize": "15.7 MB",
       "license": "https://www.gnu.org/licenses/gpl-3.0.html",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -56,8 +56,11 @@
         "Export and replay sessions as .gritsession files",
         "Cross-project memory with SQLite full-text search",
         "Context compaction to keep long agent sessions cheap",
-        "DeepSeek V4 Pro and V4.1 Flash, plus a free tier with no API key",
-        "Native app: about 10 MB on disk, under 60 MB of RAM at rest"
+        "DeepSeek V4 Pro and V4.1 Flash or Mistral 5 Flash, 5 Nano and Large with your own API key, plus a free tier with no API key",
+        "Threads: several conversations per folder, all running at the same time",
+        "Background subagents you can open and follow live",
+        "Claude Opus and Sonnet through your own Claude Code install",
+        "Native app: about 16 MB on disk, under 60 MB of RAM at rest"
       ]
     },
     {
@@ -117,12 +120,13 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "Is Gritcode free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Gritcode is free and open source under GPLv3. The default Kilo Free model works without an API key or sign-up. If you use DeepSeek V4, you pay DeepSeek directly for the tokens you use — Gritcode adds no markup." } },
+        { "@type": "Question", "name": "Is Gritcode free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Gritcode is free and open source under GPLv3. The default Kilo Free model works without an API key or sign-up. If you use DeepSeek or Mistral models, you pay the provider directly for the tokens you use — Gritcode adds no markup." } },
         { "@type": "Question", "name": "What is an AI agent harness?", "acceptedAnswer": { "@type": "Answer", "text": "An agent harness is the software around a language model that turns it into an agent: the loop that calls the model, the tools it can use (shell, files, search), context-window management, memory and the user interface. Gritcode is a coding agent harness built for DeepSeek V4." } },
-        { "@type": "Question", "name": "Which models does Gritcode support?", "acceptedAnswer": { "@type": "Answer", "text": "DeepSeek V4 Pro and DeepSeek V4.1 Flash with your own DeepSeek API key, plus a free Kilo model that needs no key. The DeepSeek model list is fetched live, so new models appear without an app update." } },
-        { "@type": "Question", "name": "Is Gritcode an alternative to Claude Code or Cursor?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, if you want an agentic coding assistant that is native, open source and inexpensive to run. Gritcode is about 10 MB on disk compared with 892 MB for the Claude desktop app and 1.36 GB for Cursor, and it runs DeepSeek models instead of a subscription." } },
+        { "@type": "Question", "name": "Which models does Gritcode support?", "acceptedAnswer": { "@type": "Answer", "text": "DeepSeek V4 Pro and V4.1 Flash with a DeepSeek API key, Mistral 5 Flash, 5 Nano and Large with a Mistral API key, plus a free Kilo model that needs no key. The model lists are fetched live, so new models appear without an app update. Gritcode can also run Claude through your own Claude Code install." } },
+        { "@type": "Question", "name": "Can Gritcode run Claude?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pick Claude Opus or Sonnet in the Model menu and Gritcode runs the Claude Code you have installed, on your own Claude account or API key. You need Claude Code installed and signed in, and Gritcode never sees your Claude credentials." } },
+        { "@type": "Question", "name": "Is Gritcode an alternative to Claude Code or Cursor?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, if you want an agentic coding assistant that is native, open source and inexpensive to run. Gritcode is about 16 MB on disk compared with 892 MB for the Claude desktop app and 1.36 GB for Cursor, and it runs DeepSeek models instead of a subscription." } },
         { "@type": "Question", "name": "Can I use DeepSeek with Claude Code instead?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. DeepSeek offers an Anthropic-compatible API that Claude Code can use through environment variables. Gritcode is the no-setup option: paste your DeepSeek key in Settings and start." } },
-        { "@type": "Question", "name": "Which platforms does Gritcode run on?", "acceptedAnswer": { "@type": "Answer", "text": "macOS 14 Sonoma or later on Apple Silicon (signed .dmg) and Linux (Ubuntu and Debian .deb). You can also build it from source with CMake." } },
+        { "@type": "Question", "name": "Which platforms does Gritcode run on?", "acceptedAnswer": { "@type": "Answer", "text": "macOS 14 Sonoma or later on Apple Silicon (signed .dmg) and Linux: a .deb for Ubuntu and Debian, and a pacman package for Arch Linux and Omarchy. You can also build it from source with CMake." } },
         { "@type": "Question", "name": "Who makes Gritcode?", "acceptedAnswer": { "@type": "Answer", "text": "Luke, an independent developer, with help from AI agents. Luke also runs DevMindscape (devmindscape.com), building custom software for small businesses: internal tools, customer portals and apps, at a fixed price. Describe what you need there and you get a quote within 2 working days." } },
         { "@type": "Question", "name": "How can I support Gritcode?", "acceptedAnswer": { "@type": "Answer", "text": "Sponsor the project on GitHub Sponsors (github.com/sponsors/lszl84) or support the author directly on Patreon (patreon.com/LukeDevMindscape). Starring the GitHub repository and sharing Gritcode also helps." } }
       ]
@@ -141,6 +145,7 @@
       <a href="features/">Features</a>
       <a href="compare/">Compare</a>
       <a href="deepseek/">DeepSeek</a>
+      <a href="mistral/">Mistral</a>
       <a href="linux/">Linux</a>
       <a href="https://github.com/lszl84/gritcode" rel="noopener">GitHub</a>
     </nav>
@@ -156,7 +161,7 @@
 <section class="hero">
   <div class="wrap">
     <a class="badge" href="https://github.com/lszl84/gritcode/releases/latest" rel="noopener"><b data-version>Latest</b> See what's new →</a>
-    <h1>The AI coding agent that fits in <span class="grad">10&nbsp;MB.</span></h1>
+    <h1>The AI coding agent that fits in <span class="grad">16&nbsp;MB.</span></h1>
     <p class="lead">Gritcode is a native desktop <strong>agent harness for DeepSeek V4</strong>, written in C++ instead of wrapped in Electron. It plans, writes, runs and fixes your code, then launches your app with one click. The free tier needs no sign-up.</p>
     <div class="cta-row">
       <a class="btn btn-primary btn-lg" data-asset="dmg" href="https://github.com/lszl84/gritcode/releases/latest">
@@ -164,6 +169,7 @@
         Download for macOS
       </a>
       <a class="btn btn-ghost btn-lg" data-asset="deb" href="https://github.com/lszl84/gritcode/releases/latest">Linux .deb</a>
+      <a class="btn btn-ghost btn-lg" data-asset="pkg.tar.zst" href="https://github.com/lszl84/gritcode/releases/latest">Arch / Omarchy</a>
       <a class="btn btn-ghost btn-lg" href="https://github.com/lszl84/gritcode" rel="noopener">
         <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
         GitHub
@@ -171,7 +177,7 @@
     </div>
     <div class="hero-meta">
       <span>Free &amp; open source (GPLv3)</span>
-      <span>macOS 14+ · Ubuntu · Debian</span>
+      <span>macOS 14+ · Ubuntu · Debian · Arch · Omarchy</span>
       <span>No account needed</span>
       <span><a href="sponsor/">♥ Funded by sponsors, not VCs</a></span>
     </div>
@@ -194,24 +200,24 @@
       <div>
         <span class="eyebrow">Native, not Electron</span>
         <h2>Everything an agent needs. Nothing you don't.</h2>
-        <p class="lead">Claude's desktop app takes up <strong>892&nbsp;MB</strong>. Cursor takes <strong>1.36&nbsp;GB</strong>. Gritcode is <strong>10.5&nbsp;MB</strong>: one C++20 binary built on wxWidgets. It opens instantly, uses no CPU while you think, and stays under 60&nbsp;MB of RAM. Cursor idles at about 1.6&nbsp;GB, and the Claude app at about 1.8&nbsp;GB.</p>
+        <p class="lead">Claude's desktop app takes up <strong>892&nbsp;MB</strong>. Cursor takes <strong>1.36&nbsp;GB</strong>. Gritcode is <strong>15.7&nbsp;MB</strong>: one C++20 binary built on wxWidgets. It opens instantly, uses no CPU while you think, and stays under 60&nbsp;MB of RAM. Cursor idles at about 1.6&nbsp;GB, and the Claude app at about 1.8&nbsp;GB.</p>
       </div>
       <figure class="bars" aria-label="App size on disk and RAM at rest">
         <div class="bars-label">App size on disk</div>
-        <div class="bar-row me"><span class="n">Gritcode</span><span class="bar"><i style="--w:.76%"></i></span><span class="v">10.5 MB</span></div>
+        <div class="bar-row me"><span class="n">Gritcode</span><span class="bar"><i style="--w:1.15%"></i></span><span class="v">15.7 MB</span></div>
         <div class="bar-row"><span class="n">Claude</span><span class="bar"><i style="--w:64.6%"></i></span><span class="v">892 MB</span></div>
         <div class="bar-row"><span class="n">Cursor</span><span class="bar"><i style="--w:100%"></i></span><span class="v">1.36 GB</span></div>
         <div class="bars-label">RAM at rest</div>
         <div class="bar-row me"><span class="n">Gritcode</span><span class="bar"><i style="--w:3.2%"></i></span><span class="v">58 MB</span></div>
         <div class="bar-row"><span class="n">Cursor</span><span class="bar"><i style="--w:87.4%"></i></span><span class="v">1.6 GB</span></div>
         <div class="bar-row"><span class="n">Claude</span><span class="bar"><i style="--w:100%"></i></span><span class="v">1.8 GB</span></div>
-        <figcaption class="dim">Measured on macOS, 14 Sep 2026. Size from Finder (<a href="media/finder-size.webp">screenshot</a>). RAM is the memory footprint summed over all of an app's processes while idle. <a href="compare/">Details</a>.</figcaption>
+        <figcaption class="dim">Claude and Cursor measured on macOS on 14 Sep 2026, Gritcode's size on 20 Dec 2026 (v0.7). Size is the app's size in Finder. RAM is the memory footprint summed over all of an app's processes while idle. <a href="compare/">Details</a>.</figcaption>
       </figure>
     </div>
     <div class="stats">
-      <div class="stat"><b>10.5 MB</b><span>installed app</span></div>
+      <div class="stat"><b>15.7 MB</b><span>installed app</span></div>
       <div class="stat"><b>58 MB</b><span>RAM at rest</span></div>
-      <div class="stat"><b>3.5 MB</b><span>macOS download</span></div>
+      <div class="stat"><b>4.1 MB</b><span>macOS download</span></div>
       <div class="stat"><b>$0</b><span>to start, no key</span></div>
     </div>
   </div>
@@ -309,14 +315,29 @@
         <p>Bash, read, write and edit files, list, grep, web search and URL fetch. Collapsible tool cards show exactly what ran and what came back.</p>
       </div>
       <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.7-.9L3 20l1.3-4.1A8.4 8.4 0 1 1 21 11.5z"/></svg></div>
+        <h3>Threads that run side by side</h3>
+        <p>A folder can hold several conversations, all running at once. Start a new thread for an unrelated task and it begins with a clean context.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></div>
+        <h3>Subagents you can watch</h3>
+        <p>The agent can hand research to subagents that work in the background. Each one shows up under its thread with a live status, and you can open it to follow along.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></div>
+        <h3>A brief for every new thread</h3>
+        <p>The first new thread in a folder writes a short brief of the project. Every later thread starts with it, so it knows the project from the first message.</p>
+      </div>
+      <div class="card">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
         <h3>It can see your screenshots</h3>
-        <p>Drag images into the message box. They're sent to a DeepSeek vision model, so the agent can see the UI bug you mean.</p>
+        <p>Drag images into the message box. They're sent to a DeepSeek or Mistral vision model, so the agent can see the UI bug you mean.</p>
       </div>
       <div class="card">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
         <h3>Native on every desktop</h3>
-        <p>The new Tahoe look on macOS and GTK on Linux. SF Mono code, overlay scrollbars, and it follows your dark or light theme.</p>
+        <p>The new Tahoe look on macOS and GTK on Linux. SF Mono code, overlay scrollbars, and it follows your dark or light theme, or your Omarchy theme.</p>
       </div>
       <div class="card">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M17 6l3 3M14 9l2 2"/></svg></div>
@@ -349,7 +370,7 @@
     <div class="section-head">
       <span class="eyebrow">Models</span>
       <h2>Frontier-class coding at DeepSeek prices.</h2>
-      <p class="lead">Gritcode connects straight to DeepSeek, so there's no middleman, markup or subscription. You can also start on the free tier with no API key at all.</p>
+      <p class="lead">Gritcode connects straight to DeepSeek or Mistral with your own key, so there's no middleman, markup or subscription. You can also start on the free tier with no API key at all, or run Claude through the Claude Code you already use.</p>
     </div>
     <div class="grid g3">
       <div class="card hl">
@@ -367,8 +388,23 @@
         <h3>DeepSeek V4 Pro</h3>
         <p>DeepSeek's strongest model for hard refactors and long agentic runs, with a context window of roughly a million tokens.</p>
       </div>
+      <div class="card">
+        <span class="tag blue">pay per token · EU provider</span>
+        <h3>Mistral 5 Flash</h3>
+        <p>The European competitor to DeepSeek V4.1 Flash: reasoning, image input and a million-token context, at one price all day.</p>
+      </div>
+      <div class="card">
+        <span class="tag blue">pay per token · EU provider</span>
+        <h3>Mistral 5 Nano</h3>
+        <p>Half the price of Mistral 5 Flash, with the same million-token context. For simple edits and quick questions.</p>
+      </div>
+      <div class="card">
+        <span class="tag blue">your Claude Code</span>
+        <h3>Claude Opus &amp; Sonnet</h3>
+        <p>Runs through the Claude Code you have installed, on your own Claude account. Gritcode never sees your Claude credentials.</p>
+      </div>
     </div>
-    <p class="more muted">The model list is fetched live from DeepSeek, so new models show up without an app update. <a href="deepseek/">Gritcode as a DeepSeek desktop app →</a></p>
+    <p class="more muted">The model lists are fetched live from DeepSeek and Mistral, so new models show up without an app update. <a href="deepseek/">Gritcode as a DeepSeek desktop app →</a> · <a href="mistral/">Gritcode with Mistral →</a> · <a href="mistral-vs-deepseek/">Mistral 5 Flash vs DeepSeek →</a> · <a href="features/#claude">Claude in Gritcode →</a></p>
   </div>
 </section>
 
@@ -388,11 +424,11 @@
       <div class="layer core">
         <div class="k">Gritcode harness</div>
         <div class="t">Agent loop that plans, acts, observes and repeats</div>
-        <div class="chips"><span>tool calls</span><span>context compaction</span><span>cross-project memory</span><span>run configs</span><span>session export</span></div>
+        <div class="chips"><span>tool calls</span><span>threads</span><span>subagents</span><span>context compaction</span><span>cross-project memory</span><span>run configs</span><span>session export</span></div>
       </div>
       <div class="link-arrow">↕</div>
       <div class="duo">
-        <div class="layer"><div class="k">Model</div><div class="t">DeepSeek V4 Pro · V4.1 Flash · Kilo Free</div></div>
+        <div class="layer"><div class="k">Model</div><div class="t">DeepSeek V4 · Mistral 5 · Claude · Kilo Free</div></div>
         <div class="layer"><div class="k">Your machine</div><div class="t">Shell, files, build tools, your running app</div></div>
       </div>
     </div>
@@ -440,18 +476,23 @@
     <div class="section-head">
       <span class="eyebrow">Download</span>
       <h2>Get Gritcode <span data-version></span></h2>
-      <p class="lead">It's a 3.5&nbsp;MB download. You'll be coding before an Electron app finishes updating.</p>
+      <p class="lead">It's a 4.1&nbsp;MB download. You'll be coding before an Electron app finishes updating.</p>
     </div>
-    <div class="dl">
+    <div class="dl" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
       <div class="dl-card">
         <div class="os"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><h3>macOS</h3></div>
         <p>macOS 14 Sonoma or later · Apple Silicon · signed .dmg</p>
-        <a class="btn btn-primary" data-asset="dmg" href="https://github.com/lszl84/gritcode/releases/latest">Download .dmg <small data-size>3.5 MB</small></a>
+        <a class="btn btn-primary" data-asset="dmg" href="https://github.com/lszl84/gritcode/releases/latest">Download .dmg <small data-size>4.1 MB</small></a>
       </div>
       <div class="dl-card">
         <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-5-6-5M12 19h8"/></svg><h3>Linux</h3></div>
         <p>Ubuntu 24.04+ · Debian · .deb package · <a href="linux/">Linux guide</a></p>
-        <a class="btn btn-primary" data-asset="deb" href="https://github.com/lszl84/gritcode/releases/latest">Download .deb <small data-size>0.9 MB</small></a>
+        <a class="btn btn-primary" data-asset="deb" href="https://github.com/lszl84/gritcode/releases/latest">Download .deb <small data-size>1.5 MB</small></a>
+      </div>
+      <div class="dl-card">
+        <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-5-6-5M12 19h8"/></svg><h3>Arch Linux · Omarchy</h3></div>
+        <p>x86_64 · pacman package · <a href="linux/#arch">install steps</a></p>
+        <a class="btn btn-primary" data-asset="pkg.tar.zst" href="https://github.com/lszl84/gritcode/releases/latest">Download .pkg.tar.zst <small data-size>1.6 MB</small></a>
       </div>
     </div>
     <p class="dl-note">Downloads come straight from <a href="https://github.com/lszl84/gritcode/releases" rel="noopener">GitHub Releases</a>, where you'll also find the changelog and older versions.</p>
@@ -486,13 +527,14 @@ open ./build/gritcode.app</code></pre>
       <h2>Questions, answered.</h2>
     </div>
     <div class="faq">
-      <details open><summary>Is Gritcode free?</summary><p>Yes. Gritcode is free and open source under GPLv3. The default Kilo Free model works without an API key or sign-up. If you use DeepSeek V4, you pay DeepSeek directly for the tokens you use, and Gritcode adds no markup.</p></details>
+      <details open><summary>Is Gritcode free?</summary><p>Yes. Gritcode is free and open source under GPLv3. The default Kilo Free model works without an API key or sign-up. If you use DeepSeek or Mistral models, you pay the provider directly for the tokens you use, and Gritcode adds no markup.</p></details>
       <details><summary>What is an AI agent harness?</summary><p>It's the software around a language model that turns it into an agent: the loop that calls the model, the tools it can use (shell, files, search), context-window management, memory and the interface. Gritcode is a coding agent harness built for DeepSeek V4.</p></details>
-      <details><summary>Which models does Gritcode support?</summary><p>DeepSeek V4 Pro and V4.1 Flash with your own DeepSeek API key, plus a free Kilo model that needs no key. The DeepSeek list is fetched live, so new models appear automatically.</p></details>
-      <details><summary>Is Gritcode an alternative to Claude Code or Cursor?</summary><p>Yes, if you want an agentic coding assistant that's native, open source and inexpensive to run. Gritcode is about 10&nbsp;MB on disk, compared with 892&nbsp;MB for the Claude desktop app and 1.36&nbsp;GB for Cursor, and it runs DeepSeek models instead of a subscription. <a href="compare/">Full comparison</a>.</p></details>
+      <details><summary>Which models does Gritcode support?</summary><p>DeepSeek V4 Pro and V4.1 Flash with a DeepSeek API key, <a href="mistral/">Mistral 5 Flash, 5 Nano and Large</a> with a Mistral API key, plus a free Kilo model that needs no key. The model lists are fetched live, so new models appear without an app update. Gritcode can also run Claude through your own Claude Code install.</p></details>
+      <details><summary>Can Gritcode run Claude?</summary><p>Yes. Pick Claude Opus or Sonnet in the Model menu and Gritcode runs the Claude Code you have installed, on your own Claude account or API key. You need Claude Code installed and signed in, and Gritcode never sees your Claude credentials. <a href="features/#claude">How Claude works in Gritcode</a>.</p></details>
+      <details><summary>Is Gritcode an alternative to Claude Code or Cursor?</summary><p>Yes, if you want an agentic coding assistant that's native, open source and inexpensive to run. Gritcode is about 16&nbsp;MB on disk, compared with 892&nbsp;MB for the Claude desktop app and 1.36&nbsp;GB for Cursor, and it runs DeepSeek models instead of a subscription. <a href="compare/">Full comparison</a>.</p></details>
       <details><summary>Can I use DeepSeek with Claude Code instead?</summary><p>Yes. DeepSeek offers an Anthropic-compatible API that Claude Code can use through environment variables. See our <a href="claude-code-deepseek/">Claude Code + DeepSeek guide</a>. Gritcode is the no-setup option: paste your DeepSeek key in Settings and start.</p></details>
-      <details><summary>Which platforms does Gritcode run on?</summary><p>macOS 14 Sonoma or later on Apple Silicon (signed .dmg), and Linux: Ubuntu and Debian (.deb). You can build it from source with CMake on either. <a href="linux/">More about Gritcode on Linux</a>.</p></details>
-      <details><summary>Where is my code sent?</summary><p>Only to the model provider you pick (DeepSeek or Kilo), as part of the conversation. Sessions and memory are stored locally in SQLite on your machine, and API keys live in your OS keyring.</p></details>
+      <details><summary>Which platforms does Gritcode run on?</summary><p>macOS 14 Sonoma or later on Apple Silicon (signed .dmg), and Linux: a .deb for Ubuntu and Debian, and a pacman package for Arch Linux and Omarchy. You can build it from source with CMake on any of them. <a href="linux/">More about Gritcode on Linux</a>.</p></details>
+      <details><summary>Where is my code sent?</summary><p>Only to the model provider you pick, as part of the conversation: DeepSeek, Mistral or Kilo, or Anthropic through your own Claude Code when you pick a Claude model. Gritcode's web search tool sends its queries to the Exa search service. Sessions and memory are stored locally in SQLite on your machine, and API keys live in your OS keyring.</p></details>
       <details><summary>Who makes Gritcode?</summary><p>Luke, an independent developer, with help from AI agents. Luke also runs <a href="https://devmindscape.com" rel="noopener">DevMindscape</a>, building custom software for small businesses: internal tools, customer portals and apps, at a fixed price. Describe what you need there and you get a quote within 2 working days.</p></details>
       <details><summary>How can I support Gritcode?</summary><p>Sponsor the project on <a href="https://github.com/sponsors/lszl84" rel="noopener">GitHub Sponsors</a> or support the author directly on <a href="https://patreon.com/LukeDevMindscape" rel="noopener">Patreon</a>. Starring the repo and sharing Gritcode helps too.</p></details>
     </div>
@@ -518,6 +560,7 @@ open ./build/gritcode.app</code></pre>
           <li><a href="features/">Features</a></li>
           <li><a href="#download">Download</a></li>
           <li><a href="deepseek/">DeepSeek desktop app</a></li>
+          <li><a href="mistral/">Mistral coding agent</a></li>
           <li><a href="linux/">Gritcode for Linux</a></li>
           <li><a href="https://github.com/lszl84/gritcode/releases" rel="noopener">Changelog</a></li>
         </ul>
@@ -535,6 +578,7 @@ open ./build/gritcode.app</code></pre>
         <h4>Guides</h4>
         <ul>
           <li><a href="claude-code-deepseek/">Claude Code with DeepSeek</a></li>
+          <li><a href="mistral-vs-deepseek/">Mistral vs DeepSeek</a></li>
           <li><a href="agent-harness/">What is an agent harness?</a></li>
           <li><a href="deepseek/#setup">Set up DeepSeek</a></li>
           <li><a href="linux/#install">Install on Linux</a></li>
@@ -552,7 +596,7 @@ open ./build/gritcode.app</code></pre>
     </div>
     <div class="fine">
       <span>© 2026 Luke · <a href="https://devmindscape.com" rel="noopener">DevMindscape: custom software for small businesses</a> · Licensed under <a href="https://github.com/lszl84/gritcode/blob/main/LICENSE" rel="noopener">GPLv3</a></span>
-      <span>DeepSeek, Claude, Cursor and Kilo are trademarks of their respective owners.</span>
+      <span>DeepSeek, Mistral, Claude, Cursor and Kilo are trademarks of their respective owners.</span>
     </div>
   </div>
 </footer>

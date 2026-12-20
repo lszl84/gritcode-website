@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gritcode vs Cursor — Lightweight Open-Source Cursor Alternative</title>
-<meta name="description" content="A lightweight, open-source Cursor alternative for the agentic era: the essentials of an IDE, none of the bloat, and DeepSeek V4. 10.5 MB vs 1.36 GB.">
+<meta name="description" content="A lightweight, open-source Cursor alternative for the agentic era: the essentials of an IDE, none of the bloat, and DeepSeek V4. 15.7 MB vs 1.36 GB.">
 <link rel="canonical" href="https://gritcode.ai/compare/cursor/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Gritcode vs Cursor">
@@ -27,10 +27,10 @@
   {"@type":"ListItem","position":1,"name":"Gritcode","item":"https://gritcode.ai/"},
   {"@type":"ListItem","position":2,"name":"Compare","item":"https://gritcode.ai/compare/"},
   {"@type":"ListItem","position":3,"name":"Gritcode vs Cursor","item":"https://gritcode.ai/compare/cursor/"}]},
- {"@type":"Article","headline":"Gritcode vs Cursor","datePublished":"2026-09-14","dateModified":"2026-09-14",
+ {"@type":"Article","headline":"Gritcode vs Cursor","datePublished":"2026-09-14","dateModified":"2026-12-20",
   "author":{"@type":"Person","name":"Luke","url":"https://devmindscape.com"},"image":"https://gritcode.ai/assets/og.png","mainEntityOfPage":"https://gritcode.ai/compare/cursor/"},
  {"@type":"FAQPage","mainEntity":[
-  {"@type":"Question","name":"Is Gritcode a free Cursor alternative?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gritcode is free and open source. You pay DeepSeek per token with your own key, or use the free Kilo model with no key at all."}},
+  {"@type":"Question","name":"Is Gritcode a free Cursor alternative?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gritcode is free and open source. You pay DeepSeek or Mistral per token with your own key, or use the free Kilo model with no key at all."}},
   {"@type":"Question","name":"Does Gritcode have a code editor?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gritcode has a file tree and an editor with tree-sitter syntax highlighting, smart indentation and save, next to the agent chat. It deliberately leaves out the rest of a classic IDE."}},
   {"@type":"Question","name":"Does Gritcode have tab autocomplete like Cursor?","acceptedAnswer":{"@type":"Answer","text":"No. Gritcode is agent-first: you describe the change and the agent makes it. If inline completions are central to how you work, Cursor is the better fit."}},
   {"@type":"Question","name":"Can I use Gritcode alongside VS Code or Cursor?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gritcode works on ordinary project folders, so you can keep your editor open for the occasional deep edit and let Gritcode's agent do the rest."}}
@@ -47,6 +47,7 @@
       <a href="../../features/">Features</a>
       <a href="../../compare/" aria-current="page">Compare</a>
       <a href="../../deepseek/">DeepSeek</a>
+      <a href="../../mistral/">Mistral</a>
       <a href="../../linux/">Linux</a>
       <a href="https://github.com/lszl84/gritcode" rel="noopener">GitHub</a>
     </nav>
@@ -62,7 +63,7 @@
     <div class="crumbs"><a href="../../">Gritcode</a> / <a href="../../compare/">Compare</a> / Cursor</div>
     <span class="eyebrow">Cursor alternative</span>
     <h1>Gritcode vs Cursor</h1>
-    <p class="lead">Cursor adds agents to a full classic IDE. Gritcode starts from the agent and keeps only the parts of an IDE you still need. It's a <strong>lightweight, open-source Cursor alternative</strong>: 10.5&nbsp;MB instead of 1.36&nbsp;GB.</p>
+    <p class="lead">Cursor adds agents to a full classic IDE. Gritcode starts from the agent and keeps only the parts of an IDE you still need. It's a <strong>lightweight, open-source Cursor alternative</strong>: 15.7&nbsp;MB instead of 1.36&nbsp;GB.</p>
   </div>
 </section>
 
@@ -93,12 +94,12 @@
         <thead><tr><th scope="col"></th><th scope="col" class="me">Gritcode</th><th scope="col">Cursor</th></tr></thead>
         <tbody>
           <tr><th scope="row">Type</th><td class="me">Agent-first desktop app</td><td>AI code editor (VS Code fork)</td></tr>
-          <tr><th scope="row">App size (macOS)</th><td class="me">10.5 MB</td><td>1.36 GB</td></tr>
+          <tr><th scope="row">App size (macOS)</th><td class="me">15.7 MB</td><td>1.36 GB</td></tr>
           <tr><th scope="row">RAM at rest</th><td class="me">58 MB</td><td>1.6 GB (15 processes)</td></tr>
           <tr><th scope="row">Technology</th><td class="me">Native C++20 / wxWidgets</td><td>Electron</td></tr>
           <tr><th scope="row">Editor</th><td class="me">The essentials: file tree, syntax highlighting, quick edits</td><td>Full IDE: extensions, debugger, tab completion</td></tr>
-          <tr><th scope="row">Models</th><td class="me">DeepSeek V4 Pro, V4.1 Flash, free Kilo model</td><td>Several providers</td></tr>
-          <tr><th scope="row">Pricing</th><td class="me">Free app; pay DeepSeek per token, or $0 on the free tier</td><td>Subscription plans, limited free tier</td></tr>
+          <tr><th scope="row">Models</th><td class="me">DeepSeek V4, Mistral 5, free Kilo model</td><td>Several providers</td></tr>
+          <tr><th scope="row">Pricing</th><td class="me">Free app; pay DeepSeek or Mistral per token, or $0 on the free tier</td><td>Subscription plans, limited free tier</td></tr>
           <tr><th scope="row">Open source</th><td class="me">Yes, GPLv3</td><td>No</td></tr>
           <tr><th scope="row">Platforms</th><td class="me">macOS, Linux</td><td>macOS, Windows, Linux</td></tr>
         </tbody>
@@ -117,7 +118,7 @@
     <ul>
       <li><strong>Focus.</strong> The agent comes first, with only the editor features you need to review and adjust its work.</li>
       <li><strong>▶ Play.</strong> One click builds and runs your project without spending tokens, and errors land back in the chat.</li>
-      <li><strong>Footprint.</strong> A 10.5&nbsp;MB native app that idles at 58&nbsp;MB of RAM, compared with a 1.36&nbsp;GB Electron IDE that idled at about 1.6&nbsp;GB of RAM in our test.</li>
+      <li><strong>Footprint.</strong> A 15.7&nbsp;MB native app that idles at 58&nbsp;MB of RAM, compared with a 1.36&nbsp;GB Electron IDE that idled at about 1.6&nbsp;GB of RAM in our test.</li>
       <li><strong>Price.</strong> No subscription. DeepSeek V4 is billed per token, and the free tier needs no key.</li>
       <li><strong>Openness.</strong> It's GPLv3, so you can read and change everything.</li>
     </ul>
@@ -127,14 +128,14 @@
 
     <h2>FAQ</h2>
     <h3>Is Gritcode a free Cursor alternative?</h3>
-    <p>Yes. Gritcode is free and open source. You pay DeepSeek per token with your own key, or use the free Kilo model with no key at all.</p>
+    <p>Yes. Gritcode is free and open source. You pay DeepSeek or Mistral per token with your own key, or use the free Kilo model with no key at all.</p>
     <h3>Does Gritcode have a code editor?</h3>
     <p>Yes. Gritcode has a file tree and an editor with tree-sitter syntax highlighting, smart indentation and save, next to the agent chat. It deliberately leaves out the rest of a classic IDE.</p>
     <h3>Does Gritcode have tab autocomplete like Cursor?</h3>
     <p>No. Gritcode is agent-first: you describe the change and the agent makes it. If inline completions are central to how you work, Cursor is the better fit.</p>
     <h3>Can I use Gritcode alongside VS Code or Cursor?</h3>
     <p>Yes. Gritcode works on ordinary project folders, so you can keep your editor open for the occasional deep edit and let Gritcode's agent do the rest.</p>
-    <p class="table-note">Measured on an Apple Silicon Mac on 14 Sep 2026. RAM is the macOS memory footprint summed over all of the app's processes while idle (Cursor: about 20 minutes after launch). Product details change often, so check Cursor's site for current plans.</p>
+    <p class="table-note">Measured on an Apple Silicon Mac on 14 Sep 2026; Gritcode's app size was measured again on 20 Dec 2026 (v0.7). RAM is the macOS memory footprint summed over all of the app's processes while idle (Cursor: about 20 minutes after launch). Product details change often, so check Cursor's site for current plans.</p>
     <aside class="author">
       <span class="eyebrow">About the author</span>
       <p>I'm Luke, the developer behind Gritcode. I also build custom software for small businesses: internal tools, customer portals and apps, at a fixed price. If your tools almost fit how your team works, I'll build the one that does.</p>
@@ -148,7 +149,7 @@
     <div class="cta-band">
       <div>
         <h2>Try the lightweight Cursor alternative.</h2>
-        <p>Free, open source, 3.5&nbsp;MB. No account needed.</p>
+        <p>Free, open source, 4.1&nbsp;MB. No account needed.</p>
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="../../#download">Download Gritcode</a>
@@ -176,6 +177,7 @@
           <li><a href="../../features/">Features</a></li>
           <li><a href="../../#download">Download</a></li>
           <li><a href="../../deepseek/">DeepSeek desktop app</a></li>
+          <li><a href="../../mistral/">Mistral coding agent</a></li>
           <li><a href="../../linux/">Gritcode for Linux</a></li>
           <li><a href="https://github.com/lszl84/gritcode/releases" rel="noopener">Changelog</a></li>
         </ul>
@@ -193,6 +195,7 @@
         <h4>Guides</h4>
         <ul>
           <li><a href="../../claude-code-deepseek/">Claude Code with DeepSeek</a></li>
+          <li><a href="../../mistral-vs-deepseek/">Mistral vs DeepSeek</a></li>
           <li><a href="../../agent-harness/">What is an agent harness?</a></li>
           <li><a href="../../deepseek/#setup">Set up DeepSeek</a></li>
           <li><a href="../../linux/#install">Install on Linux</a></li>
@@ -210,7 +213,7 @@
     </div>
     <div class="fine">
       <span>© 2026 Luke · <a href="https://devmindscape.com" rel="noopener">DevMindscape: custom software for small businesses</a> · Licensed under <a href="https://github.com/lszl84/gritcode/blob/main/LICENSE" rel="noopener">GPLv3</a></span>
-      <span>DeepSeek, Claude, Cursor and Kilo are trademarks of their respective owners.</span>
+      <span>DeepSeek, Mistral, Claude, Cursor and Kilo are trademarks of their respective owners.</span>
     </div>
   </div>
 </footer>
