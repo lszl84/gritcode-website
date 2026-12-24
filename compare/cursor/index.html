@@ -30,7 +30,7 @@
  {"@type":"Article","headline":"Gritcode vs Cursor","datePublished":"2026-09-14","dateModified":"2026-12-20",
   "author":{"@type":"Person","name":"Luke","url":"https://devmindscape.com"},"image":"https://gritcode.ai/assets/og.png","mainEntityOfPage":"https://gritcode.ai/compare/cursor/"},
  {"@type":"FAQPage","mainEntity":[
-  {"@type":"Question","name":"Is Gritcode a free Cursor alternative?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gritcode is free and open source. You pay DeepSeek or Mistral per token with your own key, or use the free Kilo model with no key at all."}},
+  {"@type":"Question","name":"Is Gritcode a free Cursor alternative?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gritcode is free and open source. You pay DeepSeek or Mistral per token with your own key, or use the free Kilo model or a model on your own machine with no key at all."}},
   {"@type":"Question","name":"Does Gritcode have a code editor?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gritcode has a file tree and an editor with tree-sitter syntax highlighting, smart indentation and save, next to the agent chat. It deliberately leaves out the rest of a classic IDE."}},
   {"@type":"Question","name":"Does Gritcode have tab autocomplete like Cursor?","acceptedAnswer":{"@type":"Answer","text":"No. Gritcode is agent-first: you describe the change and the agent makes it. If inline completions are central to how you work, Cursor is the better fit."}},
   {"@type":"Question","name":"Can I use Gritcode alongside VS Code or Cursor?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gritcode works on ordinary project folders, so you can keep your editor open for the occasional deep edit and let Gritcode's agent do the rest."}}
@@ -48,6 +48,7 @@
       <a href="../../compare/" aria-current="page">Compare</a>
       <a href="../../deepseek/">DeepSeek</a>
       <a href="../../mistral/">Mistral</a>
+      <a href="../../local/">Local</a>
       <a href="../../linux/">Linux</a>
       <a href="https://github.com/lszl84/gritcode" rel="noopener">GitHub</a>
     </nav>
@@ -98,8 +99,8 @@
           <tr><th scope="row">RAM at rest</th><td class="me">58 MB</td><td>1.6 GB (15 processes)</td></tr>
           <tr><th scope="row">Technology</th><td class="me">Native C++20 / wxWidgets</td><td>Electron</td></tr>
           <tr><th scope="row">Editor</th><td class="me">The essentials: file tree, syntax highlighting, quick edits</td><td>Full IDE: extensions, debugger, tab completion</td></tr>
-          <tr><th scope="row">Models</th><td class="me">DeepSeek V4, Mistral 5, free Kilo model</td><td>Several providers</td></tr>
-          <tr><th scope="row">Pricing</th><td class="me">Free app; pay DeepSeek or Mistral per token, or $0 on the free tier</td><td>Subscription plans, limited free tier</td></tr>
+          <tr><th scope="row">Models</th><td class="me">DeepSeek V4, Mistral 5, free Kilo model, local models</td><td>Several providers</td></tr>
+          <tr><th scope="row">Pricing</th><td class="me">Free app; pay DeepSeek or Mistral per token, or $0 on the free tier or a local model</td><td>Subscription plans, limited free tier</td></tr>
           <tr><th scope="row">Open source</th><td class="me">Yes, GPLv3</td><td>No</td></tr>
           <tr><th scope="row">Platforms</th><td class="me">macOS, Linux</td><td>macOS, Windows, Linux</td></tr>
         </tbody>
@@ -128,7 +129,7 @@
 
     <h2>FAQ</h2>
     <h3>Is Gritcode a free Cursor alternative?</h3>
-    <p>Yes. Gritcode is free and open source. You pay DeepSeek or Mistral per token with your own key, or use the free Kilo model with no key at all.</p>
+    <p>Yes. Gritcode is free and open source. You pay DeepSeek or Mistral per token with your own key, or use the free Kilo model or a model on your own machine with no key at all.</p>
     <h3>Does Gritcode have a code editor?</h3>
     <p>Yes. Gritcode has a file tree and an editor with tree-sitter syntax highlighting, smart indentation and save, next to the agent chat. It deliberately leaves out the rest of a classic IDE.</p>
     <h3>Does Gritcode have tab autocomplete like Cursor?</h3>
@@ -178,6 +179,7 @@
           <li><a href="../../#download">Download</a></li>
           <li><a href="../../deepseek/">DeepSeek desktop app</a></li>
           <li><a href="../../mistral/">Mistral coding agent</a></li>
+          <li><a href="../../local/">Local coding agent</a></li>
           <li><a href="../../linux/">Gritcode for Linux</a></li>
           <li><a href="https://github.com/lszl84/gritcode/releases" rel="noopener">Changelog</a></li>
         </ul>
@@ -196,6 +198,8 @@
         <ul>
           <li><a href="../../claude-code-deepseek/">Claude Code with DeepSeek</a></li>
           <li><a href="../../mistral-vs-deepseek/">Mistral vs DeepSeek</a></li>
+          <li><a href="../../local/setup/">Set up a local model</a></li>
+          <li><a href="../../local/vs-cloud/">Local vs cloud models</a></li>
           <li><a href="../../agent-harness/">What is an agent harness?</a></li>
           <li><a href="../../deepseek/#setup">Set up DeepSeek</a></li>
           <li><a href="../../linux/#install">Install on Linux</a></li>
@@ -213,7 +217,7 @@
     </div>
     <div class="fine">
       <span>© 2026 Luke · <a href="https://devmindscape.com" rel="noopener">DevMindscape: custom software for small businesses</a> · Licensed under <a href="https://github.com/lszl84/gritcode/blob/main/LICENSE" rel="noopener">GPLv3</a></span>
-      <span>DeepSeek, Mistral, Claude, Cursor and Kilo are trademarks of their respective owners.</span>
+      <span>DeepSeek, Mistral, Claude, Cursor, Kilo, Ollama and LM Studio are trademarks of their respective owners.</span>
     </div>
   </div>
 </footer>

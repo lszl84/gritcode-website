@@ -49,6 +49,7 @@
       <a href="../compare/">Compare</a>
       <a href="../deepseek/">DeepSeek</a>
       <a href="../mistral/">Mistral</a>
+      <a href="../local/">Local</a>
       <a href="../linux/">Linux</a>
       <a href="https://github.com/lszl84/gritcode" rel="noopener">GitHub</a>
     </nav>
@@ -145,6 +146,7 @@
     <p><strong>Mistral AI is a French company,</strong> and it serves its models itself. Its <a href="https://trust.mistral.ai/" rel="noopener">trust center</a> lists cloud infrastructure in France, Sweden, Norway, the Netherlands and Belgium, plus the United States for its US endpoint. On the standard endpoint Mistral doesn't commit to a processing location. For a guarantee it sells an <a href="https://docs.mistral.ai/inference/regional-inference" rel="noopener">EU endpoint</a> that keeps inference in data centres in EU and EFTA countries, for a 10% surcharge. Mistral <a href="https://mistral.ai/cloud/inference/" rel="noopener">says</a> data sent through its API isn't used to train its models.</p>
     <p><strong>DeepSeek is run by Hangzhou DeepSeek Artificial Intelligence Co., Ltd.,</strong> registered in China. Its <a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html" rel="noopener">privacy policy</a> says it collects, processes and stores personal data in the People's Republic of China.</p>
     <p><strong>In Gritcode,</strong> requests go from your machine straight to the provider you pick, with your own key and no Gritcode server in between. Gritcode calls Mistral's standard endpoint by default, and its EU endpoint when you tick <strong>Use Mistral's EU endpoint</strong> in Settings. More on the European side: <a href="../mistral/#eu">Mistral in Gritcode →</a></p>
+    <p>If your code can't go to either provider, Gritcode also runs models on your own machine: <a href="../local/vs-cloud/">local vs cloud models →</a></p>
 
     <h2 id="models">The models</h2>
     <p>Mistral 5 Flash and DeepSeek V4.1 Flash both have context windows of a million tokens. Mistral 5 Flash and Nano were released on 17 December 2026 and are in public preview, so expect changes. Mistral Large 4, Mistral's generally available large model, is in Gritcode's Model menu too, at $0.70 input and $2.10 output.</p>
@@ -207,6 +209,7 @@
           <li><a href="../#download">Download</a></li>
           <li><a href="../deepseek/">DeepSeek desktop app</a></li>
           <li><a href="../mistral/">Mistral coding agent</a></li>
+          <li><a href="../local/">Local coding agent</a></li>
           <li><a href="../linux/">Gritcode for Linux</a></li>
           <li><a href="https://github.com/lszl84/gritcode/releases" rel="noopener">Changelog</a></li>
         </ul>
@@ -225,6 +228,8 @@
         <ul>
           <li><a href="../claude-code-deepseek/">Claude Code with DeepSeek</a></li>
           <li><a href="../mistral-vs-deepseek/">Mistral vs DeepSeek</a></li>
+          <li><a href="../local/setup/">Set up a local model</a></li>
+          <li><a href="../local/vs-cloud/">Local vs cloud models</a></li>
           <li><a href="../agent-harness/">What is an agent harness?</a></li>
           <li><a href="../deepseek/#setup">Set up DeepSeek</a></li>
           <li><a href="../linux/#install">Install on Linux</a></li>
@@ -242,7 +247,7 @@
     </div>
     <div class="fine">
       <span>© 2026 Luke · <a href="https://devmindscape.com" rel="noopener">DevMindscape: custom software for small businesses</a> · Licensed under <a href="https://github.com/lszl84/gritcode/blob/main/LICENSE" rel="noopener">GPLv3</a></span>
-      <span>DeepSeek, Mistral, Claude, Cursor and Kilo are trademarks of their respective owners.</span>
+      <span>DeepSeek, Mistral, Claude, Cursor, Kilo, Ollama and LM Studio are trademarks of their respective owners.</span>
     </div>
   </div>
 </footer>

@@ -47,6 +47,7 @@
       <a href="../compare/">Compare</a>
       <a href="../deepseek/">DeepSeek</a>
       <a href="../mistral/">Mistral</a>
+      <a href="../local/">Local</a>
       <a href="../linux/" aria-current="page">Linux</a>
       <a href="https://github.com/lszl84/gritcode" rel="noopener">GitHub</a>
     </nav>
@@ -62,7 +63,7 @@
     <div class="crumbs"><a href="../">Gritcode</a> / Linux</div>
     <span class="eyebrow">Linux</span>
     <h1>A native AI coding agent for Linux</h1>
-    <p class="lead">Gritcode is a <strong>GUI coding agent that feels at home on the Linux desktop</strong>: native GTK widgets, small packages for Ubuntu, Debian, Arch and Omarchy, and no Electron. It's free, open source and runs DeepSeek V4 or Mistral 5 with your own key, or a free model with no API key.</p>
+    <p class="lead">Gritcode is a <strong>GUI coding agent that feels at home on the Linux desktop</strong>: native GTK widgets, small packages for Ubuntu, Debian, Arch and Omarchy, and no Electron. It's free, open source and runs DeepSeek V4 or Mistral 5 with your own key, a free model with no API key, or a model on your own machine.</p>
     <div class="cta-row">
       <a class="btn btn-primary btn-lg" data-asset="deb" href="https://github.com/lszl84/gritcode/releases/latest">Download .deb <small data-size>1.5 MB</small></a>
       <a class="btn btn-ghost btn-lg" data-asset="pkg.tar.zst" href="https://github.com/lszl84/gritcode/releases/latest">Arch / Omarchy <small data-size>1.6 MB</small></a>
@@ -94,6 +95,7 @@
       <li><strong>Your shell, your tools.</strong> The agent runs commands with your login shell's environment, so your PATH, toolchains and virtualenvs just work.</li>
       <li><strong>Keys in your keyring.</strong> API keys go through the Secret Service API (GNOME Keyring and compatible providers), not a dotfile.</li>
       <li><strong>A native window for Claude Code.</strong> If you use Claude Code, pick a Claude model and Gritcode runs it for you, showing its work in the same GTK app.</li>
+      <li><strong>Local models.</strong> Point it at a server such as llama.cpp, Ollama or vLLM, on this machine or another one on your network, and the agent runs on your own hardware. <a href="../local/">Gritcode with local models</a>.</li>
       <li><strong>Open source, GPLv3.</strong> Build it yourself on any distribution.</li>
     </ul>
 
@@ -129,7 +131,7 @@
 
     <h2 id="source">Build from source (Fedora and others)</h2>
     <p>On Debian and Ubuntu:</p>
-<pre><code>sudo apt install build-essential cmake ninja-build pkg-config \
+<pre><code>sudo apt install build-essential clang cmake ninja-build pkg-config \
     libwxgtk3.2-dev libgtk-3-dev libcurl4-openssl-dev \
     libsqlite3-dev libsecret-1-dev
 git clone https://github.com/lszl84/gritcode.git && cd gritcode
@@ -190,6 +192,7 @@ cmake --build --preset release
           <li><a href="../#download">Download</a></li>
           <li><a href="../deepseek/">DeepSeek desktop app</a></li>
           <li><a href="../mistral/">Mistral coding agent</a></li>
+          <li><a href="../local/">Local coding agent</a></li>
           <li><a href="../linux/">Gritcode for Linux</a></li>
           <li><a href="https://github.com/lszl84/gritcode/releases" rel="noopener">Changelog</a></li>
         </ul>
@@ -208,6 +211,8 @@ cmake --build --preset release
         <ul>
           <li><a href="../claude-code-deepseek/">Claude Code with DeepSeek</a></li>
           <li><a href="../mistral-vs-deepseek/">Mistral vs DeepSeek</a></li>
+          <li><a href="../local/setup/">Set up a local model</a></li>
+          <li><a href="../local/vs-cloud/">Local vs cloud models</a></li>
           <li><a href="../agent-harness/">What is an agent harness?</a></li>
           <li><a href="../deepseek/#setup">Set up DeepSeek</a></li>
           <li><a href="../linux/#install">Install on Linux</a></li>
@@ -225,7 +230,7 @@ cmake --build --preset release
     </div>
     <div class="fine">
       <span>© 2026 Luke · <a href="https://devmindscape.com" rel="noopener">DevMindscape: custom software for small businesses</a> · Licensed under <a href="https://github.com/lszl84/gritcode/blob/main/LICENSE" rel="noopener">GPLv3</a></span>
-      <span>DeepSeek, Mistral, Claude, Cursor and Kilo are trademarks of their respective owners.</span>
+      <span>DeepSeek, Mistral, Claude, Cursor, Kilo, Ollama and LM Studio are trademarks of their respective owners.</span>
     </div>
   </div>
 </footer>

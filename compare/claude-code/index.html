@@ -31,7 +31,7 @@
   "author":{"@type":"Person","name":"Luke","url":"https://devmindscape.com"},"image":"https://gritcode.ai/assets/og.png","mainEntityOfPage":"https://gritcode.ai/compare/claude-code/"},
  {"@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"Is Gritcode a free Claude Code alternative?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gritcode is free and open source under GPLv3. Its default Kilo Free model needs no API key; with your own DeepSeek or Mistral key you pay the provider per token and nothing to Gritcode."}},
-  {"@type":"Question","name":"Does Gritcode use Claude models?","acceptedAnswer":{"@type":"Answer","text":"Not on its own. Gritcode's agent runs DeepSeek V4, Mistral 5 and a free Kilo model. If you have Claude Code installed, Gritcode can also run Claude Opus and Sonnet through it, on your own Claude account."}},
+  {"@type":"Question","name":"Does Gritcode use Claude models?","acceptedAnswer":{"@type":"Answer","text":"Not on its own. Gritcode's agent runs DeepSeek V4, Mistral 5, a free Kilo model and models on your own machine. If you have Claude Code installed, Gritcode can also run Claude Opus and Sonnet through it, on your own Claude account."}},
   {"@type":"Question","name":"Can Claude Code run on DeepSeek instead?","acceptedAnswer":{"@type":"Answer","text":"Yes. DeepSeek offers an Anthropic-compatible API, and Claude Code can be pointed at it with a few environment variables."}},
   {"@type":"Question","name":"Can I use Gritcode and Claude Code together?","acceptedAnswer":{"@type":"Answer","text":"Yes. They work on ordinary project folders, so you can use Claude Code for some tasks and Gritcode for others in the same repository. Gritcode can also drive your Claude Code install directly: pick a Claude model, and Claude Code's tools and subagents show up in Gritcode's chat."}}
  ]}
@@ -48,6 +48,7 @@
       <a href="../../compare/" aria-current="page">Compare</a>
       <a href="../../deepseek/">DeepSeek</a>
       <a href="../../mistral/">Mistral</a>
+      <a href="../../local/">Local</a>
       <a href="../../linux/">Linux</a>
       <a href="https://github.com/lszl84/gritcode" rel="noopener">GitHub</a>
     </nav>
@@ -92,8 +93,8 @@
         <tbody>
           <tr><th scope="row">Made by</th><td class="me">Luke, an independent developer</td><td>Anthropic</td></tr>
           <tr><th scope="row">Interface</th><td class="me">Native desktop app (macOS, Linux)</td><td>Terminal, IDE extensions, Claude desktop app</td></tr>
-          <tr><th scope="row">Models</th><td class="me">DeepSeek V4, Mistral 5, free Kilo model; Claude through your Claude Code install</td><td>Claude models (can be pointed at DeepSeek)</td></tr>
-          <tr><th scope="row">Pricing</th><td class="me">Free app; pay DeepSeek or Mistral per token, or $0 on the free tier</td><td>Claude subscription or API usage</td></tr>
+          <tr><th scope="row">Models</th><td class="me">DeepSeek V4, Mistral 5, free Kilo model, local models; Claude through your Claude Code install</td><td>Claude models (can be pointed at DeepSeek)</td></tr>
+          <tr><th scope="row">Pricing</th><td class="me">Free app; pay DeepSeek or Mistral per token, or $0 on the free tier or a local model</td><td>Claude subscription or API usage</td></tr>
           <tr><th scope="row">Open source</th><td class="me">Yes, GPLv3</td><td>No</td></tr>
           <tr><th scope="row">App size (macOS)</th><td class="me">15.7 MB</td><td>892 MB (Claude desktop app)</td></tr>
           <tr><th scope="row">RAM at rest</th><td class="me">58 MB</td><td>1.8 GB (Claude desktop app)</td></tr>
@@ -132,7 +133,7 @@
     <h3>Is Gritcode a free Claude Code alternative?</h3>
     <p>Yes. Gritcode is free and open source under GPLv3. Its default Kilo Free model needs no API key; with your own DeepSeek or Mistral key you pay the provider per token and nothing to Gritcode.</p>
     <h3>Does Gritcode use Claude models?</h3>
-    <p>Not on its own. Gritcode's agent runs DeepSeek V4, Mistral 5 and a free Kilo model. If you have Claude Code installed, Gritcode can also run Claude Opus and Sonnet through it, on your own Claude account.</p>
+    <p>Not on its own. Gritcode's agent runs DeepSeek V4, Mistral 5, a free Kilo model and models on your own machine. If you have Claude Code installed, Gritcode can also run Claude Opus and Sonnet through it, on your own Claude account.</p>
     <h3>Can Claude Code run on DeepSeek instead?</h3>
     <p>Yes. DeepSeek offers an Anthropic-compatible API, and Claude Code can be pointed at it with a few environment variables. See <a href="../../claude-code-deepseek/">the setup guide</a>.</p>
     <h3>Can I use Gritcode and Claude Code together?</h3>
@@ -180,6 +181,7 @@
           <li><a href="../../#download">Download</a></li>
           <li><a href="../../deepseek/">DeepSeek desktop app</a></li>
           <li><a href="../../mistral/">Mistral coding agent</a></li>
+          <li><a href="../../local/">Local coding agent</a></li>
           <li><a href="../../linux/">Gritcode for Linux</a></li>
           <li><a href="https://github.com/lszl84/gritcode/releases" rel="noopener">Changelog</a></li>
         </ul>
@@ -198,6 +200,8 @@
         <ul>
           <li><a href="../../claude-code-deepseek/">Claude Code with DeepSeek</a></li>
           <li><a href="../../mistral-vs-deepseek/">Mistral vs DeepSeek</a></li>
+          <li><a href="../../local/setup/">Set up a local model</a></li>
+          <li><a href="../../local/vs-cloud/">Local vs cloud models</a></li>
           <li><a href="../../agent-harness/">What is an agent harness?</a></li>
           <li><a href="../../deepseek/#setup">Set up DeepSeek</a></li>
           <li><a href="../../linux/#install">Install on Linux</a></li>
@@ -215,7 +219,7 @@
     </div>
     <div class="fine">
       <span>© 2026 Luke · <a href="https://devmindscape.com" rel="noopener">DevMindscape: custom software for small businesses</a> · Licensed under <a href="https://github.com/lszl84/gritcode/blob/main/LICENSE" rel="noopener">GPLv3</a></span>
-      <span>DeepSeek, Mistral, Claude, Cursor and Kilo are trademarks of their respective owners.</span>
+      <span>DeepSeek, Mistral, Claude, Cursor, Kilo, Ollama and LM Studio are trademarks of their respective owners.</span>
     </div>
   </div>
 </footer>

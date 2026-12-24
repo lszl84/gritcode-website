@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gritcode Features — AI Coding Agent with Editor, Play &amp; Memory</title>
-<meta name="description" content="Everything in Gritcode: agent tools, threads and subagents, one-click Play, a built-in editor, session replay, memory, DeepSeek, Mistral and a free tier.">
+<meta name="description" content="Everything in Gritcode: agent tools, threads and subagents, one-click Play, a built-in editor, session replay, memory, DeepSeek, Mistral, local models and a free tier.">
 <link rel="canonical" href="https://gritcode.ai/features/">
 <meta name="theme-color" content="#0a0b0d">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -39,6 +39,7 @@
       <a href="../compare/">Compare</a>
       <a href="../deepseek/">DeepSeek</a>
       <a href="../mistral/">Mistral</a>
+      <a href="../local/">Local</a>
       <a href="../linux/">Linux</a>
       <a href="https://github.com/lszl84/gritcode" rel="noopener">GitHub</a>
     </nav>
@@ -78,7 +79,7 @@
       <li><strong>Shell:</strong> runs <code>bash</code> commands in your project folder, with your login shell's environment and PATH.</li>
       <li><strong>Files:</strong> reads, writes and edits files with exact string replacement, and lists directories.</li>
       <li><strong>Search:</strong> uses grep across your codebase, web search, and fetches URLs for docs and examples.</li>
-      <li><strong>Vision:</strong> drop screenshots into the message box and they're routed to a DeepSeek or Mistral vision model.</li>
+      <li><strong>Vision:</strong> drop screenshots into the message box and they're routed to a DeepSeek or Mistral vision model. A local model with vision sees them directly.</li>
       <li><strong>Transparent:</strong> collapsible tool-call cards and thinking blocks, and you can cancel a turn at any time.</li>
       <li><strong>Streaming markdown:</strong> headings, tables, code blocks and inline formatting render live on a custom native canvas.</li>
     </ul>
@@ -87,7 +88,7 @@
     <p>A folder can hold several conversations, and they all run at the same time. Start a new thread for an unrelated task and it begins with a clean context instead of the folder's whole history.</p>
     <ul>
       <li><strong>Threads</strong> live in the left pane, and each one keeps its own draft. A mark in the Session menu tells you when a thread finished or failed while you were elsewhere.</li>
-      <li><strong>Subagents:</strong> DeepSeek, Mistral and Kilo models can hand work to subagents that run in the background, and Claude Code's own subagents show up too. Each one appears under its parent thread with a live status line, and you can open it to follow along. Subagents read and research; edits stay with the parent.</li>
+      <li><strong>Subagents:</strong> DeepSeek, Mistral, Kilo and local models can hand work to subagents that run in the background, and Claude Code's own subagents show up too. Each one appears under its parent thread with a live status line, and you can open it to follow along. Subagents read and research; edits stay with the parent.</li>
       <li><strong>Project brief:</strong> the first new thread in a folder writes a short brief of the project, and every new thread starts with it.</li>
     </ul>
 
@@ -130,10 +131,11 @@
       <li><strong>Kilo Free:</strong> no API key and no sign-up. It's the default for new users.</li>
       <li><strong>DeepSeek V4 Pro and V4.1 Flash:</strong> use your own key and pay DeepSeek directly.</li>
       <li><strong>Mistral 5 Flash, 5 Nano and Large:</strong> use your own key and pay Mistral, a European provider, directly.</li>
+      <li><strong>Local models:</strong> any server with an OpenAI-compatible API, such as oMLX, LM Studio, llama.cpp, Ollama or vLLM. No key, and no bill per token.</li>
       <li><strong>Claude Opus and Sonnet:</strong> run through your own Claude Code install, billed to your own Claude account or API key.</li>
       <li>The model lists are fetched live from DeepSeek and Mistral, so new models show up without an update.</li>
     </ul>
-    <p><a href="../deepseek/">Gritcode as a DeepSeek desktop app →</a> · <a href="../mistral/">Gritcode with Mistral →</a></p>
+    <p><a href="../deepseek/">Gritcode as a DeepSeek desktop app →</a> · <a href="../mistral/">Gritcode with Mistral →</a> · <a href="../local/">Gritcode with local models →</a></p>
 
     <h2 id="claude">Claude, through your own Claude Code</h2>
     <p>The Model menu also offers Claude Opus and Claude Sonnet. They run the <a href="https://code.claude.com/docs/en/setup" rel="noopener">Claude Code</a> you have installed (the <code>claude</code> command), so you need Claude Code installed and signed in. Gritcode never sees your Claude credentials, and usage goes to your own Claude account or API key.</p>
@@ -146,6 +148,16 @@
       <li><strong>Effort:</strong> Claude's effort level is in Settings.</li>
     </ul>
 
+    <h2 id="local">Local models</h2>
+    <p>Gritcode also runs on a model on your own machine or network. In Settings, open the <strong>Local</strong> tab, enter the address of any server with an OpenAI-compatible API, such as oMLX, LM Studio, llama.cpp, Ollama or vLLM, and press Check. Its models then appear in the Model menu as <strong>Local: …</strong>.</p>
+    <ul>
+      <li><strong>It stays on your server.</strong> A thread on a local model sends its messages, images, subagents and project brief only to that server. If the server is down, the turn fails instead of moving to a hosted model.</li>
+      <li><strong>Direct images.</strong> When the server says a model has vision, the images you attach go straight to it, and so do the ones the agent opens itself, such as a screenshot of its work.</li>
+      <li><strong>Context limit.</strong> You set how much of a conversation the model gets before Gritcode summarizes the older part, or leave it on Automatic to follow the server.</li>
+      <li><strong>Still online when it needs to be.</strong> The agent's web search and page fetch tools use the internet, and so do shell commands that need the network.</li>
+    </ul>
+    <p><a href="../local/">Gritcode as a local coding agent →</a> · <a href="../local/setup/">Set up a local model →</a></p>
+
     <h2 id="native">A native app</h2>
     <ul>
       <li>C++20 and wxWidgets, with no Electron, Chromium or JavaScript runtime</li>
@@ -153,13 +165,14 @@
       <li>On macOS: the Tahoe look, with a transparent titlebar, SF Mono, overlay scrollbars and a self-contained .app with no Homebrew dependencies</li>
       <li>On Linux: native GTK widgets and a small .deb (<a href="../linux/">Linux guide</a>)</li>
       <li>Follows your system's dark or light theme</li>
+      <li>Several windows: start Gritcode again for another one. On macOS, File → New Window (⌘N) or the Dock menu opens a window on a new thread in the same folder</li>
     </ul>
 
     <h2 id="privacy">Privacy and security</h2>
     <ul>
       <li>API keys are stored in the macOS Keychain or the Linux Secret Service</li>
       <li>Sessions, memory and images stay on your disk</li>
-      <li>Your code goes only to the model provider you choose</li>
+      <li>Your code goes only to the model provider you choose, or only to your own server when you pick a local model</li>
       <li>Open source under GPLv3, so you can audit everything</li>
     </ul>
   </div>
@@ -199,6 +212,7 @@
           <li><a href="../#download">Download</a></li>
           <li><a href="../deepseek/">DeepSeek desktop app</a></li>
           <li><a href="../mistral/">Mistral coding agent</a></li>
+          <li><a href="../local/">Local coding agent</a></li>
           <li><a href="../linux/">Gritcode for Linux</a></li>
           <li><a href="https://github.com/lszl84/gritcode/releases" rel="noopener">Changelog</a></li>
         </ul>
@@ -217,6 +231,8 @@
         <ul>
           <li><a href="../claude-code-deepseek/">Claude Code with DeepSeek</a></li>
           <li><a href="../mistral-vs-deepseek/">Mistral vs DeepSeek</a></li>
+          <li><a href="../local/setup/">Set up a local model</a></li>
+          <li><a href="../local/vs-cloud/">Local vs cloud models</a></li>
           <li><a href="../agent-harness/">What is an agent harness?</a></li>
           <li><a href="../deepseek/#setup">Set up DeepSeek</a></li>
           <li><a href="../linux/#install">Install on Linux</a></li>
@@ -234,7 +250,7 @@
     </div>
     <div class="fine">
       <span>© 2026 Luke · <a href="https://devmindscape.com" rel="noopener">DevMindscape: custom software for small businesses</a> · Licensed under <a href="https://github.com/lszl84/gritcode/blob/main/LICENSE" rel="noopener">GPLv3</a></span>
-      <span>DeepSeek, Mistral, Claude, Cursor and Kilo are trademarks of their respective owners.</span>
+      <span>DeepSeek, Mistral, Claude, Cursor, Kilo, Ollama and LM Studio are trademarks of their respective owners.</span>
     </div>
   </div>
 </footer>

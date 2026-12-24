@@ -60,6 +60,7 @@
         "Threads: several conversations per folder, all running at the same time",
         "Background subagents you can open and follow live",
         "Claude Opus and Sonnet through your own Claude Code install",
+        "Local models through any OpenAI-compatible server, such as oMLX, LM Studio, llama.cpp, Ollama or vLLM",
         "Native app: about 16 MB on disk, under 60 MB of RAM at rest"
       ]
     },
@@ -122,8 +123,9 @@
       "mainEntity": [
         { "@type": "Question", "name": "Is Gritcode free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Gritcode is free and open source under GPLv3. The default Kilo Free model works without an API key or sign-up. If you use DeepSeek or Mistral models, you pay the provider directly for the tokens you use — Gritcode adds no markup." } },
         { "@type": "Question", "name": "What is an AI agent harness?", "acceptedAnswer": { "@type": "Answer", "text": "An agent harness is the software around a language model that turns it into an agent: the loop that calls the model, the tools it can use (shell, files, search), context-window management, memory and the user interface. Gritcode is a coding agent harness built for DeepSeek V4." } },
-        { "@type": "Question", "name": "Which models does Gritcode support?", "acceptedAnswer": { "@type": "Answer", "text": "DeepSeek V4 Pro and V4.1 Flash with a DeepSeek API key, Mistral 5 Flash, 5 Nano and Large with a Mistral API key, plus a free Kilo model that needs no key. The model lists are fetched live, so new models appear without an app update. Gritcode can also run Claude through your own Claude Code install." } },
+        { "@type": "Question", "name": "Which models does Gritcode support?", "acceptedAnswer": { "@type": "Answer", "text": "DeepSeek V4 Pro and V4.1 Flash with a DeepSeek API key, Mistral 5 Flash, 5 Nano and Large with a Mistral API key, plus a free Kilo model that needs no key. The model lists are fetched live, so new models appear without an app update. Gritcode can also run models on your own machine through a local server such as oMLX, LM Studio, llama.cpp or Ollama, and Claude through your own Claude Code install." } },
         { "@type": "Question", "name": "Can Gritcode run Claude?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pick Claude Opus or Sonnet in the Model menu and Gritcode runs the Claude Code you have installed, on your own Claude account or API key. You need Claude Code installed and signed in, and Gritcode never sees your Claude credentials." } },
+        { "@type": "Question", "name": "Can Gritcode run local models?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, from version 0.8. Point Gritcode at any server with an OpenAI-compatible API, such as oMLX, LM Studio, llama.cpp, Ollama or vLLM, and its models appear in the Model menu. A thread on a local model sends your conversation, images and subagents only to that server, and never falls back to a hosted model." } },
         { "@type": "Question", "name": "Is Gritcode an alternative to Claude Code or Cursor?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, if you want an agentic coding assistant that is native, open source and inexpensive to run. Gritcode is about 16 MB on disk compared with 892 MB for the Claude desktop app and 1.36 GB for Cursor, and it runs DeepSeek models instead of a subscription." } },
         { "@type": "Question", "name": "Can I use DeepSeek with Claude Code instead?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. DeepSeek offers an Anthropic-compatible API that Claude Code can use through environment variables. Gritcode is the no-setup option: paste your DeepSeek key in Settings and start." } },
         { "@type": "Question", "name": "Which platforms does Gritcode run on?", "acceptedAnswer": { "@type": "Answer", "text": "macOS 14 Sonoma or later on Apple Silicon (signed .dmg) and Linux: a .deb for Ubuntu and Debian, and a pacman package for Arch Linux and Omarchy. You can also build it from source with CMake." } },
@@ -146,6 +148,7 @@
       <a href="compare/">Compare</a>
       <a href="deepseek/">DeepSeek</a>
       <a href="mistral/">Mistral</a>
+      <a href="local/">Local</a>
       <a href="linux/">Linux</a>
       <a href="https://github.com/lszl84/gritcode" rel="noopener">GitHub</a>
     </nav>
@@ -162,7 +165,7 @@
   <div class="wrap">
     <a class="badge" href="https://github.com/lszl84/gritcode/releases/latest" rel="noopener"><b data-version>Latest</b> See what's new →</a>
     <h1>The AI coding agent that fits in <span class="grad">16&nbsp;MB.</span></h1>
-    <p class="lead">Gritcode is a native desktop <strong>agent harness for DeepSeek V4</strong>, written in C++ instead of wrapped in Electron. It plans, writes, runs and fixes your code, then launches your app with one click. The free tier needs no sign-up.</p>
+    <p class="lead">Gritcode is a native desktop <strong>agent harness for DeepSeek V4</strong>, written in C++ instead of wrapped in Electron. It plans, writes, runs and fixes your code, then launches your app with one click. The free tier needs no sign-up, and Gritcode runs models on your own machine too.</p>
     <div class="cta-row">
       <a class="btn btn-primary btn-lg" data-asset="dmg" href="https://github.com/lszl84/gritcode/releases/latest">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
@@ -332,7 +335,7 @@
       <div class="card">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
         <h3>It can see your screenshots</h3>
-        <p>Drag images into the message box. They're sent to a DeepSeek or Mistral vision model, so the agent can see the UI bug you mean.</p>
+        <p>Drag images into the message box. They're sent to a DeepSeek or Mistral vision model, so the agent can see the UI bug you mean. A local model with vision gets them directly.</p>
       </div>
       <div class="card">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
@@ -370,7 +373,7 @@
     <div class="section-head">
       <span class="eyebrow">Models</span>
       <h2>Frontier-class coding at DeepSeek prices.</h2>
-      <p class="lead">Gritcode connects straight to DeepSeek or Mistral with your own key, so there's no middleman, markup or subscription. You can also start on the free tier with no API key at all, or run Claude through the Claude Code you already use.</p>
+      <p class="lead">Gritcode connects straight to DeepSeek or Mistral with your own key, so there's no middleman, markup or subscription. You can also start on the free tier with no API key at all, run a model on your own machine, or run Claude through the Claude Code you already use.</p>
     </div>
     <div class="grid g3">
       <div class="card hl">
@@ -404,7 +407,31 @@
         <p>Runs through the Claude Code you have installed, on your own Claude account. Gritcode never sees your Claude credentials.</p>
       </div>
     </div>
-    <p class="more muted">The model lists are fetched live from DeepSeek and Mistral, so new models show up without an app update. <a href="deepseek/">Gritcode as a DeepSeek desktop app →</a> · <a href="mistral/">Gritcode with Mistral →</a> · <a href="mistral-vs-deepseek/">Mistral 5 Flash vs DeepSeek →</a> · <a href="features/#claude">Claude in Gritcode →</a></p>
+    <p class="more muted">The model lists are fetched live from DeepSeek and Mistral, so new models show up without an app update. <a href="deepseek/">Gritcode as a DeepSeek desktop app →</a> · <a href="mistral/">Gritcode with Mistral →</a> · <a href="mistral-vs-deepseek/">Mistral 5 Flash vs DeepSeek →</a> · <a href="features/#claude">Claude in Gritcode →</a> · <a href="local/">Local models →</a></p>
+  </div>
+</section>
+
+<!-- Local models -->
+<section class="section" id="local">
+  <div class="wrap">
+    <div class="feature flip">
+      <div class="feature-text">
+        <span class="eyebrow">Local models</span>
+        <h2>Or run the model on your own machine.</h2>
+        <p>Point Gritcode at oMLX, LM Studio, llama.cpp, Ollama or any other server with an OpenAI-compatible API, and its models join the Model menu. Your conversation goes only to that server, and there's no bill per token.</p>
+        <ul class="checks">
+          <li>The same agent: shell, file edits, search, subagents and the project brief</li>
+          <li>A local thread never falls back to a hosted model</li>
+          <li>A model with vision sees your screenshots directly</li>
+          <li>Mix freely: one thread local, the next on DeepSeek or Claude</li>
+        </ul>
+        <p><a href="local/">Gritcode as a local coding agent →</a><br><a href="local/setup/">Set up oMLX, LM Studio, llama.cpp, Ollama or vLLM →</a></p>
+      </div>
+      <figure style="max-width:600px;justify-self:center">
+        <img src="media/local-thread.webp" width="1400" height="1380" loading="lazy" alt="Gritcode on macOS with a thread on a local Qwen model: the agent runs a failing test, edits calc.py, runs the test again and shows the diff">
+        <figcaption>A real thread on a local model: Qwen4 on oMLX fixes a failing test.</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -428,7 +455,7 @@
       </div>
       <div class="link-arrow">↕</div>
       <div class="duo">
-        <div class="layer"><div class="k">Model</div><div class="t">DeepSeek V4 · Mistral 5 · Claude · Kilo Free</div></div>
+        <div class="layer"><div class="k">Model</div><div class="t">DeepSeek V4 · Mistral 5 · Claude · Kilo Free · local models</div></div>
         <div class="layer"><div class="k">Your machine</div><div class="t">Shell, files, build tools, your running app</div></div>
       </div>
     </div>
@@ -501,7 +528,7 @@
       <summary>Build from source</summary>
       <div class="body">
         <h4>Linux</h4>
-<pre><code>sudo apt install build-essential cmake ninja-build pkg-config \
+<pre><code>sudo apt install build-essential clang cmake ninja-build pkg-config \
     libwxgtk3.2-dev libgtk-3-dev libcurl4-openssl-dev \
     libsqlite3-dev libsecret-1-dev
 git clone https://github.com/lszl84/gritcode.git && cd gritcode
@@ -529,12 +556,13 @@ open ./build/gritcode.app</code></pre>
     <div class="faq">
       <details open><summary>Is Gritcode free?</summary><p>Yes. Gritcode is free and open source under GPLv3. The default Kilo Free model works without an API key or sign-up. If you use DeepSeek or Mistral models, you pay the provider directly for the tokens you use, and Gritcode adds no markup.</p></details>
       <details><summary>What is an AI agent harness?</summary><p>It's the software around a language model that turns it into an agent: the loop that calls the model, the tools it can use (shell, files, search), context-window management, memory and the interface. Gritcode is a coding agent harness built for DeepSeek V4.</p></details>
-      <details><summary>Which models does Gritcode support?</summary><p>DeepSeek V4 Pro and V4.1 Flash with a DeepSeek API key, <a href="mistral/">Mistral 5 Flash, 5 Nano and Large</a> with a Mistral API key, plus a free Kilo model that needs no key. The model lists are fetched live, so new models appear without an app update. Gritcode can also run Claude through your own Claude Code install.</p></details>
+      <details><summary>Which models does Gritcode support?</summary><p>DeepSeek V4 Pro and V4.1 Flash with a DeepSeek API key, <a href="mistral/">Mistral 5 Flash, 5 Nano and Large</a> with a Mistral API key, plus a free Kilo model that needs no key. The model lists are fetched live, so new models appear without an app update. Gritcode can also run <a href="local/">models on your own machine</a> through a local server such as oMLX, LM Studio, llama.cpp or Ollama, and Claude through your own Claude Code install.</p></details>
       <details><summary>Can Gritcode run Claude?</summary><p>Yes. Pick Claude Opus or Sonnet in the Model menu and Gritcode runs the Claude Code you have installed, on your own Claude account or API key. You need Claude Code installed and signed in, and Gritcode never sees your Claude credentials. <a href="features/#claude">How Claude works in Gritcode</a>.</p></details>
+      <details><summary>Can Gritcode run local models?</summary><p>Yes, from version 0.8. Point Gritcode at any server with an OpenAI-compatible API, such as oMLX, LM Studio, llama.cpp, Ollama or vLLM, and its models appear in the Model menu. A thread on a local model sends your conversation, images and subagents only to that server, and never falls back to a hosted model. <a href="local/">Gritcode as a local coding agent</a>.</p></details>
       <details><summary>Is Gritcode an alternative to Claude Code or Cursor?</summary><p>Yes, if you want an agentic coding assistant that's native, open source and inexpensive to run. Gritcode is about 16&nbsp;MB on disk, compared with 892&nbsp;MB for the Claude desktop app and 1.36&nbsp;GB for Cursor, and it runs DeepSeek models instead of a subscription. <a href="compare/">Full comparison</a>.</p></details>
       <details><summary>Can I use DeepSeek with Claude Code instead?</summary><p>Yes. DeepSeek offers an Anthropic-compatible API that Claude Code can use through environment variables. See our <a href="claude-code-deepseek/">Claude Code + DeepSeek guide</a>. Gritcode is the no-setup option: paste your DeepSeek key in Settings and start.</p></details>
       <details><summary>Which platforms does Gritcode run on?</summary><p>macOS 14 Sonoma or later on Apple Silicon (signed .dmg), and Linux: a .deb for Ubuntu and Debian, and a pacman package for Arch Linux and Omarchy. You can build it from source with CMake on any of them. <a href="linux/">More about Gritcode on Linux</a>.</p></details>
-      <details><summary>Where is my code sent?</summary><p>Only to the model provider you pick, as part of the conversation: DeepSeek, Mistral or Kilo, or Anthropic through your own Claude Code when you pick a Claude model. Gritcode's web search tool sends its queries to the Exa search service. Sessions and memory are stored locally in SQLite on your machine, and API keys live in your OS keyring.</p></details>
+      <details><summary>Where is my code sent?</summary><p>Only to the model provider you pick, as part of the conversation: DeepSeek, Mistral or Kilo, or Anthropic through your own Claude Code when you pick a Claude model. With a local model, the conversation goes only to your own server. Gritcode's web search tool sends its queries to the Exa search service. Sessions and memory are stored locally in SQLite on your machine, and API keys live in your OS keyring.</p></details>
       <details><summary>Who makes Gritcode?</summary><p>Luke, an independent developer, with help from AI agents. Luke also runs <a href="https://devmindscape.com" rel="noopener">DevMindscape</a>, building custom software for small businesses: internal tools, customer portals and apps, at a fixed price. Describe what you need there and you get a quote within 2 working days.</p></details>
       <details><summary>How can I support Gritcode?</summary><p>Sponsor the project on <a href="https://github.com/sponsors/lszl84" rel="noopener">GitHub Sponsors</a> or support the author directly on <a href="https://patreon.com/LukeDevMindscape" rel="noopener">Patreon</a>. Starring the repo and sharing Gritcode helps too.</p></details>
     </div>
@@ -561,6 +589,7 @@ open ./build/gritcode.app</code></pre>
           <li><a href="#download">Download</a></li>
           <li><a href="deepseek/">DeepSeek desktop app</a></li>
           <li><a href="mistral/">Mistral coding agent</a></li>
+          <li><a href="local/">Local coding agent</a></li>
           <li><a href="linux/">Gritcode for Linux</a></li>
           <li><a href="https://github.com/lszl84/gritcode/releases" rel="noopener">Changelog</a></li>
         </ul>
@@ -579,6 +608,8 @@ open ./build/gritcode.app</code></pre>
         <ul>
           <li><a href="claude-code-deepseek/">Claude Code with DeepSeek</a></li>
           <li><a href="mistral-vs-deepseek/">Mistral vs DeepSeek</a></li>
+          <li><a href="local/setup/">Set up a local model</a></li>
+          <li><a href="local/vs-cloud/">Local vs cloud models</a></li>
           <li><a href="agent-harness/">What is an agent harness?</a></li>
           <li><a href="deepseek/#setup">Set up DeepSeek</a></li>
           <li><a href="linux/#install">Install on Linux</a></li>
@@ -596,7 +627,7 @@ open ./build/gritcode.app</code></pre>
     </div>
     <div class="fine">
       <span>© 2026 Luke · <a href="https://devmindscape.com" rel="noopener">DevMindscape: custom software for small businesses</a> · Licensed under <a href="https://github.com/lszl84/gritcode/blob/main/LICENSE" rel="noopener">GPLv3</a></span>
-      <span>DeepSeek, Mistral, Claude, Cursor and Kilo are trademarks of their respective owners.</span>
+      <span>DeepSeek, Mistral, Claude, Cursor, Kilo, Ollama and LM Studio are trademarks of their respective owners.</span>
     </div>
   </div>
 </footer>
