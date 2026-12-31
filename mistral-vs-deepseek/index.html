@@ -145,11 +145,12 @@
     <h2 id="data">Where your code goes</h2>
     <p><strong>Mistral AI is a French company,</strong> and it serves its models itself. Its <a href="https://trust.mistral.ai/" rel="noopener">trust center</a> lists cloud infrastructure in France, Sweden, Norway, the Netherlands and Belgium, plus the United States for its US endpoint. On the standard endpoint Mistral doesn't commit to a processing location. For a guarantee it sells an <a href="https://docs.mistral.ai/inference/regional-inference" rel="noopener">EU endpoint</a> that keeps inference in data centres in EU and EFTA countries, for a 10% surcharge. Mistral <a href="https://mistral.ai/cloud/inference/" rel="noopener">says</a> data sent through its API isn't used to train its models.</p>
     <p><strong>DeepSeek is run by Hangzhou DeepSeek Artificial Intelligence Co., Ltd.,</strong> registered in China. Its <a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html" rel="noopener">privacy policy</a> says it collects, processes and stores personal data in the People's Republic of China.</p>
-    <p><strong>In Gritcode,</strong> requests go from your machine straight to the provider you pick, with your own key and no Gritcode server in between. Gritcode calls Mistral's standard endpoint by default, and its EU endpoint when you tick <strong>Use Mistral's EU endpoint</strong> in Settings. More on the European side: <a href="../mistral/#eu">Mistral in Gritcode →</a></p>
+    <p><strong>In Gritcode,</strong> requests go from your machine straight to the provider you pick, with your own key and no Gritcode server in between. Gritcode calls Mistral's standard endpoint by default, and its EU endpoint when you tick <strong>Use Mistral's EU endpoint</strong> in Settings. More on the European side: <a href="../mistral/#eu">Gritcode with Mistral →</a></p>
     <p>If your code can't go to either provider, Gritcode also runs models on your own machine: <a href="../local/vs-cloud/">local vs cloud models →</a></p>
 
     <h2 id="models">The models</h2>
     <p>Mistral 5 Flash and DeepSeek V4.1 Flash both have context windows of a million tokens. Mistral 5 Flash and Nano were released on 17 December 2026 and are in public preview, so expect changes. Mistral Large 4, Mistral's generally available large model, is in Gritcode's Model menu too, at $0.70 input and $2.10 output.</p>
+    <p>Mistral 5 Nano's weights are published openly, so it also runs on your own machine, with no per-token price at all. <a href="../local/">Gritcode with local models →</a></p>
     <p>This page doesn't rank coding ability. Benchmarks age fast, and what matters is how each model handles your codebase. Trying both costs very little.</p>
 
     <h2 id="both">Use both in Gritcode</h2>
@@ -184,7 +185,7 @@
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="../#download">Download Gritcode</a>
-        <a class="btn btn-ghost" href="../mistral/">Mistral in Gritcode</a>
+        <a class="btn btn-ghost" href="../mistral/">Gritcode with Mistral</a>
       </div>
     </div>
   </div>
@@ -196,7 +197,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="../"><img src="../assets/favicon.svg" alt="" width="28" height="28"><span>Gritcode</span></a>
-        <p>Gritcode is a native, open-source AI coding agent and agent harness for DeepSeek V4, for macOS and Linux.</p>
+        <p>Gritcode is a native, open-source AI coding agent for macOS and Linux. It runs DeepSeek, Mistral, Claude and local models.</p>
         <div class="cta-row">
           <a class="btn btn-sponsor btn-sm" href="https://github.com/sponsors/lszl84" rel="noopener">♥ GitHub Sponsors</a>
           <a class="btn btn-ghost btn-sm" href="https://patreon.com/LukeDevMindscape" rel="noopener">Patreon</a>
@@ -207,10 +208,10 @@
         <ul>
           <li><a href="../features/">Features</a></li>
           <li><a href="../#download">Download</a></li>
-          <li><a href="../deepseek/">DeepSeek desktop app</a></li>
-          <li><a href="../mistral/">Mistral coding agent</a></li>
-          <li><a href="../local/">Local coding agent</a></li>
-          <li><a href="../linux/">Gritcode for Linux</a></li>
+          <li><a href="../deepseek/">Gritcode with DeepSeek</a></li>
+          <li><a href="../mistral/">Gritcode with Mistral</a></li>
+          <li><a href="../local/">Gritcode with local models</a></li>
+          <li><a href="../linux/">Gritcode on Linux</a></li>
           <li><a href="https://github.com/lszl84/gritcode/releases" rel="noopener">Changelog</a></li>
         </ul>
       </div>

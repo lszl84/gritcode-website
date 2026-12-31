@@ -23,8 +23,8 @@
 <link rel="stylesheet" href="../../assets/site.css?v=3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gritcode", "item": "https://gritcode.ai/"}, {"@type": "ListItem", "position": 2, "name": "Local coding agent", "item": "https://gritcode.ai/local/"}, {"@type": "ListItem", "position": 3, "name": "Set up a local model", "item": "https://gritcode.ai/local/setup/"}]},
- {"@type":"Article","headline":"Set up a local model for Gritcode","datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Person","name":"Luke","url":"https://devmindscape.com"},"image":"https://gritcode.ai/assets/og.png","mainEntityOfPage":"https://gritcode.ai/local/setup/"},
+ {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gritcode", "item": "https://gritcode.ai/"}, {"@type": "ListItem", "position": 2, "name": "Gritcode with local models", "item": "https://gritcode.ai/local/"}, {"@type": "ListItem", "position": 3, "name": "Set up a local model", "item": "https://gritcode.ai/local/setup/"}]},
+ {"@type":"Article","headline":"Set up a local model for Gritcode","datePublished":"2026-12-24","dateModified":"2026-12-31","author":{"@type":"Person","name":"Luke","url":"https://devmindscape.com"},"image":"https://gritcode.ai/assets/og.png","mainEntityOfPage":"https://gritcode.ai/local/setup/"},
  {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What address do I enter for my server?", "acceptedAnswer": {"@type": "Answer", "text": "Its host and port. On the same machine the defaults are localhost:8000 for oMLX and vLLM, localhost:1234 for LM Studio, localhost:11434 for Ollama, and localhost:9931 for llama.cpp, or localhost:8080 on its older builds."}}, {"@type": "Question", "name": "Do I have to add /v1 to the address?", "acceptedAnswer": {"@type": "Answer", "text": "No. Gritcode adds http:// and /v1 when you leave them out, and it keeps a path if you type one."}}, {"@type": "Question", "name": "Does Gritcode download or run the model itself?", "acceptedAnswer": {"@type": "Answer", "text": "No. Gritcode is the agent and the app. You run the model in a server of your choice, and Gritcode connects to it."}}, {"@type": "Question", "name": "Which servers has Gritcode been tested with?", "acceptedAnswer": {"@type": "Answer", "text": "Gritcode 0.8 was developed and tested with oMLX on Apple Silicon. LM Studio, llama.cpp, Ollama and vLLM offer the same API and are expected to work the same way, but we haven't run them yet."}}, {"@type": "Question", "name": "Why does the agent answer but never run anything?", "acceptedAnswer": {"@type": "Answer", "text": "The model or the server isn't making tool calls. Pick a model that supports them, and on vLLM start the server with its tool-calling flags."}}]}
 ]}
 </script>
@@ -53,11 +53,11 @@
 <main id="main">
 <section class="page-hero">
   <div class="wrap">
-    <div class="crumbs"><a href="../../">Gritcode</a> / <a href="../">Local coding agent</a> / Setup</div>
+    <div class="crumbs"><a href="../../">Gritcode</a> / <a href="../">With local models</a> / Setup</div>
     <span class="eyebrow">Guide</span>
     <h1>Set up a local model for Gritcode</h1>
     <p class="lead">Gritcode runs its coding agent on any local server with an OpenAI-compatible API. The Gritcode side takes a minute and is the same for every server. The rest of this guide covers what to start and what to check on oMLX, LM Studio, llama.cpp, Ollama and vLLM.</p>
-    <p class="updated">Updated 24 December 2026 · for Gritcode 0.8 or later</p>
+    <p class="updated">Updated 31 December 2026 · for Gritcode 0.8.3</p>
   </div>
 </section>
 
@@ -67,7 +67,7 @@
 
     <h2 id="need">What you need</h2>
     <ul>
-      <li><strong>Gritcode 0.8 or later</strong> on macOS or Linux. <a href="../../#download">Download it here</a>.</li>
+      <li><strong>Gritcode 0.8.3 or later</strong> on macOS or Linux. <a href="../../#download">Download it here</a>.</li>
       <li><strong>A local server with an OpenAI-compatible API.</strong> Gritcode uses three parts of it: the model list (<code>GET /v1/models</code>), streaming chat completions (<code>POST /v1/chat/completions</code>) and tool calls.</li>
       <li><strong>A model that supports tool calls.</strong> The agent works by calling tools. A model that can't will chat, but it won't run or edit anything.</li>
       <li><strong>At least 32K tokens of context.</strong> When a server doesn't report its context size, Gritcode assumes 32K, so the model should really be running with that much.</li>
@@ -81,10 +81,10 @@
       <li><strong>Press OK</strong> to save, then pick a model from the Model menu. Local ones are listed as <strong>Local: name</strong>.</li>
     </ol>
     <figure style="max-width:560px;margin:28px auto 0">
-      <img src="../../media/local-settings.webp" width="996" height="816" alt="Gritcode's Settings dialog on the Local tab: a server address field with a Check button, the list of models found, an optional API key field and a Context limit menu">
-      <figcaption>The Local tab after Check: five models found on a server at localhost:8080.</figcaption>
+      <img src="../../media/local-settings.webp" width="996" height="800" alt="Gritcode's Settings dialog on the Local tab: a server address field with a Check button, the list of models found, an optional API key field and a switch for waiting when the server is out of memory">
+      <figcaption>The Local tab after Check: two models found on a server at localhost:8080.</figcaption>
     </figure>
-    <p><strong>Match the context.</strong> Some servers tell Gritcode how much context each model is running with, and the <strong>Context limit</strong> setting follows it when left on Automatic. oMLX and vLLM do. Where the server doesn't say, Automatic assumes 32K. So if you run a model with more than 32K on such a server, pick the matching value under Context limit, and never run it with less than Gritcode thinks it has.</p>
+    <p><strong>Context size.</strong> Gritcode gives a model all the context its server reports for it, and has no context setting of its own. oMLX and vLLM report the size up front, LM Studio and Ollama once the model is loaded. Where a server reports nothing, Gritcode assumes 32K tokens, so make sure the model really runs with at least that much. To give a model less, set a smaller context on the server.</p>
 
     <h2 id="omlx">oMLX</h2>
     <p><a href="https://github.com/jundot/omlx" rel="noopener">oMLX</a> is an MLX inference server for Apple Silicon Macs, with a menu-bar app. It needs macOS 15 or later. This is the server Gritcode 0.8 was developed and tested with.</p>
@@ -92,7 +92,7 @@
       <li><strong>Start it:</strong> open the oMLX app, or run <code>omlx start</code> in a terminal.</li>
       <li><strong>Address:</strong> <code>localhost:8000</code>, unless you changed the port.</li>
       <li><strong>Tool calls:</strong> nothing to switch on. Use a model whose chat template supports tools.</li>
-      <li><strong>Context:</strong> oMLX reports each model's context window, so leave Context limit on Automatic. To change the window, set it for the model in oMLX's admin page.</li>
+      <li><strong>Context:</strong> oMLX reports each model's context window, and Gritcode uses all of it. To change the window, set it for the model in oMLX's admin page.</li>
       <li><strong>Images:</strong> oMLX says which models have vision. Gritcode sends images straight to those, and warns you when you attach one to a text-only model.</li>
       <li><strong>API key:</strong> none on the same machine unless you set one in oMLX. If you did, enter the same key in Gritcode.</li>
     </ul>
@@ -103,7 +103,7 @@
       <li><strong>Start the server:</strong> switch it on in LM Studio's Developer tab, or run <code>lms server start</code>.</li>
       <li><strong>Address:</strong> <code>localhost:1234</code>.</li>
       <li><strong>Tool calls:</strong> nothing to switch on. LM Studio marks models with built-in tool support, so prefer those.</li>
-      <li><strong>Context:</strong> load the model with the size you want, for example <code>lms load &lt;model&gt; --context-length 32768</code>, or set it in the model's default load settings under My Models. LM Studio's documentation doesn't say whether its model list reports that size, so pick the same value under Context limit in Gritcode.</li>
+      <li><strong>Context:</strong> load the model with the size you want, for example <code>lms load &lt;model&gt; --context-length 32768</code>, or set it in the model's default load settings under My Models. LM Studio reports the size once the model is loaded, so Gritcode picks it up after the first reply.</li>
       <li><strong>API key:</strong> none by default. If you turn on authentication in LM Studio, enter the token in Gritcode.</li>
     </ul>
 
@@ -113,7 +113,7 @@
     <ul>
       <li><strong>Address:</strong> <code>localhost:9931</code> on current builds. Older builds listen on <code>localhost:8080</code>.</li>
       <li><strong>Tool calls:</strong> they need the model's Jinja chat template. Current builds use it by default; on an older build, add <code>--jinja</code>.</li>
-      <li><strong>Context:</strong> <code>-c 32768</code> sets it. Without <code>-c</code> the size comes from the model and can be reduced to fit your memory. llama.cpp's model list gives the size the model was trained with, not the size it's running with, so Gritcode assumes 32K. If you pass a larger <code>-c</code>, pick the same value under Context limit.</li>
+      <li><strong>Context:</strong> <code>-c 32768</code> sets it. Without <code>-c</code> the size comes from the model and can be reduced to fit your memory. llama.cpp's model list gives the size the model was trained with, not the size it's running with, so Gritcode works within 32K there. Give the model at least that much.</li>
       <li><strong>Parallel slots:</strong> if you start the server with several, the context is divided between them.</li>
       <li><strong>Images:</strong> a vision model needs its projector file (<code>--mmproj</code>), which <code>-hf</code> downloads for you. Gritcode's agent then asks the model about each image through its <code>ask_vision</code> tool.</li>
       <li><strong>API key:</strong> none, unless you start the server with <code>--api-key</code>.</li>
@@ -129,7 +129,7 @@
     </ul>
     <p><strong>Raise the context length before you start.</strong> Ollama picks its default from your GPU memory: 4K tokens under 24&nbsp;GiB, 32K from 24 to 48&nbsp;GiB, and 256K above that. 4K is far too little for a coding agent, and Ollama's own documentation recommends at least 64,000 tokens for agents. Set it in the Ollama app's settings, or start the server like this:</p>
 <pre><code>OLLAMA_CONTEXT_LENGTH=65536 ollama serve</code></pre>
-    <p>Then pick <strong>64K</strong> under Context limit in Gritcode. Ollama's model list doesn't report the size, so Automatic would assume 32K. <code>ollama ps</code> shows what a loaded model is really running with.</p>
+    <p>Gritcode reads the size from Ollama once the model is loaded, after the first reply. <code>ollama ps</code> shows what a loaded model is really running with.</p>
 
     <h2 id="vllm">vLLM</h2>
     <p><a href="https://docs.vllm.ai/en/latest/features/tool_calling.html" rel="noopener">vLLM</a> is an inference server for Linux, built for machines with a GPU.</p>
@@ -137,7 +137,7 @@
     <ul>
       <li><strong>Tool calls:</strong> off unless you pass both <code>--enable-auto-tool-choice</code> and <code>--tool-call-parser</code>. The parser depends on the model family, so check vLLM's tool calling page for the one your model needs.</li>
       <li><strong>Address:</strong> <code>localhost:8000</code>.</li>
-      <li><strong>Context:</strong> <code>--max-model-len</code> sets it, and vLLM reports it, so leave Context limit on Automatic.</li>
+      <li><strong>Context:</strong> <code>--max-model-len</code> sets it. vLLM reports it, and Gritcode uses all of it.</li>
       <li><strong>API key:</strong> none, unless you start the server with <code>--api-key</code>.</li>
     </ul>
 
@@ -159,7 +159,8 @@
           <tr><th scope="row">"The server asks for an API key" or "The server refused the API key"</th><td>Enter or correct the key in the Local tab.</td></tr>
           <tr><th scope="row">"The server at… lists no chat models"</th><td>The server answered, but has nothing to chat with. Load or download a model. Embedding, reranking and speech models are left out on purpose.</td></tr>
           <tr><th scope="row">The model answers but never runs anything</th><td>It isn't making tool calls. Pick a model that supports them, and on vLLM pass the tool-calling flags.</td></tr>
-          <tr><th scope="row">The agent loses track in a long thread, or the server rejects the prompt</th><td>The server's context is smaller than Gritcode thinks. Raise it on the server, or pick a lower Context limit.</td></tr>
+          <tr><th scope="row">The agent loses track in a long thread, or the server rejects the prompt</th><td>The server's context is smaller than Gritcode thinks, which can happen when the server reports no size and Gritcode assumes 32K. Raise it on the server.</td></tr>
+          <tr><th scope="row">"The local model server is out of memory. Gritcode waits and tries again…"</th><td>Another program is using the memory the model needs. Gritcode keeps trying and goes on once there is enough. Free some memory, or click Stop waiting.</td></tr>
           <tr><th scope="row">A long wait before the first word</th><td>The server is loading the model or reading a long prompt. Gritcode waits up to ten minutes.</td></tr>
           <tr><th scope="row">"The local server refused the images in this conversation"</th><td>Nothing. Gritcode switches to showing the model one image at a time.</td></tr>
           <tr><th scope="row">"…can't see images. Pick a model with vision."</th><td>The server says this model takes only text. Switch to one with vision for this thread.</td></tr>
@@ -197,7 +198,7 @@
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="../../#download">Download Gritcode</a>
-        <a class="btn btn-ghost" href="../">Local models in Gritcode</a>
+        <a class="btn btn-ghost" href="../">Gritcode with local models</a>
       </div>
     </div>
   </div>
@@ -209,7 +210,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="../../"><img src="../../assets/favicon.svg" alt="" width="28" height="28"><span>Gritcode</span></a>
-        <p>Gritcode is a native, open-source AI coding agent and agent harness for DeepSeek V4, for macOS and Linux.</p>
+        <p>Gritcode is a native, open-source AI coding agent for macOS and Linux. It runs DeepSeek, Mistral, Claude and local models.</p>
         <div class="cta-row">
           <a class="btn btn-sponsor btn-sm" href="https://github.com/sponsors/lszl84" rel="noopener">♥ GitHub Sponsors</a>
           <a class="btn btn-ghost btn-sm" href="https://patreon.com/LukeDevMindscape" rel="noopener">Patreon</a>
@@ -220,10 +221,10 @@
         <ul>
           <li><a href="../../features/">Features</a></li>
           <li><a href="../../#download">Download</a></li>
-          <li><a href="../../deepseek/">DeepSeek desktop app</a></li>
-          <li><a href="../../mistral/">Mistral coding agent</a></li>
-          <li><a href="../../local/">Local coding agent</a></li>
-          <li><a href="../../linux/">Gritcode for Linux</a></li>
+          <li><a href="../../deepseek/">Gritcode with DeepSeek</a></li>
+          <li><a href="../../mistral/">Gritcode with Mistral</a></li>
+          <li><a href="../../local/">Gritcode with local models</a></li>
+          <li><a href="../../linux/">Gritcode on Linux</a></li>
           <li><a href="https://github.com/lszl84/gritcode/releases" rel="noopener">Changelog</a></li>
         </ul>
       </div>

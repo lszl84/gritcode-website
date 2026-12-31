@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gritcode">
-<meta property="og:title" content="Gritcode features — a complete native agent harness">
+<meta property="og:title" content="Gritcode features — everything in the native AI coding agent">
 <meta property="og:description" content="Agent tools, one-click Play, built-in editor, session replay, cross-project memory and cheap long sessions, in a 16 MB native app.">
 <meta property="og:url" content="https://gritcode.ai/features/">
 <meta property="og:image" content="https://gritcode.ai/assets/og.png">
@@ -54,7 +54,7 @@
   <div class="wrap">
     <div class="crumbs"><a href="../">Gritcode</a> / Features</div>
     <h1>Every feature of the Gritcode AI coding agent</h1>
-    <p class="lead">Gritcode is a complete <a href="../agent-harness/">coding agent harness</a>: an agent loop with real tools, an editor, a runner, persistent memory and careful context management, in a native app of about 16&nbsp;MB.</p>
+    <p class="lead">Gritcode is a native, open-source AI coding agent for macOS and Linux. Under the hood it's a complete <a href="../agent-harness/">coding agent harness</a>: an agent loop with real tools, an editor, a runner, persistent memory and careful context management, in an app of about 16&nbsp;MB.</p>
   </div>
 </section>
 
@@ -135,7 +135,7 @@
       <li><strong>Claude Opus and Sonnet:</strong> run through your own Claude Code install, billed to your own Claude account or API key.</li>
       <li>The model lists are fetched live from DeepSeek and Mistral, so new models show up without an update.</li>
     </ul>
-    <p><a href="../deepseek/">Gritcode as a DeepSeek desktop app →</a> · <a href="../mistral/">Gritcode with Mistral →</a> · <a href="../local/">Gritcode with local models →</a></p>
+    <p><a href="../deepseek/">Gritcode with DeepSeek →</a> · <a href="../mistral/">Gritcode with Mistral →</a> · <a href="../local/">Gritcode with local models →</a></p>
 
     <h2 id="claude">Claude, through your own Claude Code</h2>
     <p>The Model menu also offers Claude Opus and Claude Sonnet. They run the <a href="https://code.claude.com/docs/en/setup" rel="noopener">Claude Code</a> you have installed (the <code>claude</code> command), so you need Claude Code installed and signed in. Gritcode never sees your Claude credentials, and usage goes to your own Claude account or API key.</p>
@@ -153,17 +153,17 @@
     <ul>
       <li><strong>It stays on your server.</strong> A thread on a local model sends its messages, images, subagents and project brief only to that server. If the server is down, the turn fails instead of moving to a hosted model.</li>
       <li><strong>Direct images.</strong> When the server says a model has vision, the images you attach go straight to it, and so do the ones the agent opens itself, such as a screenshot of its work.</li>
-      <li><strong>Context limit.</strong> You set how much of a conversation the model gets before Gritcode summarizes the older part, or leave it on Automatic to follow the server.</li>
+      <li><strong>Full context, and patience.</strong> A local model gets all the context its server reports. If the server runs out of memory, the turn waits and tries again instead of failing.</li>
       <li><strong>Still online when it needs to be.</strong> The agent's web search and page fetch tools use the internet, and so do shell commands that need the network.</li>
     </ul>
-    <p><a href="../local/">Gritcode as a local coding agent →</a> · <a href="../local/setup/">Set up a local model →</a></p>
+    <p><a href="../local/">Gritcode with local models →</a> · <a href="../local/setup/">Set up a local model →</a></p>
 
     <h2 id="native">A native app</h2>
     <ul>
       <li>C++20 and wxWidgets, with no Electron, Chromium or JavaScript runtime</li>
       <li>About 16&nbsp;MB on disk and under 60&nbsp;MB of RAM at rest; event-driven, so it's idle when you are</li>
       <li>On macOS: the Tahoe look, with a transparent titlebar, SF Mono, overlay scrollbars and a self-contained .app with no Homebrew dependencies</li>
-      <li>On Linux: native GTK widgets and a small .deb (<a href="../linux/">Linux guide</a>)</li>
+      <li>On Linux: native GTK widgets, a small .deb and an Arch package (<a href="../linux/">Linux guide</a>)</li>
       <li>Follows your system's dark or light theme</li>
       <li>Several windows: start Gritcode again for another one. On macOS, File → New Window (⌘N) or the Dock menu opens a window on a new thread in the same folder</li>
     </ul>
@@ -183,7 +183,7 @@
     <div class="cta-band">
       <div>
         <h2>Try it in under a minute.</h2>
-        <p>4.1&nbsp;MB download. The free tier needs no account.</p>
+        <p>4.2&nbsp;MB download. The free tier needs no account.</p>
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="../#download">Download Gritcode</a>
@@ -199,7 +199,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="../"><img src="../assets/favicon.svg" alt="" width="28" height="28"><span>Gritcode</span></a>
-        <p>Gritcode is a native, open-source AI coding agent and agent harness for DeepSeek V4, for macOS and Linux.</p>
+        <p>Gritcode is a native, open-source AI coding agent for macOS and Linux. It runs DeepSeek, Mistral, Claude and local models.</p>
         <div class="cta-row">
           <a class="btn btn-sponsor btn-sm" href="https://github.com/sponsors/lszl84" rel="noopener">♥ GitHub Sponsors</a>
           <a class="btn btn-ghost btn-sm" href="https://patreon.com/LukeDevMindscape" rel="noopener">Patreon</a>
@@ -210,10 +210,10 @@
         <ul>
           <li><a href="../features/">Features</a></li>
           <li><a href="../#download">Download</a></li>
-          <li><a href="../deepseek/">DeepSeek desktop app</a></li>
-          <li><a href="../mistral/">Mistral coding agent</a></li>
-          <li><a href="../local/">Local coding agent</a></li>
-          <li><a href="../linux/">Gritcode for Linux</a></li>
+          <li><a href="../deepseek/">Gritcode with DeepSeek</a></li>
+          <li><a href="../mistral/">Gritcode with Mistral</a></li>
+          <li><a href="../local/">Gritcode with local models</a></li>
+          <li><a href="../linux/">Gritcode on Linux</a></li>
           <li><a href="https://github.com/lszl84/gritcode/releases" rel="noopener">Changelog</a></li>
         </ul>
       </div>

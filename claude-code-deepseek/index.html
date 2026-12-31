@@ -33,7 +33,7 @@
   {"@type":"Question","name":"Can Claude Code use DeepSeek models?","acceptedAnswer":{"@type":"Answer","text":"Yes. DeepSeek provides an Anthropic-compatible endpoint at https://api.deepseek.com/anthropic. Point ANTHROPIC_BASE_URL at it, use your DeepSeek API key as ANTHROPIC_AUTH_TOKEN, and set the model variables to DeepSeek model IDs."}},
   {"@type":"Question","name":"Which DeepSeek model should I use with Claude Code?","acceptedAnswer":{"@type":"Answer","text":"DeepSeek's example configuration uses deepseek-flash for everything, which is the cheapest option. For harder work, switch the main model to deepseek-v4-pro."}},
   {"@type":"Question","name":"Is Claude Code with DeepSeek cheaper than with Claude?","acceptedAnswer":{"@type":"Answer","text":"DeepSeek's per-token prices are much lower than Claude's, so the same session usually costs far less. Your actual savings depend on how you use it."}},
-  {"@type":"Question","name":"Is there a GUI alternative to Claude Code for DeepSeek?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gritcode is a free, open-source native desktop coding agent built for DeepSeek V4. You paste your key in Settings, with no environment variables to manage."}}
+  {"@type":"Question","name":"Is there a GUI alternative to Claude Code for DeepSeek?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gritcode is a native, open-source AI coding agent for macOS and Linux that runs DeepSeek V4 with your own key. You paste your key in Settings, with no environment variables to manage."}}
  ]}
 ]}
 </script>
@@ -129,22 +129,22 @@ claude</code></pre>
       <li><strong>Your code goes to DeepSeek.</strong> Requests are sent to DeepSeek's API, not Anthropic's.</li>
     </ul>
 
-    <h2 id="alternative">The no-setup alternative: a harness built for DeepSeek</h2>
-    <p>If you want DeepSeek as a coding agent but don't need Claude Code specifically, <a href="../">Gritcode</a> is built for DeepSeek from the start. You download it, paste your key in Settings (it goes into your OS keyring) and pick a model. There are no environment variables and no Node.js.</p>
+    <h2 id="alternative">The no-setup alternative: a native app for DeepSeek</h2>
+    <p>If you want DeepSeek as a coding agent but don't need Claude Code specifically, <a href="../">Gritcode</a> talks to DeepSeek's API directly. You download it, paste your key in Settings (it goes into your OS keyring) and pick a model. There are no environment variables and no Node.js.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th scope="col"></th><th scope="col">Claude Code + DeepSeek</th><th scope="col" class="me">Gritcode</th></tr></thead>
         <tbody>
           <tr><th scope="row">Setup</th><td>npm install plus 9 environment variables</td><td class="me">Download, paste your key</td></tr>
           <tr><th scope="row">Interface</th><td>Terminal</td><td class="me">Native desktop app with editor and file tree</td></tr>
-          <tr><th scope="row">Built for</th><td>Claude models</td><td class="me">DeepSeek V4, with context management tuned for it</td></tr>
+          <tr><th scope="row">Built for</th><td>Claude models</td><td class="me">DeepSeek, Mistral and local models, with context management for long sessions</td></tr>
           <tr><th scope="row">Run your app</th><td>Via agent commands</td><td class="me">▶ Play button, no tokens used</td></tr>
           <tr><th scope="row">Free option</th><td>No</td><td class="me">Yes, Kilo Free with no key</td></tr>
           <tr><th scope="row">Open source</th><td>No</td><td class="me">Yes, GPLv3</td></tr>
         </tbody>
       </table>
     </div>
-    <p>More detail: <a href="../compare/claude-code/">Gritcode vs Claude Code</a> · <a href="../deepseek/">Gritcode as a DeepSeek desktop app</a></p>
+    <p>More detail: <a href="../compare/claude-code/">Gritcode vs Claude Code</a> · <a href="../deepseek/">Gritcode with DeepSeek</a></p>
 
     <h2 id="faq">FAQ</h2>
     <h3>Can Claude Code use DeepSeek models?</h3>
@@ -154,7 +154,7 @@ claude</code></pre>
     <h3>Is Claude Code with DeepSeek cheaper than with Claude?</h3>
     <p>DeepSeek's per-token prices are much lower than Claude's, so the same session usually costs far less. Your actual savings depend on how you use it.</p>
     <h3>Is there a GUI alternative to Claude Code for DeepSeek?</h3>
-    <p>Yes. Gritcode is a free, open-source native desktop coding agent built for DeepSeek V4. You paste your key in Settings, with no environment variables to manage.</p>
+    <p>Yes. Gritcode is a native, open-source AI coding agent for macOS and Linux that runs DeepSeek V4 with your own key. You paste your key in Settings, with no environment variables to manage.</p>
     <aside class="author">
       <span class="eyebrow">About the author</span>
       <p>I'm Luke, the developer behind Gritcode. I've been building and shipping software for more than 20 years, and today I build AI agents and the systems around them: LLM features that work with your real tools and data, voice assistants, and the integrations and data pipelines that feed them. If you need one built, let's talk.</p>
@@ -168,7 +168,7 @@ claude</code></pre>
     <div class="cta-band">
       <div>
         <h2>Skip the setup.</h2>
-        <p>Gritcode: DeepSeek V4 in a native app. Free, open source, 4.1&nbsp;MB.</p>
+        <p>Gritcode: DeepSeek V4 in a native app. Free, open source, 4.2&nbsp;MB.</p>
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="../#download">Download Gritcode</a>
@@ -184,7 +184,7 @@ claude</code></pre>
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="../"><img src="../assets/favicon.svg" alt="" width="28" height="28"><span>Gritcode</span></a>
-        <p>Gritcode is a native, open-source AI coding agent and agent harness for DeepSeek V4, for macOS and Linux.</p>
+        <p>Gritcode is a native, open-source AI coding agent for macOS and Linux. It runs DeepSeek, Mistral, Claude and local models.</p>
         <div class="cta-row">
           <a class="btn btn-sponsor btn-sm" href="https://github.com/sponsors/lszl84" rel="noopener">♥ GitHub Sponsors</a>
           <a class="btn btn-ghost btn-sm" href="https://patreon.com/LukeDevMindscape" rel="noopener">Patreon</a>
@@ -195,10 +195,10 @@ claude</code></pre>
         <ul>
           <li><a href="../features/">Features</a></li>
           <li><a href="../#download">Download</a></li>
-          <li><a href="../deepseek/">DeepSeek desktop app</a></li>
-          <li><a href="../mistral/">Mistral coding agent</a></li>
-          <li><a href="../local/">Local coding agent</a></li>
-          <li><a href="../linux/">Gritcode for Linux</a></li>
+          <li><a href="../deepseek/">Gritcode with DeepSeek</a></li>
+          <li><a href="../mistral/">Gritcode with Mistral</a></li>
+          <li><a href="../local/">Gritcode with local models</a></li>
+          <li><a href="../linux/">Gritcode on Linux</a></li>
           <li><a href="https://github.com/lszl84/gritcode/releases" rel="noopener">Changelog</a></li>
         </ul>
       </div>

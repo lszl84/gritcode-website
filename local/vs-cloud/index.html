@@ -23,8 +23,8 @@
 <link rel="stylesheet" href="../../assets/site.css?v=3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gritcode", "item": "https://gritcode.ai/"}, {"@type": "ListItem", "position": 2, "name": "Local coding agent", "item": "https://gritcode.ai/local/"}, {"@type": "ListItem", "position": 3, "name": "Local vs cloud models", "item": "https://gritcode.ai/local/vs-cloud/"}]},
- {"@type":"Article","headline":"Local vs cloud models for a coding agent","datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Person","name":"Luke","url":"https://devmindscape.com"},"image":"https://gritcode.ai/assets/og.png","mainEntityOfPage":"https://gritcode.ai/local/vs-cloud/"},
+ {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gritcode", "item": "https://gritcode.ai/"}, {"@type": "ListItem", "position": 2, "name": "Gritcode with local models", "item": "https://gritcode.ai/local/"}, {"@type": "ListItem", "position": 3, "name": "Local vs cloud models", "item": "https://gritcode.ai/local/vs-cloud/"}]},
+ {"@type":"Article","headline":"Local vs cloud models for a coding agent","datePublished":"2026-12-24","dateModified":"2026-12-31","author":{"@type":"Person","name":"Luke","url":"https://devmindscape.com"},"image":"https://gritcode.ai/assets/og.png","mainEntityOfPage":"https://gritcode.ai/local/vs-cloud/"},
  {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a local model free to run?", "acceptedAnswer": {"@type": "Answer", "text": "There is no charge per token, and Gritcode itself is free. You pay for the machine and the electricity. A long session on a hosted Flash-class model costs about a dollar, so hardware bought only to avoid that bill takes a long time to pay for itself."}}, {"@type": "Question", "name": "Is a local model more private than a hosted one?", "acceptedAnswer": {"@type": "Answer", "text": "Your conversation, images and subagents go only to your own server instead of to a provider. The agent can still use the internet when it searches the web, fetches a page or runs a command that needs the network."}}, {"@type": "Question", "name": "Is a local model good enough for a coding agent?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the model. It has to support tool calls and needs enough context, and the models that fit on a desktop are usually smaller than hosted ones, which shows most on long, hard tasks. For a contained job such as a failing test, a capable local model can do the whole loop."}}, {"@type": "Question", "name": "Can I use local and hosted models together?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In Gritcode every thread has its own model, so one thread can run on your own server while another runs on DeepSeek, Mistral or Claude in the same folder. If you switch a thread from a local model to a hosted one, the hosted model gets that conversation."}}, {"@type": "Question", "name": "Which is faster?", "acceptedAnswer": {"@type": "Answer", "text": "A hosted model answers at the provider's speed whatever your computer is. A local model is as fast as your hardware and the model's size allow, and it can take a while before the first word when it has to load the model or read a long prompt."}}]}
 ]}
 </script>
@@ -53,11 +53,11 @@
 <main id="main">
 <section class="page-hero">
   <div class="wrap">
-    <div class="crumbs"><a href="../../">Gritcode</a> / <a href="../">Local coding agent</a> / Local vs cloud</div>
+    <div class="crumbs"><a href="../../">Gritcode</a> / <a href="../">With local models</a> / Local vs cloud</div>
     <span class="eyebrow">Guide</span>
     <h1>Local vs cloud models for a coding agent</h1>
     <p class="lead">A coding agent can run on a model in a provider's data centre or on one on your own desk. Gritcode does both, and you choose per thread, so it isn't all or nothing. This guide covers what really differs: where your code goes, what it costs, how fast it is and how far the model gets.</p>
-    <p class="updated">Updated 24 December 2026</p>
+    <p class="updated">Updated 31 December 2026</p>
   </div>
 </section>
 
@@ -96,7 +96,7 @@
       </table>
     </div>
     <p>Either way there is no Gritcode server in between and no Gritcode account. A thread on a local model also never falls back to a hosted one: if your server is down, the turn fails. Running locally doesn't cut the agent off from the internet, though: it can still search the web, fetch a page or run a command that uses the network. <a href="../#private">What stays on your server, in detail →</a></p>
-    <p>If the concern is which country your code is processed in, and not whether it leaves your network at all, a hosted European provider may be enough. See <a href="../../mistral/#eu">Mistral in Gritcode</a>.</p>
+    <p>If the concern is which country your code is processed in, and not whether it leaves your network at all, a hosted European provider may be enough. See <a href="../../mistral/#eu">Gritcode with Mistral</a>.</p>
 
     <h2 id="cost">What it costs</h2>
     <p>A local model has no charge per token. The cost is the machine and the electricity it uses. Hosted models charge for every token, but the inexpensive ones charge very little:</p>
@@ -120,20 +120,20 @@
     <h2 id="speed">Speed</h2>
     <p>A hosted model answers at the provider's speed, whatever your computer is. A local model is as fast as your hardware and the model's size allow, so we don't quote numbers here: they'd describe one machine and one model.</p>
     <ul>
-      <li><strong>Agent work is heavy on input.</strong> At every step the model reads the conversation again. Local servers keep a cache of the prompt they've already read, and Gritcode takes care not to disturb it. Old images, for example, are dropped from the conversation several at a time instead of one per turn.</li>
+      <li><strong>Agent work is heavy on input.</strong> At every step the model reads the conversation again. Local servers keep a cache of the prompt they've already read, and Gritcode takes care not to disturb it: in a long thread it only adds to what it already sent, so the server reads each part once.</li>
       <li><strong>The first word can take a while.</strong> The server may have to load the model, then read a long prompt. Gritcode waits up to ten minutes for a local model, where a hosted one gets one.</li>
       <li><strong>Subagents share the machine.</strong> Several running at once all draw on the same hardware.</li>
     </ul>
 
     <h2 id="context">Context window</h2>
     <p>DeepSeek V4.1 Flash and Mistral 5 Flash both offer a context window of a million tokens. A local model runs with whatever your server is set to, and a larger window takes more memory.</p>
-    <p>Gritcode works with either. For a local model, the <strong>Context limit</strong> setting says how much of a conversation to send before Gritcode summarizes the older part, from 32K to 256K, or Automatic to follow what the server reports. A smaller window means earlier and more frequent summaries, so the model works from a shorter memory of the thread. <a href="../#context">More on the context limit →</a></p>
+    <p>Gritcode works with either. A local model gets all the context its server reports, and Gritcode summarizes the older part of a conversation only when it gets close to the limit. A smaller window means earlier and more frequent summaries, so the model works from a shorter memory of the thread. <a href="../#context">More on context and long tasks →</a></p>
 
     <h2 id="quality">How far the model gets</h2>
     <p>This depends on the model more than on where it runs. Two things are needed before quality even comes into it: the model has to support tool calls, and it needs enough context to hold the task.</p>
     <ul>
       <li><strong>Desktop-size models are usually smaller than hosted ones,</strong> and it shows most on long, hard tasks: more wrong turns and more steps to get there.</li>
-      <li><strong>Contained jobs are within reach.</strong> In our tests, Qwen4 35B-A3B on oMLX fixed a failing test with shell and file tools, ran a subagent and read screenshots.</li>
+      <li><strong>Contained jobs are within reach, and long ones can be too.</strong> In our tests, Qwen4 35B-A3B on oMLX fixed a failing test with shell and file tools, ran a subagent and read screenshots. Mistral 5 Nano's open weights have kept one thread on a C compiler going past 370,000 tokens: <a href="../">see the recording</a>.</li>
       <li><strong>We haven't benchmarked local models against hosted ones,</strong> so we don't claim a ranking. Try your own model on your own project; it costs nothing per token to find out.</li>
     </ul>
 
@@ -144,7 +144,7 @@
       <li><strong>Hosted</strong> for the long or hard problem, on DeepSeek, Mistral or Claude.</li>
     </ul>
     <p>Two things to keep in mind. If you switch a thread from a local model to a hosted one, the hosted model gets that conversation, so start a new thread instead when the old one holds something private. And Gritcode's history search covers your other threads, so a hosted thread can find text from a local one unless you turn the history tools off in Settings.</p>
-    <p><a href="../setup/">Set up a local model →</a> · <a href="../">Local models in Gritcode →</a></p>
+    <p><a href="../setup/">Set up a local model →</a> · <a href="../">Gritcode with local models →</a></p>
 
     <h2 id="faq">FAQ</h2>
     <h3>Is a local model free to run?</h3>
@@ -157,7 +157,7 @@
     <p>Yes. In Gritcode every thread has its own model, so one thread can run on your own server while another runs on DeepSeek, Mistral or Claude in the same folder. If you switch a thread from a local model to a hosted one, the hosted model gets that conversation.</p>
     <h3>Which is faster?</h3>
     <p>A hosted model answers at the provider's speed whatever your computer is. A local model is as fast as your hardware and the model's size allow, and it can take a while before the first word when it has to load the model or read a long prompt.</p>
-    <p class="table-note">Prices are from the providers' public pricing pages on 20 December 2026. Gritcode's behaviour is described from its source code, version 0.8.</p>
+    <p class="table-note">Prices are from the providers' public pricing pages on 20 December 2026. Gritcode's behaviour is described from its source code, version 0.8.3.</p>
     <aside class="author">
       <span class="eyebrow">About the author</span>
       <p>I'm Luke, the developer behind Gritcode. I've been building and shipping software for more than 20 years, and today I build AI agents and the systems around them: LLM features that work with your real tools and data, voice assistants, and the integrations and data pipelines that feed them. If you need one built, let's talk.</p>
@@ -187,7 +187,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="../../"><img src="../../assets/favicon.svg" alt="" width="28" height="28"><span>Gritcode</span></a>
-        <p>Gritcode is a native, open-source AI coding agent and agent harness for DeepSeek V4, for macOS and Linux.</p>
+        <p>Gritcode is a native, open-source AI coding agent for macOS and Linux. It runs DeepSeek, Mistral, Claude and local models.</p>
         <div class="cta-row">
           <a class="btn btn-sponsor btn-sm" href="https://github.com/sponsors/lszl84" rel="noopener">♥ GitHub Sponsors</a>
           <a class="btn btn-ghost btn-sm" href="https://patreon.com/LukeDevMindscape" rel="noopener">Patreon</a>
@@ -198,10 +198,10 @@
         <ul>
           <li><a href="../../features/">Features</a></li>
           <li><a href="../../#download">Download</a></li>
-          <li><a href="../../deepseek/">DeepSeek desktop app</a></li>
-          <li><a href="../../mistral/">Mistral coding agent</a></li>
-          <li><a href="../../local/">Local coding agent</a></li>
-          <li><a href="../../linux/">Gritcode for Linux</a></li>
+          <li><a href="../../deepseek/">Gritcode with DeepSeek</a></li>
+          <li><a href="../../mistral/">Gritcode with Mistral</a></li>
+          <li><a href="../../local/">Gritcode with local models</a></li>
+          <li><a href="../../linux/">Gritcode on Linux</a></li>
           <li><a href="https://github.com/lszl84/gritcode/releases" rel="noopener">Changelog</a></li>
         </ul>
       </div>

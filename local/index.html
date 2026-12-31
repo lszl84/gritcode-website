@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Local Coding Agent for Ollama, LM Studio &amp; MLX — Gritcode</title>
-<meta name="description" content="A free, native desktop coding agent that runs on a model on your own machine. Works with oMLX, LM Studio, llama.cpp, Ollama and vLLM, on Mac and Linux.">
+<title>Gritcode with Local Models — Ollama, LM Studio, llama.cpp, MLX</title>
+<meta name="description" content="Run a local model in Gritcode, a native, open-source AI coding agent for Mac and Linux. Works with oMLX, LM Studio, llama.cpp, Ollama and vLLM.">
 <link rel="canonical" href="https://gritcode.ai/local/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="A native coding agent for local models — Gritcode">
+<meta property="og:title" content="Gritcode with local models">
 <meta property="og:description" content="Run a full desktop coding agent on a model on your own machine: oMLX, LM Studio, llama.cpp, Ollama or vLLM. Free, open source, no bill per token.">
 <meta property="og:url" content="https://gritcode.ai/local/">
 <meta name="theme-color" content="#0a0b0d">
@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="../assets/site.css?v=3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gritcode", "item": "https://gritcode.ai/"}, {"@type": "ListItem", "position": 2, "name": "Local coding agent", "item": "https://gritcode.ai/local/"}]},
+ {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gritcode", "item": "https://gritcode.ai/"}, {"@type": "ListItem", "position": 2, "name": "Gritcode with local models", "item": "https://gritcode.ai/local/"}]},
  {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can Gritcode run local models?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, from version 0.8. Gritcode works with any local server that has an OpenAI-compatible API, such as oMLX, LM Studio, llama.cpp, Ollama or vLLM. Enter the server's address in the Local tab in Settings, and its models appear in the Model menu."}}, {"@type": "Question", "name": "Which local servers does Gritcode work with?", "acceptedAnswer": {"@type": "Answer", "text": "Any server with an OpenAI-compatible API that can list its models, stream chat completions and call tools. Gritcode 0.8 was tested with oMLX on Apple Silicon. LM Studio, llama.cpp, Ollama and vLLM offer the same API and are expected to work the same way. See the setup guide for each."}}, {"@type": "Question", "name": "Does Gritcode work with Ollama?", "acceptedAnswer": {"@type": "Answer", "text": "It's built to: Ollama serves an OpenAI-compatible API at localhost:11434, and that address is all Gritcode needs. Raise Ollama's context length first, because its default can be as low as 4K tokens, which is too little for a coding agent. Ollama setup steps. We haven't tested Ollama ourselves yet."}}, {"@type": "Question", "name": "Does my code leave my machine with a local model?", "acceptedAnswer": {"@type": "Answer", "text": "Your conversation, images and subagents go only to your own server, and a local thread never falls back to a hosted model. The agent can still use the internet when it searches the web, fetches a page or runs a command that needs the network."}}, {"@type": "Question", "name": "Do I need an API key or an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. Gritcode has no account, and most local servers take no key. If yours asks for one, there's a field for it in the Local tab."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Gritcode is free and open source, and a model on your own machine has no charge per token. You pay for the hardware and the electricity."}}, {"@type": "Question", "name": "Can the server run on another machine?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Enter its host and port, for example 192.168.1.20:8000. The server has to listen on the network and not only on localhost, or you can reach it through an SSH tunnel."}}, {"@type": "Question", "name": "Can a local model see screenshots?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if it has vision. When the server says so, as oMLX does, images go straight to the model. Otherwise the agent asks the same local model about each image through a tool. If the server says a model takes only text, Gritcode warns you when you attach an image."}}, {"@type": "Question", "name": "Which platforms does it run on?", "acceptedAnswer": {"@type": "Answer", "text": "Gritcode runs on macOS 14 or later on Apple Silicon and on Linux: a .deb for Ubuntu and Debian, and a pacman package for Arch Linux and Omarchy. The model server can run on the same machine or on another one on your network."}}]}
 ]}
 </script>
@@ -52,17 +52,17 @@
 <main id="main">
 <section class="page-hero">
   <div class="wrap">
-    <div class="crumbs"><a href="../">Gritcode</a> / Local coding agent</div>
-    <span class="eyebrow">Local coding agent</span>
-    <h1>A native coding agent for local models</h1>
-    <p class="lead">Gritcode is a free, open-source <strong>desktop coding agent for local models</strong> on macOS and Linux. Point it at a server on your own machine, such as oMLX, LM Studio, llama.cpp, Ollama or vLLM, and the model there runs your shell, edits files and launches your app. Your conversation goes only to that server, and there's no bill per token.</p>
+    <div class="crumbs"><a href="../">Gritcode</a> / With local models</div>
+    <span class="eyebrow">Local models</span>
+    <h1>Gritcode with local models</h1>
+    <p class="lead">Gritcode is a native, open-source AI coding agent for macOS and Linux. Point it at a server on your own machine, such as oMLX, LM Studio, llama.cpp, Ollama or vLLM, and <strong>the agent runs on a local model</strong>: the model there runs your shell, edits files and launches your app. Your conversation goes only to that server, and there's no bill per token.</p>
     <div class="cta-row">
       <a class="btn btn-primary btn-lg" data-asset="dmg" href="https://github.com/lszl84/gritcode/releases/latest">Download for macOS</a>
       <a class="btn btn-ghost btn-lg" data-asset="deb" href="https://github.com/lszl84/gritcode/releases/latest">Linux .deb</a>
       <a class="btn btn-ghost btn-lg" data-asset="pkg.tar.zst" href="https://github.com/lszl84/gritcode/releases/latest">Arch / Omarchy</a>
       <a class="btn btn-ghost btn-lg" href="setup/">Set up a local model</a>
     </div>
-    <p class="updated">Local models need Gritcode 0.8 or later.</p>
+    <p class="updated">Local models need Gritcode 0.8 or later. This page describes version 0.8.3.</p>
   </div>
 </section>
 
@@ -84,6 +84,19 @@
         <figcaption>A real thread on a local model: Qwen4 on oMLX finds and fixes a failing test, in Gritcode on macOS.</figcaption>
       </figure>
     </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <figure>
+      <div class="shot" style="aspect-ratio:1960/928">
+        <video data-autoplay muted loop playsinline preload="none" poster="../media/local-nano.webp" width="1960" height="928" aria-label="Gritcode on the left running Mistral 5 Nano's open weights on a local oMLX server, working on a C compiler; on the right, the oMLX admin page showing its request log and usage dashboard">
+          <source src="../media/local-nano.mp4" type="video/mp4">
+        </video>
+      </div>
+      <figcaption>A real session at real speed, with the two windows cropped from one screen recording. Left: Gritcode runs Mistral 5 Nano's open weights (NemoChonk Nano) on a long C compiler job. Right: oMLX's own log and dashboard for the same requests.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -120,7 +133,7 @@
       <li><strong>Pick a model</strong> from the Model menu, where local ones are listed as <strong>Local: name</strong>. Choose a project folder and start prompting.</li>
     </ol>
     <figure style="max-width:560px;margin:28px auto 0">
-      <img src="../media/local-settings.webp" width="996" height="816" loading="lazy" alt="Gritcode's Settings dialog on the Local tab: a server address field with a Check button, the list of models found, an optional API key field and a Context limit menu">
+      <img src="../media/local-settings.webp" width="996" height="800" loading="lazy" alt="Gritcode's Settings dialog on the Local tab: a server address field with a Check button, the list of models found, an optional API key field and a switch for waiting when the server is out of memory">
       <figcaption>The Local tab in Settings, after Check found the server's models.</figcaption>
     </figure>
 
@@ -139,7 +152,7 @@
       </table>
     </div>
     <p class="table-note">Default addresses from each project's own documentation on 24 December 2026. Yours differs if you changed the port. The server can also run on another machine on your network.</p>
-    <p class="note"><strong>What we've tested.</strong> Gritcode 0.8 was developed and tested against oMLX on Apple Silicon, from both the macOS app and the Linux app. LM Studio, llama.cpp, Ollama and vLLM offer the same API and are expected to work the same way, but we haven't run them yet. If one gives you trouble, please <a href="https://github.com/lszl84/gritcode/issues" rel="noopener">open an issue</a>.</p>
+    <p class="note"><strong>What we've tested.</strong> Gritcode's local support was developed and tested against oMLX on Apple Silicon, from both the macOS app and the Linux app, with Qwen4 and with Mistral 5 Nano's open weights. LM Studio, llama.cpp, Ollama and vLLM offer the same API and are expected to work the same way, but we haven't run them yet. If one gives you trouble, please <a href="https://github.com/lszl84/gritcode/issues" rel="noopener">open an issue</a>.</p>
 
     <h2 id="models">Picking a model</h2>
     <ul>
@@ -148,7 +161,7 @@
       <li><strong>Vision is optional.</strong> With a vision model, your screenshots and the agent's own go straight to it.</li>
       <li><strong>Expect less than from the big hosted models.</strong> How well the agent does depends on the model. The ones that fit on a desktop are usually smaller than what providers host, and it shows most on long, hard tasks.</li>
     </ul>
-    <p>For reference: the thread in the screenshot above ran on Qwen4 35B-A3B, served by oMLX. In our tests it fixed a failing test with shell and file tools, ran a subagent, and read screenshots, both attached ones and ones the agent opened itself.</p>
+    <p>For reference: the recording above shows Mistral 5 Nano's open weights (NemoChonk Nano, 95 billion parameters) on oMLX, in a thread on a C compiler that has grown past 370,000 tokens. The screenshot at the top is Qwen4 35B-A3B on the same server, fixing a failing test. In our tests local models have also run subagents and read screenshots, both attached ones and ones the agent opened itself.</p>
     <p><a href="vs-cloud/">Local vs cloud models for a coding agent →</a></p>
 
     <h2 id="vision">Screenshots and images</h2>
@@ -160,14 +173,16 @@
       <li><strong>When the server says a model takes only text,</strong> Gritcode tells you as soon as you attach an image.</li>
     </ul>
 
-    <h2 id="context">The context limit</h2>
-    <p>A local server runs each model with a fixed context window, and a long agent thread fills it. In the Local tab, <strong>Context limit</strong> sets how much of a conversation the model gets before Gritcode summarizes the older part: Automatic, 32K, 64K, 128K or 256K.</p>
+    <h2 id="context">Context and long tasks</h2>
+    <p>Gritcode gives a local model all the context its server reports for it, or 32K tokens when the server reports none. oMLX and vLLM report the size up front. LM Studio and Ollama report it once the model is loaded, so Gritcode asks again after the first reply. Gritcode has no context setting of its own: to give a model less, for example when long threads get slow or run out of memory, set a smaller context on the server.</p>
+    <p>A long agent task on a local model can run for hours, so Gritcode is built to keep it going:</p>
     <ul>
-      <li><strong>Automatic</strong> uses the size the server reports, or 32K when it reports none.</li>
-      <li><strong>Pick a lower limit</strong> when long threads get slow or run out of memory.</li>
-      <li><strong>Don't go above</strong> what the server is really running with. Raise the server's own context setting first; the <a href="setup/">setup guide</a> shows how for each server.</li>
+      <li><strong>The server reads each part once.</strong> In a long thread, Gritcode only adds to what it already sent, so the server can reuse what it has read instead of reading the whole conversation again. Old tool outputs are shortened only when the context is full.</li>
+      <li><strong>A bad step is retried.</strong> If a model's step comes back empty, or as a tool call the server couldn't read, Gritcode tells the model and has it try again, up to three times in a row.</li>
+      <li><strong>It waits for memory.</strong> If the server stops because another program needs the memory, the turn waits and tries again until there is enough, then goes on from the last finished step. Press Escape or "Stop waiting" to end the wait, or turn waiting off in the Local tab.</li>
+      <li><strong>A server error doesn't cost the work.</strong> Finished steps stay in the conversation. Say "continue" and the agent goes on from there.</li>
+      <li><strong>A slow first word is fine.</strong> The server may have to load the model and then read a long prompt. Gritcode waits up to ten minutes for it, where a hosted model gets one.</li>
     </ul>
-    <p>A local model can take a while before its first word, because the server may have to load the model and then read a long prompt. Gritcode waits up to ten minutes for it, where a hosted model gets one.</p>
 
     <h2 id="mix">Local and hosted, in the same folder</h2>
     <p>Every thread has its own model. You can keep one thread on a local model for the code that mustn't go to an outside provider, and run another on DeepSeek, Mistral or Claude for a hard problem, in the same folder at the same time. A local model costs nothing per token, so it's also a way to keep routine work off the meter.</p>
@@ -215,7 +230,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="../"><img src="../assets/favicon.svg" alt="" width="28" height="28"><span>Gritcode</span></a>
-        <p>Gritcode is a native, open-source AI coding agent and agent harness for DeepSeek V4, for macOS and Linux.</p>
+        <p>Gritcode is a native, open-source AI coding agent for macOS and Linux. It runs DeepSeek, Mistral, Claude and local models.</p>
         <div class="cta-row">
           <a class="btn btn-sponsor btn-sm" href="https://github.com/sponsors/lszl84" rel="noopener">♥ GitHub Sponsors</a>
           <a class="btn btn-ghost btn-sm" href="https://patreon.com/LukeDevMindscape" rel="noopener">Patreon</a>
@@ -226,10 +241,10 @@
         <ul>
           <li><a href="../features/">Features</a></li>
           <li><a href="../#download">Download</a></li>
-          <li><a href="../deepseek/">DeepSeek desktop app</a></li>
-          <li><a href="../mistral/">Mistral coding agent</a></li>
-          <li><a href="../local/">Local coding agent</a></li>
-          <li><a href="../linux/">Gritcode for Linux</a></li>
+          <li><a href="../deepseek/">Gritcode with DeepSeek</a></li>
+          <li><a href="../mistral/">Gritcode with Mistral</a></li>
+          <li><a href="../local/">Gritcode with local models</a></li>
+          <li><a href="../linux/">Gritcode on Linux</a></li>
           <li><a href="https://github.com/lszl84/gritcode/releases" rel="noopener">Changelog</a></li>
         </ul>
       </div>

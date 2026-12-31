@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gritcode vs DeepSeek Harness — Native Desktop Alternative</title>
-<meta name="description" content="DeepSeek Harness is DeepSeek's plugin-based agent framework, run in the browser. Gritcode is a finished native desktop app for DeepSeek. How they compare.">
+<meta name="description" content="DeepSeek Harness is DeepSeek's plugin-based agent framework, run in the browser. Gritcode is a native, open-source AI coding agent that runs DeepSeek. How they compare.">
 <link rel="canonical" href="https://gritcode.ai/compare/deepseek-harness/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Gritcode vs DeepSeek Harness">
-<meta property="og:description" content="DeepSeek's official plugin framework in the browser vs a finished native desktop app for DeepSeek.">
+<meta property="og:description" content="DeepSeek's official plugin framework in the browser vs a native, open-source AI coding agent that runs DeepSeek.">
 <meta property="og:url" content="https://gritcode.ai/compare/deepseek-harness/">
 <meta name="theme-color" content="#0a0b0d">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -63,7 +63,7 @@
     <div class="crumbs"><a href="../../">Gritcode</a> / <a href="../../compare/">Compare</a> / DeepSeek Harness</div>
     <span class="eyebrow">DeepSeek Harness alternative</span>
     <h1>Gritcode vs DeepSeek Harness</h1>
-    <p class="lead">DeepSeek Harness is DeepSeek's own agent harness, where "everything is a plugin". It's MIT-licensed and in developer preview, and runs as a local web app. Gritcode is an independent, <strong>finished native desktop app</strong> for coding with DeepSeek. They suit different people.</p>
+    <p class="lead">DeepSeek Harness is DeepSeek's own agent harness, where "everything is a plugin". It's MIT-licensed and in developer preview, and runs as a local web app. Gritcode is an independent, native, open-source AI coding agent: a <strong>finished desktop app</strong> that runs DeepSeek among other models. They suit different people.</p>
   </div>
 </section>
 
@@ -93,13 +93,14 @@
           <tr><th scope="row">Made by</th><td class="me">Luke, an independent developer</td><td>DeepSeek</td></tr>
           <tr><th scope="row">License</th><td class="me">GPLv3</td><td>MIT</td></tr>
           <tr><th scope="row">Status</th><td class="me">Stable releases</td><td>Developer preview</td></tr>
-          <tr><th scope="row">How it runs</th><td class="me">Native desktop app (.dmg, .deb)</td><td><code>npx @deepseek-ai/dsh web</code>, then use it in your browser</td></tr>
+          <tr><th scope="row">How it runs</th><td class="me">Native desktop app (.dmg, .deb, Arch package)</td><td><code>npx @deepseek-ai/dsh web</code>, then use it in your browser</td></tr>
           <tr><th scope="row">Needs</th><td class="me">Nothing extra</td><td>Node.js</td></tr>
           <tr><th scope="row">Architecture</th><td class="me">Compact C++20 app</td><td>Everything is a plugin: models, tools, skills, sessions, UI</td></tr>
           <tr><th scope="row">Sessions</th><td class="me">Threads per project in SQLite, cross-project search, <code>.gritsession</code> export and replay</td><td>Append-only session logs with resume, fork, search and replay</td></tr>
           <tr><th scope="row">Editor and ▶ Play</th><td class="me">Yes</td><td>—</td></tr>
           <tr><th scope="row">Subagents</th><td class="me">Yes, in the background, each one a thread you can open</td><td>Yes</td></tr>
           <tr><th scope="row">Free tier without a key</th><td class="me">Yes, Kilo Free</td><td>No</td></tr>
+          <tr><th scope="row">Other models</th><td class="me">Mistral, local models, Claude through Claude Code</td><td>Pluggable providers</td></tr>
         </tbody>
       </table>
     </div>
@@ -114,7 +115,7 @@
 
     <h2>Where Gritcode is better</h2>
     <ul>
-      <li><strong>Install and go.</strong> A 4.1&nbsp;MB download and a signed app, with no Node.js, no <code>npx</code> and no local server.</li>
+      <li><strong>Install and go.</strong> A 4.2&nbsp;MB download and a signed app, with no Node.js, no <code>npx</code> and no local server.</li>
       <li><strong>A real desktop app.</strong> Native widgets and your OS keyring instead of a browser tab.</li>
       <li><strong>Built for daily coding.</strong> File tree, editor, the ▶&nbsp;Play button and cross-project memory.</li>
       <li><strong>Lightweight.</strong> 58&nbsp;MB of RAM at rest.</li>
@@ -142,11 +143,11 @@
     <div class="cta-band">
       <div>
         <h2>DeepSeek, in a native app.</h2>
-        <p>Free, open source, 4.1&nbsp;MB. Paste your key and go.</p>
+        <p>Free, open source, 4.2&nbsp;MB. Paste your key and go.</p>
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="../../#download">Download Gritcode</a>
-        <a class="btn btn-ghost" href="../../deepseek/">DeepSeek desktop app</a>
+        <a class="btn btn-ghost" href="../../deepseek/">Gritcode with DeepSeek</a>
       </div>
     </div>
   </div>
@@ -158,7 +159,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="../../"><img src="../../assets/favicon.svg" alt="" width="28" height="28"><span>Gritcode</span></a>
-        <p>Gritcode is a native, open-source AI coding agent and agent harness for DeepSeek V4, for macOS and Linux.</p>
+        <p>Gritcode is a native, open-source AI coding agent for macOS and Linux. It runs DeepSeek, Mistral, Claude and local models.</p>
         <div class="cta-row">
           <a class="btn btn-sponsor btn-sm" href="https://github.com/sponsors/lszl84" rel="noopener">♥ GitHub Sponsors</a>
           <a class="btn btn-ghost btn-sm" href="https://patreon.com/LukeDevMindscape" rel="noopener">Patreon</a>
@@ -169,10 +170,10 @@
         <ul>
           <li><a href="../../features/">Features</a></li>
           <li><a href="../../#download">Download</a></li>
-          <li><a href="../../deepseek/">DeepSeek desktop app</a></li>
-          <li><a href="../../mistral/">Mistral coding agent</a></li>
-          <li><a href="../../local/">Local coding agent</a></li>
-          <li><a href="../../linux/">Gritcode for Linux</a></li>
+          <li><a href="../../deepseek/">Gritcode with DeepSeek</a></li>
+          <li><a href="../../mistral/">Gritcode with Mistral</a></li>
+          <li><a href="../../local/">Gritcode with local models</a></li>
+          <li><a href="../../linux/">Gritcode on Linux</a></li>
           <li><a href="https://github.com/lszl84/gritcode/releases" rel="noopener">Changelog</a></li>
         </ul>
       </div>

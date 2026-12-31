@@ -34,7 +34,7 @@
   {"@type":"Question","name":"Is Claude Code an agent harness?","acceptedAnswer":{"@type":"Answer","text":"Yes. Claude Code, OpenAI Codex, Aider, Cline, Cursor's agent, DeepSeek Harness and Gritcode are all coding agent harnesses: they wrap a model in a loop with tools, context management and a user interface."}},
   {"@type":"Question","name":"What is the difference between an agent framework and an agent harness?","acceptedAnswer":{"@type":"Answer","text":"A framework is a library you use to build agents. A harness is the finished runtime around a specific model that you actually use, with its tools, context strategy, permissions and interface already decided."}},
   {"@type":"Question","name":"What is harness engineering?","acceptedAnswer":{"@type":"Answer","text":"Harness engineering is the work of designing everything around the model, such as tools, context strategy, guardrails and feedback loops, so an agent is reliable and affordable. It often matters as much as the choice of model."}},
-  {"@type":"Question","name":"Is there an open-source coding agent harness with a GUI?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gritcode is an open-source (GPLv3) coding agent harness with a native desktop GUI for macOS and Linux."}}
+  {"@type":"Question","name":"Is there an open-source coding agent harness with a GUI?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gritcode is a native, open-source (GPLv3) AI coding agent for macOS and Linux: a coding agent harness with a desktop GUI."}}
  ]}
 ]}
 </script>
@@ -115,7 +115,7 @@
           <tr><th scope="row">Cline</th><td>VS Code extension</td><td>Yes, Apache-2.0</td><td>Bring your own key</td></tr>
           <tr><th scope="row">Cursor</th><td>Full IDE (VS Code fork)</td><td>No</td><td>Agent inside an AI editor</td></tr>
           <tr><th scope="row">DeepSeek Harness</th><td>Local web app in the browser</td><td>Yes, MIT</td><td>DeepSeek's plugin-based developer preview</td></tr>
-          <tr><th scope="row" class="me">Gritcode</th><td class="me">Native desktop app</td><td class="me">Yes, GPLv3</td><td class="me">Built for DeepSeek V4, runs local models too; about 16&nbsp;MB</td></tr>
+          <tr><th scope="row" class="me">Gritcode</th><td class="me">Native desktop app</td><td class="me">Yes, GPLv3</td><td class="me">Runs DeepSeek, Mistral, Claude and local models; about 16&nbsp;MB</td></tr>
         </tbody>
       </table>
     </div>
@@ -124,14 +124,14 @@
     <p><strong>Terminal harnesses</strong> such as Claude Code, Codex CLI and Aider are fast to script and easy to use over SSH, but reviewing long diffs and rendered output in a terminal is tiring. <strong>IDE harnesses</strong> such as Cursor and Cline live inside a full editor. That's powerful, but the whole IDE comes along. <strong>Web harnesses</strong> run a local server and use your browser. <strong>Native desktop harnesses</strong> like Gritcode give you a proper GUI with rendered markdown, a file tree and buttons, without a browser engine underneath.</p>
 
     <h2 id="gritcode">Anatomy of a native harness: how Gritcode does it</h2>
-    <p>Here's how each part maps onto Gritcode, a harness written in C++ for DeepSeek V4:</p>
+    <p>Here's how each part maps onto Gritcode, a harness written in C++:</p>
     <ul>
       <li><strong>Loop and tools:</strong> bash, read, write and edit files, grep, web search, URL fetch and vision. <a href="../features/#agent">Details</a></li>
       <li><strong>Context management:</strong> compaction only near the context limit, a token-budgeted tail, chained summaries and stripped reasoning tokens. <a href="../features/#context">Details</a></li>
       <li><strong>Memory:</strong> SQLite full-text search across every project, available to the agent as tools. <a href="../features/#memory">Details</a></li>
       <li><strong>Verification:</strong> the ▶ Play button runs your project without a model call, and errors land back in the chat. <a href="../features/#run">Details</a></li>
       <li><strong>Sessions:</strong> saved per project, exportable to a <code>.gritsession</code> file and replayable. <a href="../features/#sessions">Details</a></li>
-      <li><strong>Interface:</strong> a native app of 15.7&nbsp;MB that uses 58&nbsp;MB of RAM at rest. <a href="../features/#native">Details</a></li>
+      <li><strong>Interface:</strong> a native app of 15.9&nbsp;MB that uses 58&nbsp;MB of RAM at rest. <a href="../features/#native">Details</a></li>
     </ul>
 
     <h2 id="choose">How to choose a coding agent harness</h2>
@@ -154,7 +154,7 @@
     <h3>What is harness engineering?</h3>
     <p>Harness engineering is the work of designing everything around the model, such as tools, context strategy, guardrails and feedback loops, so an agent is reliable and affordable. It often matters as much as the choice of model.</p>
     <h3>Is there an open-source coding agent harness with a GUI?</h3>
-    <p>Yes. Gritcode is an open-source (GPLv3) coding agent harness with a native desktop GUI for macOS and Linux.</p>
+    <p>Yes. Gritcode is a native, open-source (GPLv3) AI coding agent for macOS and Linux: a coding agent harness with a desktop GUI.</p>
     <aside class="author">
       <span class="eyebrow">About the author</span>
       <p>I'm Luke, the developer behind Gritcode. I've been building and shipping software for more than 20 years, and today I build AI agents and the systems around them: LLM features that work with your real tools and data, voice assistants, and the integrations and data pipelines that feed them. If you need one built, let's talk.</p>
@@ -168,7 +168,7 @@
     <div class="cta-band">
       <div>
         <h2>Try a native agent harness.</h2>
-        <p>Gritcode is free, open source and a 4.1&nbsp;MB download.</p>
+        <p>Gritcode is free, open source and a 4.2&nbsp;MB download.</p>
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="../#download">Download Gritcode</a>
@@ -184,7 +184,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="../"><img src="../assets/favicon.svg" alt="" width="28" height="28"><span>Gritcode</span></a>
-        <p>Gritcode is a native, open-source AI coding agent and agent harness for DeepSeek V4, for macOS and Linux.</p>
+        <p>Gritcode is a native, open-source AI coding agent for macOS and Linux. It runs DeepSeek, Mistral, Claude and local models.</p>
         <div class="cta-row">
           <a class="btn btn-sponsor btn-sm" href="https://github.com/sponsors/lszl84" rel="noopener">♥ GitHub Sponsors</a>
           <a class="btn btn-ghost btn-sm" href="https://patreon.com/LukeDevMindscape" rel="noopener">Patreon</a>
@@ -195,10 +195,10 @@
         <ul>
           <li><a href="../features/">Features</a></li>
           <li><a href="../#download">Download</a></li>
-          <li><a href="../deepseek/">DeepSeek desktop app</a></li>
-          <li><a href="../mistral/">Mistral coding agent</a></li>
-          <li><a href="../local/">Local coding agent</a></li>
-          <li><a href="../linux/">Gritcode for Linux</a></li>
+          <li><a href="../deepseek/">Gritcode with DeepSeek</a></li>
+          <li><a href="../mistral/">Gritcode with Mistral</a></li>
+          <li><a href="../local/">Gritcode with local models</a></li>
+          <li><a href="../linux/">Gritcode on Linux</a></li>
           <li><a href="https://github.com/lszl84/gritcode/releases" rel="noopener">Changelog</a></li>
         </ul>
       </div>

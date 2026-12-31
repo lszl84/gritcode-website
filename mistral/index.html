@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mistral Desktop Coding Agent (Mac &amp; Linux) — Gritcode</title>
-<meta name="description" content="A free, native desktop coding agent for Mistral 5 on Mac and Linux. Bring your own Mistral API key: a European provider, one price all day, no markup.">
+<title>Gritcode with Mistral — Mistral 5 as a Desktop Coding Agent</title>
+<meta name="description" content="Run Mistral 5 Flash and Nano in Gritcode, a native, open-source AI coding agent for Mac and Linux. Your own Mistral key, a European provider, no markup.">
 <link rel="canonical" href="https://gritcode.ai/mistral/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="A native coding agent for Mistral 5 Flash — Gritcode">
-<meta property="og:description" content="Mistral 5 Flash as a full desktop coding agent on Mac and Linux. A European provider, your own key, open source.">
+<meta property="og:title" content="Gritcode with Mistral 5 Flash">
+<meta property="og:description" content="Mistral 5 Flash and Nano as a full desktop coding agent on Mac and Linux. A European provider, your own key, open source.">
 <meta property="og:url" content="https://gritcode.ai/mistral/">
 <meta name="theme-color" content="#0a0b0d">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -25,7 +25,7 @@
 {"@context":"https://schema.org","@graph":[
  {"@type":"BreadcrumbList","itemListElement":[
   {"@type":"ListItem","position":1,"name":"Gritcode","item":"https://gritcode.ai/"},
-  {"@type":"ListItem","position":2,"name":"Mistral coding agent","item":"https://gritcode.ai/mistral/"}]},
+  {"@type":"ListItem","position":2,"name":"Gritcode with Mistral","item":"https://gritcode.ai/mistral/"}]},
  {"@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"Is Gritcode an official Mistral app?","acceptedAnswer":{"@type":"Answer","text":"No. Gritcode is an independent open-source project that uses Mistral's public API. Mistral's own coding agent is Mistral Vibe."}},
   {"@type":"Question","name":"Which Mistral models can I use in Gritcode?","acceptedAnswer":{"@type":"Answer","text":"Mistral 5 Flash is the default. Mistral 5 Nano and Mistral Large are listed too, and with a key saved the list follows Mistral's own catalog, so its other chat models that can call tools, such as Mistral Medium and Mistral Small, appear as well."}},
@@ -33,6 +33,7 @@
   {"@type":"Question","name":"Where is my code sent when I use Mistral?","acceptedAnswer":{"@type":"Answer","text":"From your machine to Mistral's API at api.mistral.ai, with your own key. There is no Gritcode server in between. When the agent runs a web search, the search query goes to the Exa search service, and your files don't."}},
   {"@type":"Question","name":"Does Gritcode use Mistral's EU endpoint?","acceptedAnswer":{"@type":"Answer","text":"Yes, when you turn it on. Tick Use Mistral's EU endpoint in Settings and Mistral requests go to api.eu.mistral.ai, which keeps inference in EU and EFTA countries for a 10% surcharge and serves only the models Mistral hosts there. It's off by default: requests then go to Mistral's standard endpoint, where Mistral doesn't commit to a processing location."}},
   {"@type":"Question","name":"Is Mistral 5 Flash cheaper than DeepSeek?","acceptedAnswer":{"@type":"Answer","text":"It depends on the hour and the session. Mistral 5 Flash costs the same as DeepSeek V4.1 Flash for output off-peak, a little more for input, and well under DeepSeek's peak rates, which apply on European weekday mornings. DeepSeek's cached-input discount is deeper, so long sessions are usually cheaper on DeepSeek off-peak."}},
+  {"@type":"Question","name":"Can I run Mistral 5 Nano on my own machine?","acceptedAnswer":{"@type":"Answer","text":"Yes. Mistral published Nano's weights openly, as NemoChonk Nano, and Gritcode connects to a local server such as oMLX like it does for any other local model. It is a 95-billion-parameter model, so it needs a machine with a lot of memory."}},
   {"@type":"Question","name":"Can I use Gritcode without a Mistral API key?","acceptedAnswer":{"@type":"Answer","text":"Yes. The default Kilo Free model runs on Kilo's free tier with no key and no sign-up."}}
  ]}
 ]}
@@ -62,10 +63,10 @@
 <main id="main">
 <section class="page-hero">
   <div class="wrap">
-    <div class="crumbs"><a href="../">Gritcode</a> / Mistral coding agent</div>
-    <span class="eyebrow">Mistral coding agent</span>
-    <h1>A native coding agent for Mistral 5 Flash</h1>
-    <p class="lead">Gritcode is a free, open-source <strong>desktop coding agent for Mistral</strong> on macOS and Linux. Add your Mistral API key, and Mistral 5 Flash, Mistral's direct competitor to DeepSeek V4.1 Flash, runs your shell, edits files, searches the web and launches your app. Your code goes to a European provider, at the same price at every hour.</p>
+    <div class="crumbs"><a href="../">Gritcode</a> / With Mistral</div>
+    <span class="eyebrow">Mistral</span>
+    <h1>Gritcode with Mistral 5 Flash</h1>
+    <p class="lead">Gritcode is a native, open-source AI coding agent for macOS and Linux. Add your Mistral API key and it runs <strong>Mistral 5 Flash as a full desktop coding agent</strong>: Mistral's direct competitor to DeepSeek V4.1 Flash runs your shell, edits files, searches the web and launches your app. Your code goes to a European provider, at the same price at every hour. Mistral 5 Nano is in the menu too, at half the price, and its open weights also run <a href="../local/">on your own machine</a>.</p>
     <div class="cta-row">
       <a class="btn btn-primary btn-lg" data-asset="dmg" href="https://github.com/lszl84/gritcode/releases/latest">Download for macOS</a>
       <a class="btn btn-ghost btn-lg" data-asset="deb" href="https://github.com/lszl84/gritcode/releases/latest">Linux .deb</a>
@@ -80,7 +81,7 @@
     <div class="feature">
       <div class="feature-text">
         <h2 class="h3-lg">Everything Gritcode does, on Mistral.</h2>
-        <p>With a Mistral key saved, Mistral's models show up in the Model menu next to DeepSeek, Kilo and Claude. Pick one and work as usual.</p>
+        <p>With a Mistral key saved, Mistral's models show up in the Model menu next to DeepSeek, Kilo, Claude and any local models. Pick one and work as usual.</p>
         <ul class="checks">
           <li>The full agent: bash, file edits, grep, web search and URL fetch</li>
           <li>Mistral's thinking is shown like any other model's</li>
@@ -106,7 +107,7 @@
       <li><strong>An EU-only endpoint when you need a guarantee.</strong> Mistral sells a <a href="https://docs.mistral.ai/inference/regional-inference" rel="noopener">regional endpoint</a> that keeps inference in data centres in EU and EFTA countries, for a 10% surcharge. Tick <strong>Use Mistral's EU endpoint</strong> in Gritcode's Settings and your requests go there. It's off by default, and requests then go to Mistral's standard endpoint, where Mistral doesn't commit to a location. The EU endpoint serves only the models Mistral hosts in the region, and Gritcode's Model menu follows it.</li>
       <li><strong>No training on API data.</strong> Mistral <a href="https://mistral.ai/cloud/inference/" rel="noopener">says</a> data sent through its API isn't used to train its models. <a href="https://docs.mistral.ai/admin/monitor-comply/zero-data-retention" rel="noopener">Zero data retention</a> is available on request for pay-as-you-go accounts. It doesn't cover models in public preview, which today includes Mistral 5 Flash and Nano; Mistral Large is generally available and does qualify.</li>
       <li><strong>Audited security.</strong> The trust center lists ISO 27001, ISO 27701 and SOC 2 Type II.</li>
-      <li><strong>Open weights.</strong> Mistral 5 Flash and Nano are <a href="https://mistral.ai/news/mistral-5/" rel="noopener">published as open-weight models</a>.</li>
+      <li><strong>Open weights.</strong> Mistral 5 Flash and Nano are <a href="https://mistral.ai/news/mistral-5/" rel="noopener">published as open-weight models</a>. Gritcode runs Nano's open weights on your own machine too: see <a href="../local/">local models</a>.</li>
     </ul>
     <p>Gritcode adds nothing in between. It's a local app with no Gritcode account and no Gritcode server. Requests go from your machine straight to Mistral with your own key, sessions and memory stay in SQLite on your disk, and the key sits in your OS keyring. The app is open source under GPLv3, so you can read exactly what it sends.</p>
     <p>DeepSeek, the other provider Gritcode runs with your own key, is a Chinese company, and its <a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html" rel="noopener">privacy policy</a> says it stores personal data in the People's Republic of China. If your policy rules that out, Mistral is the one to pick. <a href="../mistral-vs-deepseek/">Mistral vs DeepSeek in detail →</a></p>
@@ -117,8 +118,8 @@
     <ol class="steps">
       <li><strong>Download and open Gritcode.</strong> It works right away on the free Kilo model, so you can try it before adding a key.</li>
       <li><strong>Create an API key</strong> at <a href="https://console.mistral.ai/api-keys" rel="noopener">console.mistral.ai</a>.</li>
-      <li><strong>Click the <img class="ico-inline" src="../assets/gear.svg" alt="gear icon"> gear button</strong> in Gritcode's bottom toolbar to open Settings, and paste the key into the Mistral field. It's saved in your OS keyring, not in a text file. Tick <strong>Use Mistral's EU endpoint</strong> there if you want inference kept in Europe.</li>
-      <li><strong>Pick Mistral 5 Flash</strong> from the Model menu, choose a project folder, and start prompting.</li>
+      <li><strong>Click the <img class="ico-inline" src="../assets/gear.svg" alt="gear icon"> gear button</strong> in Gritcode's bottom toolbar to open Settings, and paste the key in the Mistral tab. It's saved in your OS keyring. Tick <strong>Use Mistral's EU endpoint</strong> there if you want inference kept in Europe.</li>
+      <li><strong>Pick Mistral 5 Flash</strong> from the Model menu, or Mistral 5 Nano for lighter work, choose a project folder, and start prompting.</li>
     </ol>
 
     <h2 id="models">Mistral 5 Flash, and the rest of the menu</h2>
@@ -175,10 +176,12 @@
     <p>Yes, when you turn it on. Tick Use Mistral's EU endpoint in Settings and Mistral requests go to api.eu.mistral.ai, which keeps inference in EU and EFTA countries for a 10% surcharge and serves only the models Mistral hosts there. It's off by default: requests then go to Mistral's standard endpoint, where Mistral doesn't commit to a processing location.</p>
     <h3>Is Mistral 5 Flash cheaper than DeepSeek?</h3>
     <p>It depends on the hour and the session. Mistral 5 Flash costs the same as DeepSeek V4.1 Flash for output off-peak, a little more for input, and well under DeepSeek's peak rates, which apply on European weekday mornings. DeepSeek's cached-input discount is deeper, so long sessions are usually cheaper on DeepSeek off-peak. See <a href="../mistral-vs-deepseek/">Mistral 5 Flash vs DeepSeek</a>.</p>
+    <h3>Can I run Mistral 5 Nano on my own machine?</h3>
+    <p>Yes. Mistral published Nano's weights openly, as NemoChonk Nano, and Gritcode connects to a local server such as oMLX like it does for any other local model. It is a 95-billion-parameter model, so it needs a machine with a lot of memory. See <a href="../local/">Gritcode with local models</a>.</p>
     <h3>Can I use Gritcode without a Mistral API key?</h3>
     <p>Yes. The default Kilo Free model runs on Kilo's free tier with no key and no sign-up.</p>
     <h3>Does it run on Mac and Linux?</h3>
-    <p>Yes. Gritcode runs on macOS 14 or later on Apple Silicon as a signed .dmg, and ships a .deb for Ubuntu 24.04 or later and recent Debian and a pacman package for Arch Linux and Omarchy. See <a href="../linux/">Gritcode for Linux</a>.</p>
+    <p>Yes. Gritcode runs on macOS 14 or later on Apple Silicon as a signed .dmg, and ships a .deb for Ubuntu 24.04 or later and recent Debian and a pacman package for Arch Linux and Omarchy. See <a href="../linux/">Gritcode on Linux</a>.</p>
   </div>
 </section>
 
@@ -203,7 +206,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="../"><img src="../assets/favicon.svg" alt="" width="28" height="28"><span>Gritcode</span></a>
-        <p>Gritcode is a native, open-source AI coding agent and agent harness for DeepSeek V4, for macOS and Linux.</p>
+        <p>Gritcode is a native, open-source AI coding agent for macOS and Linux. It runs DeepSeek, Mistral, Claude and local models.</p>
         <div class="cta-row">
           <a class="btn btn-sponsor btn-sm" href="https://github.com/sponsors/lszl84" rel="noopener">♥ GitHub Sponsors</a>
           <a class="btn btn-ghost btn-sm" href="https://patreon.com/LukeDevMindscape" rel="noopener">Patreon</a>
@@ -214,10 +217,10 @@
         <ul>
           <li><a href="../features/">Features</a></li>
           <li><a href="../#download">Download</a></li>
-          <li><a href="../deepseek/">DeepSeek desktop app</a></li>
-          <li><a href="../mistral/">Mistral coding agent</a></li>
-          <li><a href="../local/">Local coding agent</a></li>
-          <li><a href="../linux/">Gritcode for Linux</a></li>
+          <li><a href="../deepseek/">Gritcode with DeepSeek</a></li>
+          <li><a href="../mistral/">Gritcode with Mistral</a></li>
+          <li><a href="../local/">Gritcode with local models</a></li>
+          <li><a href="../linux/">Gritcode on Linux</a></li>
           <li><a href="https://github.com/lszl84/gritcode/releases" rel="noopener">Changelog</a></li>
         </ul>
       </div>
